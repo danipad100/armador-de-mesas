@@ -1,0 +1,61 @@
+# Créditos
+
+- Three.js (MIT) https://threejs.org
+- Taza 11 oz: "Plain Mug" por LightSwitch, licencia CC BY 4.0
+  https://sketchfab.com/3d-models/plain-mug-19c8fe5702b544d0a1409d3dac1cf90e
+  https://creativecommons.org/licenses/by/4.0/
+  Cambios: escala real de 11 oz, separada en partes (cerámica, interior, borde, asa), se agregó la
+  zona de estampado "Print" y se comprimió (scripts/prepare_mug.py).
+  En v0.13.8 se redondearon las uniones del asa con la cerámica.
+  La taza mágica reutiliza ese modelo con un acabado que simula la transición térmica.
+- Camiseta: "T Shirt" por Mayanila, licencia CC BY 4.0
+  https://www.fab.com/listings/f110d588-d8d2-47cb-a134-0b80eecf2810
+  https://creativecommons.org/licenses/by/4.0/
+  Cambios: escala y posición, piezas agrupadas por material, se quitaron las capas interiores,
+  se agregaron las zonas de estampado (frente, espalda y mangas) y se comprimió (scripts/prepare_shirt.py).
+- Camiseta dama: "T-Shirt for Female" por DaaGHrii, licencia CC BY 4.0
+  https://sketchfab.com/3d-models/t-shirt-for-female-fbd56879e5c54b53b3d75d987342c8f8
+  https://creativecommons.org/licenses/by/4.0/
+  Cambios (del autor de la copia optimizada): reducción leve del busto, normales transformadas,
+  textura reducida a 2048 px. Cambios en MadaMock (antes llamado OpenMock3D): tamaño real, partes separadas (cuerpo, mangas,
+  cuello), textura de arrugas normalizada, zonas de estampado y compresión (scripts/prepare_shirt_women.py).
+  En v0.13.2 se reconstruyó la franja de color del cuello como un borde continuo alrededor de la abertura.
+  En v0.13.3 se ajustó el ancho de la franja al límite de la segunda línea de costura.
+- Termo 600 ml: modelo propio de Sublimada (botella deportiva de aluminio).
+- Mousepad: contorno de la base adaptado de [Mouse Pad de Grab3D](https://grab3d.com/models/electronics/mouse-pad/), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+  Se retiraron el ratón, las costuras y las texturas, se ajustó a 220 × 180 × 3 mm y se reconstruyeron la base, la tela y la zona de estampado.
+- Rompecabezas de 120 piezas y vaso recto de 20 oz: geometrías originales generadas por `scripts/prepare_new_products.py` para MadaMock.
+  Referencias de formato: [Technotape, rompecabezas 280 × 195 mm](https://www.technotape.com/products/sublimation-puzzle-120-pcs-rectangular-made-of-cardboard-20-x-28-cm) y [Craft Adhesive Products, vaso recto de 20 oz](https://www.craftadhesiveproducts.com/skinny-tumbler-20oz/).
+- Tapa del vaso de 20 oz (v0.7.1): geometría original modelada a partir de las fotos de referencia de Daniel.
+
+- Fondos navideños v0.9.0: cinco imágenes originales generadas con IA para MadaMock.
+  Descripciones utilizadas: mesa rosa y árbol rosado; mesa crema y luces doradas; mesa marfil y árbol con cintas rojas; mesa de roble y pino verde; mesa blanca y ramas nevadas.
+  Composición compartida: fotografía de producto con centro libre, luz suave desde la izquierda, decoración en los bordes y sin textos ni logotipos.
+
+- meshoptimizer (MIT) https://github.com/zeux/meshoptimizer
+- Iconos de los productos: Lucide (ISC) https://lucide.dev
+
+En el Armador de Mesa los modelos se guardan dentro de archivos .js y no se imprime en el asa de la taza. El resto queda como en MadaMock.
+
+--- Licencia de three.js ---
+The MIT License
+
+Copyright © 2010-2024 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

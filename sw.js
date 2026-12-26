@@ -1,7 +1,9 @@
 /* Armador de Mesa — funciona sin internet */
-const VERSION = 'v1_2_0';
+const VERSION = 'v1_7_1';
 const CACHE_NAME = 'armador-mesa-' + VERSION;
 const URLS_TO_CACHE = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
+const IA_CACHE = 'armador-ia-1'; // la IA pesa mucho: se conserva al cambiar de versión
+const MUESTRA_CACHE = 'armador-muestra-1'; // modelos 3D: también se conservan
 const FONTS = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 
 self.addEventListener('install', event => {
@@ -35,7 +37,7 @@ self.addEventListener('fetch', event => {
       return fetch(request).then(resp => {
         if (resp && (resp.ok || resp.type === 'opaque')) {
           const copy = resp.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(request, copy)).catch(() => {});
+          caches.open(/\/ia\/v\d+-\d+\.js$/.test(url.pathname) ? IA_CACHE : /\/muestra\/v\d+-[\w-]+\.js$/.test(url.pathname) ? MUESTRA_CACHE : CACHE_NAME).then(cache => cache.put(request, copy)).catch(() => {});
         }
         return resp;
       }).catch(() => request.mode === 'navigate' ? caches.match('./index.html') : Response.error());
