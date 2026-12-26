@@ -319,12 +319,8 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 .fo-col{display:flex;align-items:center;gap:12px;margin-bottom:6px}.fo-col>div{flex:1;min-width:0}
 .fo-col input[type=color]{appearance:none;-webkit-appearance:none;width:48px;height:44px;border:1px solid var(--fld-bd);border-radius:12px;padding:3px;background:var(--fld-bg);cursor:pointer;flex:none}
 .fo-col input::-webkit-color-swatch-wrapper{padding:0}.fo-col input::-webkit-color-swatch{border:none;border-radius:9px}
-.fo-fila{display:flex;align-items:flex-start;gap:8px}.fo-fila .se-vista{flex:1;min-width:0}
-.fo-lado,.fo-manos{display:grid;gap:6px}.fo-lado{flex:none;width:62px}
-.fo-lado button{appearance:none;border:none;width:100%;min-height:52px;padding:6px 0 5px;border-radius:14px;background:var(--fld-ro);color:var(--ink);font:600 11px/1.1 var(--font-body);display:grid;justify-items:center;align-content:center;gap:4px;cursor:pointer}
-.fo-lado svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.fo-lado #fo_lapiz{min-height:48px;padding:0}.fo-lado #fo_lapiz svg{width:23px;height:23px}.fo-lado #fo_lapiz:disabled{opacity:.42;cursor:not-allowed}
-.fo-lado #fo_lapiz[aria-expanded=true]{background:#B8457A;color:#fff}.fo-manos [aria-pressed=true]{background:var(--dir-bg);color:var(--dir-ink);box-shadow:inset 0 0 0 2px var(--dir-ink)}
+.arm-t #fo_lapiz{color:var(--ink)}.arm-t #fo_lapiz[aria-expanded=true]{background:#B8457A;color:#fff}
+.fo-manos{margin-top:8px}.fo-manos button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:0;padding:0 4px}.fo-manos svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .fo-pincel{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;border:1.5px solid #fff;box-shadow:0 0 0 1.5px #1c1b1f,inset 0 0 0 1px rgba(28,27,31,.55);background:rgba(232,126,176,.22)}.fo-pincel.rec{background:rgba(60,190,130,.24)}
 .se-vista+.arm-t+.se-l[hidden],#view-fondo [hidden]{display:none!important}
 .fo-barra{height:8px;border-radius:9px;background:var(--fld-ro);overflow:hidden;margin-top:10px}.fo-barra i{display:block;height:100%;width:0;background:#B8457A;border-radius:9px;transition:width .4s linear}
@@ -339,7 +335,7 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
   #arm_card_mesa,#arm_card_out{scroll-margin-top:8px}
 }
 @media(max-width:480px){#arm_card_mesa .arm-t:first-child{gap:4px;flex-wrap:nowrap}#arm_card_mesa .arm-t:first-child .arm-ib{width:40px;min-width:40px}#arm_card_mesa .arm-t:first-child #arm_acomodar{padding-left:9px;padding-right:9px}}
-@media(max-width:391px){#arm_card_mesa .arm-t:first-child{flex-wrap:wrap}#arm_card_mesa .arm-t:first-child #arm_acomodar{flex:1 0 100%}#arm_card_mesa .arm-t:first-child .arm-ib{flex:1}.arm-t .arm-z .arm-ib{width:40px}.arm-sw button{width:30px}}
+@media(max-width:391px){#arm_card_mesa .arm-t:first-child{flex-wrap:wrap}#arm_card_mesa .arm-t:first-child #arm_acomodar{flex:1 0 100%}#arm_card_mesa .arm-t:first-child .arm-ib{flex:1}.arm-t .arm-z .arm-ib{width:40px}.arm-sw button{width:30px}#view-fondo .arm-t{gap:4px}#view-fondo .z-v{min-width:70px}#view-fondo .arm-t #fo_lapiz{width:40px}#view-fondo .arm-sw{gap:0}#view-fondo .arm-sw button{width:26px}#view-fondo .arm-sw i{width:19px;height:19px}}
 .m-s{display:none}.arm-envs,.arm-mas{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.arm-cu{font-size:12.5px;margin-top:8px}.arm-envs .arm-env,.arm-mas .arm-env{margin-top:6px}
 .arm-cos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;align-items:end}.arm-cos input{margin:0}.arm-cos span{display:block;font-size:12px}.arm-cos strong{font:700 20px var(--font-display);line-height:44px}#arm_resumen{margin-top:8px;min-height:40px}#arm_resumen:disabled{opacity:.45}
 .mu-wrap{position:relative;width:100%;aspect-ratio:1;max-height:66vh;margin:0 auto;border-radius:14px;overflow:hidden;background-size:cover;background-position:center}.mu-wrap[data-fmt="4:5"]{aspect-ratio:4/5;max-width:calc(66vh*.8)}.mu-wrap[data-fmt="9:16"]{aspect-ratio:9/16;max-width:calc(66vh*.5625)}.mu-wrap[data-fmt="1:1"]{max-width:66vh}
@@ -361,9 +357,9 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 .mu-col{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.mu-col button{width:38px;height:38px;border-radius:50%;border:2px solid var(--fld-bd);cursor:pointer;padding:0}.mu-col button[aria-pressed=true]{outline:3px solid #B8457A;outline-offset:2px}.mu-col input{width:44px;height:38px;padding:2px;border-radius:12px;margin:0}
 .mu-pos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.mu-pos button{min-height:44px;border-radius:12px;border:1px solid var(--fld-bd);background:var(--fld-bg);color:inherit;font:600 13px var(--font-body);cursor:pointer}.mu-pos button[aria-pressed=true]{background:var(--dir-bg);color:var(--dir-ink);border-color:transparent}.arm-envs [hidden]{display:none}
 @media(max-width:480px){.arm-env{padding:6px 10px;font-size:12px}.m-l{display:none}.mods .m-s{display:inline}.mods button{font-size:11.5px;flex-direction:column;gap:3px;padding:6px 0;min-height:52px}.mods svg{width:18px;height:18px}}
-@media(max-width:319px){.mods{padding:4px 2px;gap:2px}.mods button{font-size:10.5px}}
+@media(max-width:319px){.fo-manos svg{display:none}.mods{padding:4px 2px;gap:2px}.mods button{font-size:10.5px}}
 @media(max-width:840px){
-  #me_canvas{height:38vh}#fo_canvas{height:30vh;min-height:222px}.fo-lado,.fo-manos{gap:5px}.fo-lado button{min-height:50px}.se-o2 #fo_info{display:none}
+  #me_canvas{height:38vh}#fo_canvas{height:30vh}.se-o2 #fo_info{display:none}
   .se-o1{order:1}.se-o2{order:2;position:sticky;top:0;z-index:5}.se-o3{order:3}.se-o4{order:4}.se-o5{order:5}
   #se_canvas{height:30vh}.se-o2 #se_info{display:none}
   .se-o2 .acc-h{display:none}.se-o2 .acc-body{padding:6px}.se-o2 .acc-item{padding:8px}
@@ -372,7 +368,7 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 }
 </style>
 </head>
-<body data-app-version="V1.10.0">
+<body data-app-version="V1.10.1">
 <script>(function(){var t='';try{t=localStorage.getItem('armador_theme')||'';}catch(e){}if(!t)try{t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}catch(e){t='light';}document.documentElement.dataset.theme=t;if(t==='dark')document.body.classList.add('dark');})();</script>
 <div class="app">
 <header class="app-header">
@@ -436,11 +432,11 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 <h4 class="acc-h"><span class="acc-t">Vista previa</span><span class="acc-pill" id="fo_modo"></span></h4>
 <div class="acc-body"><div class="acc-item">
 <div class="seg" role="group" aria-label="Qué mostrar" style="margin-bottom:8px"><button type="button" data-fver="res" aria-pressed="true">Resultado</button><button type="button" data-fver="guia" aria-pressed="false">Guía</button><button type="button" data-fver="ori" aria-pressed="false">Original</button></div>
-<div class="fo-fila"><div class="se-vista" id="fo_vista"><canvas id="fo_canvas" role="img" aria-label="Vista previa sin fondo"></canvas><i class="fo-pincel" id="fo_pincel" aria-hidden="true" hidden></i><div class="se-vacio muted" id="fo_vacio">Carga una imagen para quitarle el fondo.</div></div>
-<div class="fo-lado"><button type="button" id="fo_lapiz" aria-label="Retocar a mano" title="Retocar a mano" aria-expanded="false" aria-controls="fo_manos" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.83 2.83 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5z"></path><path d="M15 5l4 4"></path></svg></button>
-<div class="fo-manos" id="fo_manos" role="group" aria-label="Herramienta" hidden><button type="button" data-mano="toque" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9l5 12 1.8-5.2L21 14z"></path><path d="M7.2 2.2L8 5.1"></path><path d="M5.1 8l-2.9-.8"></path><path d="M14 4.1L12 6"></path><path d="M6 12l-1.9 2"></path></svg>Tocar</button><button type="button" data-mano="borra" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21l-4.3-4.3a2.4 2.4 0 0 1 0-3.4l9.6-9.6a2.4 2.4 0 0 1 3.4 0l5.6 5.6a2.4 2.4 0 0 1 0 3.4L13 21"></path><path d="M22 21H7"></path><path d="M5 11l9 9"></path></svg>Borrar</button><button type="button" data-mano="recupera" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.4 2.6L14 7l-1.6-1.6a2 2 0 0 0-2.8 0L8 7l9 9 1.6-1.6a2 2 0 0 0 0-2.8L17 10l4.4-4.4a2.1 2.1 0 1 0-3-3z"></path><path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"></path><path d="M14.5 17.5L4.5 15"></path></svg>Recuperar</button></div></div></div>
+<div class="se-vista" id="fo_vista"><canvas id="fo_canvas" role="img" aria-label="Vista previa sin fondo"></canvas><i class="fo-pincel" id="fo_pincel" aria-hidden="true" hidden></i><div class="se-vacio muted" id="fo_vacio">Carga una imagen para quitarle el fondo.</div></div>
 <div class="arm-t" style="margin:8px 0 0"><span class="arm-z" role="group" aria-label="Acercamiento"><button type="button" class="btn neutral arm-ib" id="fo_zout" aria-label="Alejar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path><path d="M8 11h6"></path></svg></button><span class="z-v"><span id="fo_zoom" aria-hidden="true">Completo</span><select id="fo_zlista" aria-label="Elegir el zoom" title="Elegir el zoom"></select></span><button type="button" class="btn neutral arm-ib" id="fo_zin" aria-label="Acercar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path><path d="M8 11h6"></path><path d="M11 8v6"></path></svg></button></span>
+<button type="button" class="btn neutral arm-ib" id="fo_lapiz" aria-label="Retocar a mano" title="Retocar a mano" aria-expanded="false" aria-controls="fo_manos" disabled><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.83 2.83 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5z"></path><path d="M15 5l4 4"></path></svg></button>
 <span class="arm-sw" role="group" aria-label="Color para revisar (no sale en el archivo)"><button type="button" data-fbg="t" data-bg="t" aria-label="Ver transparente"><i></i></button><button type="button" data-fbg="n" data-bg="n" aria-label="Ver sobre prenda negra"><i></i></button><button type="button" data-fbg="b" data-bg="b" aria-label="Ver sobre prenda blanca"><i></i></button><button type="button" data-fbg="g" data-bg="g" aria-label="Ver sobre prenda gris"><i></i></button></span></div>
+<div class="seg fo-manos" id="fo_manos" role="group" aria-label="Herramienta" hidden><button type="button" data-mano="toque" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9l5 12 1.8-5.2L21 14z"></path><path d="M7.2 2.2L8 5.1"></path><path d="M5.1 8l-2.9-.8"></path><path d="M14 4.1L12 6"></path><path d="M6 12l-1.9 2"></path></svg>Tocar</button><button type="button" data-mano="borra" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21l-4.3-4.3a2.4 2.4 0 0 1 0-3.4l9.6-9.6a2.4 2.4 0 0 1 3.4 0l5.6 5.6a2.4 2.4 0 0 1 0 3.4L13 21"></path><path d="M22 21H7"></path><path d="M5 11l9 9"></path></svg>Borrar</button><button type="button" data-mano="recupera" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.4 2.6L14 7l-1.6-1.6a2 2 0 0 0-2.8 0L8 7l9 9 1.6-1.6a2 2 0 0 0 0-2.8L17 10l4.4-4.4a2.1 2.1 0 1 0-3-3z"></path><path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"></path><path d="M14.5 17.5L4.5 15"></path></svg>Recuperar</button></div>
 <div class="se-l" style="grid-template-columns:92px 1fr" hidden><label for="fo_grosor">Pincel</label><input type="range" id="fo_grosor" min="4" max="60" value="18"></div>
 <div class="arm-t" style="margin:8px 0 0" hidden><button type="button" class="btn neutral" id="fo_undo">Deshacer</button></div>
 <div class="muted arm-info" id="fo_info" role="status"></div>
@@ -464,7 +460,7 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 <div class="se-l"><label for="fo_t">Tolerancia</label><input type="range" id="fo_t_r" min="1" max="100" step="1" aria-label="Tolerancia, control deslizante"><input type="text" inputmode="numeric" id="fo_t"></div>
 <div class="muted se-n">Súbela si queda fondo. Bájala si se come parte del diseño.</div>
 <label class="chk-label" style="min-height:40px;margin-top:6px"><input type="checkbox" id="fo_hue"> Quitar ese color también dentro del diseño</label>
-<div class="muted" style="font-size:12px">Para un solo hueco, por ejemplo el de una letra, déjalo apagado, presiona el lápiz junto a la imagen y toca el hueco.</div></div>
+<div class="muted" style="font-size:12px">Para un solo hueco, por ejemplo el de una letra, déjalo apagado, presiona el lápiz junto a la lupa y toca el hueco.</div></div>
 </div></div></div>
 <div class="card acc acc-ext se-o4">
 <h4 class="acc-h"><span class="acc-t">Borde</span></h4>
@@ -683,7 +679,7 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 </div></div></section>
 </main>
 <div class="arm-bar" id="arm_bar" hidden><div><strong id="arm_bar_l"></strong><span id="arm_bar_t"></span></div><button type="button" class="btn neutral" id="arm_bar_v">Ver mesa</button><button type="button" class="btn ok" id="arm_bar_x">Exportar</button></div>
-<footer class="footer">Armador de Mesa · @subli_mada — V1.10.0</footer>
+<footer class="footer">Armador de Mesa · @subli_mada — V1.10.1</footer>
 </div>
 
 <div class="veil" id="veil" hidden></div>
@@ -745,7 +741,7 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 <li><b>Un solo color</b>: para fondos blancos, negros o de otro color parejo. El fondo se detecta solo.</li>
 <li><b>Con IA</b>: para fotos y fondos con varios colores. La primera vez se descarga; después funciona sin internet. Puede tardar cerca de un minuto en un celular.</li>
 <li>Si queda fondo, sube la <b>Tolerancia</b>. Si se come el diseño, bájala.</li>
-<li>Para quitar un hueco, como el de una letra, presiona el <b>lápiz</b> junto a la imagen, deja elegido <b>Tocar</b> y toca el hueco. <b>Deshacer</b> lo devuelve.</li>
+<li>Para quitar un hueco, como el de una letra, presiona el <b>lápiz</b> junto a la lupa, deja elegido <b>Tocar</b> y toca el hueco. <b>Deshacer</b> lo devuelve.</li>
 <li>Con <b>Borrar</b> y <b>Recuperar</b> corriges a mano. También salen con el lápiz, y un círculo muestra el tamaño del pincel. Acércate para más precisión.</li>
 <li>La vista <b>Guía</b> marca en rosado lo que se quita. Revisa también sobre negro y sobre blanco.</li>
 <li>Al terminar, envíalo a Semitonos o al Armador, o descarga el PNG.</li>
@@ -778,7 +774,7 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 <script>
 /* ═══ Base: números, unidades y avisos (lo que el motor del Armador espera encontrar) ═══ */
 const $=id=>document.getElementById(id);
-const PWA_VER='v1_10_0';
+const PWA_VER='v1_10_1';
 const ALL_RECALCS=[];
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:v;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
 
