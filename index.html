@@ -18,7 +18,7 @@
 :root{
   --bg:#FBF8F6;--card:#fff;--ink:#2A2430;--muted:#5C5463;--num:#1E1B1E;
   --brand:#E87EB0;--pastel-ink:#6B1F45;--danger:#8A3A5B;--card-border:transparent;
-  --fld-bg:#fff;--fld-bd:#EBD3DF;--fld-ro:#F7EEF2;
+  --foco:#B8457A;--bd:#94858F;--fld-bg:#fff;--fld-bd:#B5839B;--fld-ro:#F7EEF2;
   --acc-pill:rgba(255,255,255,.8);--acc-item:rgba(255,255,255,.82);
   --dir-bg:#FDE4EF;--dir-ink:#7A2450;--dep-bg:#E1EDFB;--dep-ink:#24467A;
   --ind-bg:#E9E5FB;--ind-ink:#40338A;--ext-bg:#FDEBD6;--ext-ink:#74480F;
@@ -39,7 +39,7 @@
 html[data-theme="dark"]{color-scheme:dark}
 body.dark{
   --bg:#0f1115;--card:#151924;--card-border:#23283a;--ink:#e5e7eb;--muted:#a8a3b0;--num:#e5e7eb;
-  --fld-bg:#0f1115;--fld-bd:#2a3147;--fld-ro:#1b2030;
+  --foco:#F29BC4;--bd:#6B7590;--fld-bg:#0f1115;--fld-bd:#6B7590;--fld-ro:#1b2030;
   --acc-pill:rgba(15,17,21,.55);--acc-item:rgba(15,17,21,.42);
   --dir-bg:#3a2430;--dir-ink:#f3c8dc;--dep-bg:#1f2c44;--dep-ink:#bcd6f7;
   --ind-bg:#2a2648;--ind-ink:#d3cdf7;--ext-bg:#3b2f1c;--ext-ink:#f5d9ae;
@@ -56,7 +56,7 @@ body{background:var(--bg);color:var(--ink);font:400 13.5px/1.45 var(--font-body)
 h1,h2,h3,h4{font-family:var(--font-display);line-height:1.15;margin:0}
 button{font-family:inherit}
 button,.btn,label,select,input[type=checkbox]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:3px solid rgba(232,126,176,.6);outline-offset:2px}
+:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
 
 .app{max-width:1240px;margin:0 auto;padding:12px 12px calc(32px + env(safe-area-inset-bottom))}
 
@@ -102,7 +102,7 @@ input[inputmode=decimal],input[inputmode=numeric]{text-align:right;font-variant-
 select{appearance:none;-webkit-appearance:none;padding-right:32px;cursor:pointer;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a7b86' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 10px center;background-size:16px}
-input:focus,select:focus{outline:none;border-color:#E87EB0;box-shadow:0 0 0 4px rgba(232,126,176,.26)}
+input:focus,select:focus{outline:none;border-color:var(--foco);box-shadow:0 0 0 4px rgba(232,126,176,.26)}
 input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:#B8457A;margin:0;flex:none}
 .chk-label{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--ink);letter-spacing:-.005em;cursor:pointer}
 .chk-label:active{opacity:.75}
@@ -114,11 +114,14 @@ input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:#B845
   transition:transform .45s var(--spring),background-color .2s ease,opacity .2s ease}
 .btn:active:not([disabled]){transform:scale(.95);transition-duration:70ms,.1s,.1s}
 .btn.ok{background:var(--mint-bg);color:var(--mint-ink)}
-.card.arm-out .btn.ok{background:#fff;color:var(--mint-ink)}
-body.dark .card.arm-out .btn.ok{background:#2a5f4a;color:#e3fbef}
-.btn.neutral{background:#fff;color:var(--ink);border:1px solid #E4E0D6}
-body.dark .btn.neutral{background:#1b2030;color:#e5e7eb;border-color:#2a3147}
+.card.arm-out .btn.ok{background:#fff;color:var(--mint-ink);border:1.5px solid #4F917A}
+body.dark .card.arm-out .btn.ok{background:#2a5f4a;color:#e3fbef;border-color:#5FA88D}
+.card.arm-out .btn.pri,.arm-bar .btn.ok{background:#1B6B52;color:#fff;border-color:transparent}
+body.dark .card.arm-out .btn.pri,body.dark .arm-bar .btn.ok{background:#9FE3C6;color:#0C3426;border-color:transparent}
+.btn.neutral{background:#fff;color:var(--ink);border:1px solid var(--bd)}
+body.dark .btn.neutral{background:#1b2030;color:#e5e7eb;border-color:var(--bd)}
 .btn.reset{background:var(--danger);color:#fff}
+.btn.quiet.peligro{color:var(--danger);min-height:44px}body.dark .btn.quiet.peligro{color:#F0A9C4}
 .btn.quiet{background:none;color:var(--muted);min-height:36px;padding:6px 10px}
 
 /* Mis mesas */
@@ -180,6 +183,8 @@ body.dark .btn.neutral{background:#1b2030;color:#e5e7eb;border-color:#2a3147}
   transition:opacity .2s ease,transform .45s var(--spring);white-space:nowrap}
 .suite-toast.show{opacity:1;transform:translate(-50%,0)}
 .suite-toast.multi{white-space:normal;text-align:center;border-radius:16px;width:max-content;max-width:min(92vw,460px);line-height:1.35}
+.suite-toast.con-acc{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 18px;text-align:left}.suite-toast.con-acc.show{pointer-events:auto}
+.suite-toast button{appearance:none;border:none;background:none;color:#FFB3D3;font:700 13.5px var(--font-body);min-height:44px;padding:0 12px;border-radius:12px;cursor:pointer;flex:none}body.dark .suite-toast button{color:#8F2557}
 body.dark .suite-toast{background:rgba(236,230,234,.95);color:#1c1519}
 
 /* actualización */
@@ -239,8 +244,8 @@ body.dark .suite-toast{background:rgba(236,230,234,.95);color:#1c1519}
 .z-v{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:78px;height:44px;border-radius:12px;color:var(--ink);font:600 13px var(--font-body);font-variant-numeric:tabular-nums;white-space:nowrap}
 .z-v::after{content:'';width:7px;height:7px;margin:-3px 0 0 3px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg);opacity:.6}
 .z-v select{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;touch-action:manipulation}
-.z-v:focus-within{outline:3px solid rgba(232,126,176,.55);outline-offset:-3px}.z-v:has(select:disabled){opacity:.42}.z-v select:disabled{cursor:not-allowed}
-#arm_canvas:focus-visible{outline:3px solid rgba(232,126,176,.55)}
+.z-v:focus-within{outline:3px solid var(--foco);outline-offset:-3px}.z-v:has(select:disabled){opacity:.42}.z-v select:disabled{cursor:not-allowed}
+#arm_canvas:focus-visible{outline:3px solid var(--foco)}
 .arm-info{margin-top:8px;font-size:12px}
 .arm-warn{margin-top:8px;background:var(--imp-bg);color:var(--imp-ink);border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:600;line-height:1.4}
 .arm-drop{border:2px dashed #C9BFF2;border-radius:15px;padding:14px;text-align:center}
@@ -366,9 +371,39 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
   .se-o2 .seg button{min-height:38px}
   .se-formas{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+/* V1.11.0 — arreglos de la crítica UX/UI */
+.acc-ab{appearance:none;border:none;background:none;color:inherit;font:inherit;letter-spacing:inherit;display:flex;align-items:center;gap:8px;width:100%;min-height:54px;padding:0;text-align:left;cursor:pointer}
+.acc-ab::after{content:'';width:8px;height:8px;margin:-4px 4px 0 2px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);flex:none;transition:transform .3s var(--spring)}.acc-ab[aria-expanded=true]::after{transform:rotate(-135deg);margin-top:4px}
+#arm_med_c[hidden],.arm-ini[hidden],.arm-rev[hidden],.arm-rev [hidden],.arm-bar [hidden]{display:none!important}
+.arm-ini{display:grid;gap:8px;margin-top:12px}.arm-ini>b{font-size:13.5px}.arm-ini>.muted{font-size:12px}
+.arm-ini button{appearance:none;display:block;width:100%;text-align:left;border:1px solid var(--bd);border-radius:14px;background:var(--fld-bg);color:var(--ink);min-height:52px;padding:8px 14px;font:500 12.5px/1.35 var(--font-body);cursor:pointer}.arm-ini button b{display:block;font-size:13.5px}.arm-ini button span{color:var(--muted)}
+.arm-rev{margin-top:12px}.arm-rev>div{display:flex;align-items:center;gap:10px;margin-top:8px}.arm-rev span{flex:1;min-width:0;overflow-wrap:anywhere}.arm-rev .btn{flex:none;min-height:44px}
+.arm-bar em{font:600 12px var(--font-body);color:var(--imp-ink);background:var(--imp-bg);border-radius:99px;padding:1px 8px;white-space:nowrap}
+.b-mas{display:none}#mu_op{margin-top:10px}
+@media(min-width:841px){
+  #arm_bar:not([hidden]){position:fixed;bottom:12px;z-index:20;display:flex;align-items:center;gap:10px;right:max(12px,calc((100vw - 1240px)/2 + 12px));width:calc((min(100vw,1240px) - 36px)/2);padding:8px 8px 8px 16px;border-radius:18px;background:var(--card);border:1px solid var(--bd);box-shadow:0 10px 30px -8px rgba(0,0,0,.35)}
+  #arm_bar>div{flex:1;min-width:0;display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}#arm_bar strong{font:700 20px var(--font-display);font-variant-numeric:tabular-nums}#arm_bar span{color:var(--muted);font-size:13px}#arm_bar.mal span{color:var(--imp-ink);font-weight:600}#arm_bar_v{display:none}
+  .con-barra .app{padding-bottom:100px}.con-barra #arm_card_out{scroll-margin-top:12px}.con-barra .suite-toast{bottom:84px}
+}
+@media(max-width:840px){
+  .con-barra-m .app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}:is(.con-barra,.con-barra-m) .suite-toast,:is(.con-barra,.con-barra-m) .upd{bottom:calc(76px + env(safe-area-inset-bottom))}
+  .mod-bar strong{font-size:14px;overflow:hidden;text-overflow:ellipsis}.mod-bar span{display:block;overflow:hidden;text-overflow:ellipsis}.con-barra-m .arm-out{scroll-margin-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .mod-bar #mod_bar_x:disabled{opacity:.55}
+  /* lo que se toca seguido, de 44 px; etiquetas de 12 px o más */
+  .arm-chk label,#view-armador .chk-label,.se-zona .chk-label{min-height:44px!important}input[type=range]{height:44px}.se-l{margin-top:2px}.se-l input[type=text]{min-height:44px}
+  .arm-env{min-height:44px}.seg button{min-height:44px}.arm-x{width:36px;height:36px}.arm-x::after{inset:-4px}.arm-f label,.arm-4 label,label{font-size:12px}.chk-label{font-size:13.5px!important}.btn.quiet{min-height:44px}
+  input[type=text],select{min-height:44px}.sv-it .btn,.sv-new .btn{min-height:44px}.sv-x{width:44px;height:44px}.mu-col button{width:44px;height:44px}.mu-col input{height:44px}.se-formas button{font-size:12px}
+  #view-armador .arm-envs{flex-wrap:wrap;overflow:visible;margin-right:0;padding-right:0}.arm-r .arm-env.ex{display:none}.arm-r.mas .arm-env.ex{display:inline-block}.b-mas{display:inline-block;background:none;box-shadow:inset 0 0 0 1px var(--bd);color:var(--ink)}
+  .arm-n{flex-wrap:wrap}.arm-n b{flex:1 0 calc(100% - 44px)}.arm-n .arm-x{order:1}.arm-n .arm-d{order:2} /* el nombre en su propia línea */
+  .arm-r .arm-envs{gap:4px}.arm-r .arm-env{padding:6px 9px}
+  .mu-bar{flex-wrap:wrap}.mu-vistas{flex:1 0 100%;overflow:visible}.mu-vistas .arm-env{flex:1;padding:6px 4px;margin-top:0;white-space:nowrap}.mu-bar .arm-z{margin-left:auto}
+}
+@media(max-height:500px){ /* celular acostado: la vista previa no se queda fija, taparía todo */
+  .se-o2,.arm-c:first-child{position:static!important}#me_canvas,#fo_canvas,#se_canvas{height:62vh}.mu-wrap,.mu-wrap[data-fmt]{max-height:70vh}.mu-wrap[data-fmt="1:1"]{max-width:70vh}.mu-wrap[data-fmt="4:5"]{max-width:56vh}.mu-wrap[data-fmt="9:16"]{max-width:39vh}
+}
 </style>
 </head>
-<body data-app-version="V1.10.1">
+<body data-app-version="V1.11.0">
 <script>(function(){var t='';try{t=localStorage.getItem('armador_theme')||'';}catch(e){}if(!t)try{t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}catch(e){t='light';}document.documentElement.dataset.theme=t;if(t==='dark')document.body.classList.add('dark');})();</script>
 <div class="app">
 <header class="app-header">
@@ -422,7 +457,7 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 <h4 class="acc-h"><span class="acc-t">Enviar o descargar</span></h4>
 <div class="acc-body"><div class="acc-item">
 <div class="muted" id="me_px">Primero mejora la imagen.</div>
-<div class="arm-ex"><button type="button" class="btn ok" id="me_fondo" disabled>Enviar a Quitar fondo</button><button type="button" class="btn ok" id="me_semi" disabled>Enviar a Semitonos</button><button type="button" class="btn ok w2" id="me_arm" disabled>Enviar al Armador</button><button type="button" class="btn quiet w2" id="me_ap" hidden>Agregar aparte, sin quitar la original</button><button type="button" class="btn neutral w2" id="me_png" disabled>Descargar PNG</button></div>
+<div class="arm-ex"><button type="button" class="btn ok" id="me_fondo" disabled>Enviar a Quitar fondo</button><button type="button" class="btn ok" id="me_semi" disabled>Enviar a Semitonos</button><button type="button" class="btn ok pri w2" id="me_arm" disabled>Enviar al Armador</button><button type="button" class="btn quiet w2" id="me_ap" hidden>Agregar aparte, sin quitar la original</button><button type="button" class="btn neutral w2" id="me_png" disabled>Descargar PNG</button></div>
 </div></div></div>
 </div>
 </div></section>
@@ -473,7 +508,7 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 <h4 class="acc-h"><span class="acc-t">Enviar o descargar</span></h4>
 <div class="acc-body"><div class="acc-item">
 <div class="muted" id="fo_px">Conserva el tamaño original de la imagen.</div>
-<div class="arm-ex"><button type="button" class="btn ok" id="fo_semi" disabled>Enviar a Semitonos</button><button type="button" class="btn ok" id="fo_arm" disabled>Enviar al Armador</button><button type="button" class="btn quiet w2" id="fo_ap" hidden>Agregar aparte, sin quitar la original</button><button type="button" class="btn neutral w2" id="fo_png" disabled>Descargar PNG</button></div>
+<div class="arm-ex"><button type="button" class="btn ok pri w2" id="fo_mu" hidden disabled>Volver a Muestra</button><button type="button" class="btn ok" id="fo_semi" disabled>Enviar a Semitonos</button><button type="button" class="btn ok pri" id="fo_arm" disabled>Enviar al Armador</button><button type="button" class="btn quiet w2" id="fo_ap" hidden>Agregar aparte, sin quitar la original</button><button type="button" class="btn neutral w2" id="fo_png" disabled>Descargar PNG</button></div>
 </div></div></div>
 </div>
 </div></section>
@@ -494,7 +529,8 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 <h4 class="acc-h"><span class="acc-t">Diseño</span><span class="acc-pill" id="se_nom"></span></h4>
 <div class="acc-body"><div class="acc-item">
 <div class="arm-drop"><button type="button" class="btn ok" id="se_cargar">Cargar diseño</button><input type="file" id="se_file" accept="image/png,image/jpeg,image/webp" hidden><div class="muted" style="margin-top:6px">o arrástralo aquí. PNG, JPG o WebP.</div></div>
-<div class="se-2" style="margin-top:10px"><div><label for="se_w">Ancho final (<span class="ulbl" data-utl="len">cm</span>)</label><input id="se_w" type="text" inputmode="decimal" data-utype="len"></div><div><label for="se_h">Alto final (<span class="ulbl" data-utl="len">cm</span>)</label><input id="se_h" type="text" inputmode="decimal" data-utype="len"></div></div>
+<div style="margin-top:10px"><label for="se_tama">¿De qué tamaño lo vas a imprimir?</label><select id="se_tama"></select></div>
+<div class="se-2"><div><label for="se_w">Ancho final (<span class="ulbl" data-utl="len">cm</span>)</label><input id="se_w" type="text" inputmode="decimal" data-utype="len"></div><div><label for="se_h">Alto final (<span class="ulbl" data-utl="len">cm</span>)</label><input id="se_h" type="text" inputmode="decimal" data-utype="len"></div></div>
 <div class="muted" id="se_dpi" style="font-size:12px">Pon aquí el tamaño con el que se va a imprimir: los puntos se crean a esa medida.</div>
 </div></div></div>
 <div class="card acc acc-dir se-o3">
@@ -523,7 +559,7 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 <div class="acc-body"><div class="acc-item">
 <div class="muted">Tamaño final</div><div class="arm-h"><strong id="se_tam">—</strong><span class="muted" id="se_px"></span></div>
 <div id="se_med" hidden><div class="muted se-n" id="se_med_t"></div><button type="button" class="arm-env" id="se_med_b"></button></div>
-<div class="arm-ex"><button type="button" class="btn ok w2" id="se_enviar" disabled>Enviar al Armador</button><button type="button" class="btn quiet w2" id="se_ap" hidden>Agregar aparte, sin quitar la original</button><button type="button" class="btn neutral w2" id="se_png" disabled>Descargar PNG</button></div>
+<div class="arm-ex"><button type="button" class="btn ok pri w2" id="se_enviar" disabled>Enviar al Armador</button><button type="button" class="btn quiet w2" id="se_ap" hidden>Agregar aparte, sin quitar la original</button><button type="button" class="btn neutral w2" id="se_png" disabled>Descargar PNG</button></div>
 <div class="muted se-n">Sale a 300 DPI. En el Armador no le cambies el tamaño: los puntos se deformarían.</div>
 </div></div></div>
 </div>
@@ -554,6 +590,7 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 <div class="acc-body"><div class="acc-item">
 <div class="seg" id="mu_zonas" role="group" aria-label="Dónde va el diseño" style="margin-bottom:10px"></div>
 <div class="arm-drop"><button type="button" class="btn ok" id="mu_cargar">Cargar imagen</button><input type="file" id="mu_file" accept="image/png,image/jpeg,image/webp" hidden><div class="muted" style="margin-top:6px">o arrástrala aquí. Va en la zona elegida.</div></div>
+<div class="arm-warn arm-dtf" id="mu_op" role="status" hidden><span>Este diseño tiene fondo: se verá el cuadro sobre la prenda.</span><button type="button" class="btn neutral" id="mu_op_ir">Quitar fondo</button></div>
 <div class="mu-pos" role="group" aria-label="Posición" id="mu_pos" style="margin-top:12px"></div>
 <div class="se-l"><label for="mu_w">Ancho (<span class="ulbl" data-utl="len">cm</span>)</label><input type="range" id="mu_w_r" min="2" max="45" step="0.5" aria-label="Ancho, control deslizante"><input type="text" inputmode="decimal" data-utype="len" id="mu_w"></div>
 <div class="se-l"><label for="mu_rot">Giro (°)</label><input type="range" id="mu_rot_r" min="-180" max="180" step="1" aria-label="Giro, control deslizante"><input type="text" inputmode="numeric" id="mu_rot"></div>
@@ -580,7 +617,7 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 <label for="mu_texto">Texto al pie</label><input type="text" id="mu_texto" maxlength="60" placeholder="Por ejemplo: @tunegocio" autocomplete="off">
 <label class="chk-label" style="min-height:40px;margin-top:6px"><input type="checkbox" id="mu_med"> Escribir el tamaño del diseño</label>
 <label class="chk-label" style="min-height:40px" id="mu_dos_l" hidden><input type="checkbox" id="mu_dos" checked> Frente y espalda en la misma imagen</label>
-<div class="arm-ex"><button type="button" class="btn ok w2" id="mu_comp" disabled>Compartir imagen</button><button type="button" class="btn ok" id="mu_jpg" disabled>Descargar imagen</button><button type="button" class="btn neutral" id="mu_vid" disabled>Video girando</button></div>
+<div class="arm-ex"><button type="button" class="btn ok pri w2" id="mu_comp" disabled>Compartir imagen</button><button type="button" class="btn ok" id="mu_jpg" disabled>Descargar imagen</button><button type="button" class="btn neutral" id="mu_vid" disabled>Video girando</button></div>
 <div class="muted se-n" id="mu_vid_n"></div>
 <details class="se-mas"><summary>Créditos de los modelos 3D</summary><div class="muted se-n">Taza: «Plain Mug» de <a href="https://sketchfab.com/3d-models/plain-mug-19c8fe5702b544d0a1409d3dac1cf90e" target="_blank" rel="noopener">LightSwitch</a>. Camiseta caballero: «T Shirt» de <a href="https://www.fab.com/listings/f110d588-d8d2-47cb-a134-0b80eecf2810" target="_blank" rel="noopener">Mayanila</a>. Camiseta dama: «T-Shirt for Female» de <a href="https://sketchfab.com/3d-models/t-shirt-for-female-fbd56879e5c54b53b3d75d987342c8f8" target="_blank" rel="noopener">DaaGHrii</a>. Las tres con licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, modificadas para MadaMock. Visor de MadaMock con three.js (MIT). Detalle en muestra/CREDITOS.txt.</div></details>
 </div></div></div>
@@ -614,9 +651,26 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 </div></div></div>
 </div>
 <div class="arm-c">
-<div class="card acc acc-dir pers-acc arm-o2" id="arm_card_medida">
-<h4 class="acc-h"><span class="acc-t">Medida de la mesa</span><span class="acc-pill" id="arm_medida"></span></h4>
+<div class="card acc acc-ind pers-acc arm-o1" id="arm_card_dis">
+<h4 class="acc-h"><span class="acc-t">Diseños</span><span class="acc-pill" id="arm_cuenta"></span></h4>
 <div class="acc-body"><div class="acc-item">
+<div class="arm-drop">
+<button type="button" class="btn ok" id="arm_cargar"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"></path><path d="M7 9l5-5 5 5"></path><path d="M4 20h16"></path></svg>Cargar imágenes</button>
+<input type="file" id="arm_files" accept="image/png,image/jpeg,image/webp" multiple hidden>
+<div class="muted" id="arm_estado" style="margin-top:6px">o arrástralas aquí. PNG, JPG o WebP; puedes elegir varias.</div>
+</div>
+<div class="arm-ini" id="arm_inicio" hidden><b>¿Cómo está tu imagen?</b>
+<button type="button" data-ini="lista"><b>Está lista</b><span>Cárgala y se acomoda sola</span></button>
+<button type="button" data-ini="fondo"><b>Tiene fondo</b><span>Quítaselo primero</span></button>
+<button type="button" data-ini="mejorar"><b>Se ve borrosa o es pequeña</b><span>Mejora su calidad primero</span></button>
+<span class="muted">Los otros módulos son opcionales: úsalos solo si tu imagen los necesita.</span></div>
+<div class="arm-2"><div><label for="arm_def">Tamaño al cargar</label><select id="arm_def"></select></div></div>
+<div class="arm-list" id="arm_list"></div>
+<div class="arm-foot" id="arm_foot" hidden><button type="button" class="btn quiet peligro" id="arm_btn_reset">Vaciar mesa</button></div>
+</div></div></div>
+<div class="card acc acc-dir pers-acc arm-o2" id="arm_card_medida">
+<h4 class="acc-h"><button type="button" class="acc-ab" id="arm_med_ab" aria-expanded="false" aria-controls="arm_med_c"><span class="acc-t">Medida de la mesa</span><span class="acc-pill" id="arm_medida"></span></button></h4>
+<div class="acc-body" id="arm_med_c" hidden><div class="acc-item">
 <label for="arm_fmt">Formato</label>
 <select id="arm_fmt"></select>
 <div class="arm-4">
@@ -634,20 +688,8 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 <label class="chk-label"><input type="checkbox" id="arm_c_crop" checked> Cortar el largo que sobra</label>
 </div>
 </div></div></div>
-<div class="card acc acc-ind pers-acc arm-o1" id="arm_card_dis">
-<h4 class="acc-h"><span class="acc-t">Diseños</span><span class="acc-pill" id="arm_cuenta"></span></h4>
-<div class="acc-body"><div class="acc-item">
-<div class="arm-drop">
-<button type="button" class="btn ok" id="arm_cargar"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"></path><path d="M7 9l5-5 5 5"></path><path d="M4 20h16"></path></svg>Cargar imágenes</button>
-<input type="file" id="arm_files" accept="image/png,image/jpeg,image/webp" multiple hidden>
-<div class="muted" id="arm_estado" style="margin-top:6px">o arrástralas aquí. PNG, JPG o WebP; puedes elegir varias.</div>
-</div>
-<div class="arm-2"><div><label for="arm_def">Tamaño al cargar</label><select id="arm_def"></select></div></div>
-<div class="arm-list" id="arm_list"></div>
-<div class="arm-foot" id="arm_foot" hidden><button type="button" class="btn reset" id="arm_btn_reset">Vaciar mesa</button></div>
-</div></div></div>
 <div class="card acc arm-out pers-acc arm-o4" id="arm_card_out">
-<h4 class="acc-h"><span class="acc-t">Exportar sin fondo</span></h4>
+<h4 class="acc-h"><span class="acc-t">Exportar</span></h4>
 <div class="acc-body"><div class="acc-item">
 <div class="muted" id="arm_out_l">Largo que vas a imprimir</div>
 <div class="arm-h"><strong id="arm_largo">—</strong><span class="muted" id="arm_px"></span></div>
@@ -660,12 +702,15 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 </div>
 <div style="margin-top:6px"><label for="arm_chk">Contraer borde (no toca los semitonos)</label><select id="arm_chk"><option value="0">0 px (sin contraer)</option><option value="1">1 px</option><option value="2">2 px</option><option value="3">3 px</option></select></div>
 <div class="arm-warn arm-dtf" id="arm_su" hidden><span></span><button type="button" class="btn neutral" id="arm_su_ir">Pasarlo a semitonos</button></div>
+<div class="arm-warn arm-rev" id="arm_rev" role="status" hidden><b>Revisa antes de exportar</b>
+<div id="arm_rev_f" hidden><span id="arm_rev_ft"></span><button type="button" class="btn neutral" id="arm_rev_fb">Quitar fondo</button></div>
+<div id="arm_rev_c" hidden><span id="arm_rev_ct"></span><button type="button" class="btn neutral" id="arm_rev_cb">Mejorar calidad</button></div></div>
 <div class="arm-ex">
-<button type="button" class="btn ok" id="arm_png"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M4 19h16"></path></svg>PNG</button>
+<button type="button" class="btn ok pri w2" id="arm_png"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M4 19h16"></path></svg>PNG para imprimir</button>
 <button type="button" class="btn ok" id="arm_psd"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M4 19h16"></path></svg>PSD con capas</button>
-<button type="button" class="btn neutral w2" id="arm_pdf"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M4 19h16"></path></svg>PDF</button>
+<button type="button" class="btn ok" id="arm_pdf"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M4 19h16"></path></svg>PDF</button>
 </div>
-<div class="muted" id="arm_out_n" style="margin-top:8px;font-size:12px" role="status">Todo sale a 300 DPI, a tamaño real y con fondo transparente.</div>
+<div class="muted" id="arm_out_n" style="margin-top:8px;font-size:12px" role="status">Sale a 300 DPI y a tamaño real. Lo que es transparente queda transparente.</div>
 </div></div></div>
 <div class="card acc acc-gan arm-o5" id="arm_card_saves">
 <h4 class="acc-h"><span class="acc-t">Mis mesas</span><span class="acc-pill" id="sv_count"></span></h4>
@@ -678,8 +723,9 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 </div>
 </div></div></section>
 </main>
-<div class="arm-bar" id="arm_bar" hidden><div><strong id="arm_bar_l"></strong><span id="arm_bar_t"></span></div><button type="button" class="btn neutral" id="arm_bar_v">Ver mesa</button><button type="button" class="btn ok" id="arm_bar_x">Exportar</button></div>
-<footer class="footer">Armador de Mesa · @subli_mada — V1.10.1</footer>
+<div class="arm-bar" id="arm_bar" hidden><div><strong id="arm_bar_l"></strong><span id="arm_bar_t"></span> <em id="arm_bar_r" hidden>Revisa</em></div><button type="button" class="btn neutral" id="arm_bar_v">Ver mesa</button><button type="button" class="btn ok" id="arm_bar_x">Exportar</button></div>
+<div class="arm-bar mod-bar" id="mod_bar" hidden><div><strong id="mod_bar_l"></strong><span id="mod_bar_t"></span></div><button type="button" class="btn neutral" id="mod_bar_m" aria-label="Más: ver las demás opciones para enviar o descargar">Más</button><button type="button" class="btn ok" id="mod_bar_x"></button></div>
+<footer class="footer">Armador de Mesa · @subli_mada — V1.11.0</footer>
 </div>
 
 <div class="veil" id="veil" hidden></div>
@@ -687,57 +733,18 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 <div class="sh-grab" aria-hidden="true"></div>
 <div class="sh-h"><h2 id="guia_t">Guía rápida</h2><button type="button" class="sh-x" aria-label="Cerrar la guía"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18"></path><path d="M6 6l12 12"></path></svg></button></div>
 <p class="muted" style="margin:0 2px 4px">Arma el pliego de impresión con tus imágenes y expórtalo a tamaño real, a 300 DPI y con fondo transparente. Todo pasa en tu dispositivo: las imágenes no se suben a internet.</p>
-<details class="faq" open><summary>1) Cargar imágenes</summary><div class="faq-b"><ul>
+<details class="faq" open><summary>¿Por dónde empiezo?</summary><div class="faq-b"><ul>
+<li><b>Tu imagen está lista</b> (PNG sin fondo y nítida): cárgala en <b>Armador</b>, pon tamaño y cantidad, y exporta.</li>
+<li><b>Tiene fondo</b>: pásala antes por <b>Quitar fondo</b>.</li>
+<li><b>Se ve borrosa o es pequeña</b>: pásala antes por <b>Mejorar</b>.</li>
+<li><b>Tiene brillos, humo o sombras y es para DTF</b>: pásala por <b>Semitonos</b>.</li>
+<li><b>Quieres enseñársela a tu cliente</b>: ponla en un producto en <b>Muestra</b>.</li>
+<li>Si usas varios, el orden es Mejorar, Quitar fondo, Semitonos y Armador. Ninguno es obligatorio.</li></ul></div></details>
+<details class="faq"><summary>1) Cargar imágenes</summary><div class="faq-b"><ul>
 <li>Toca <b>Cargar imágenes</b> y elige una o varias (PNG, JPG o WebP). En la computadora también puedes arrastrarlas.</li>
 <li>Se acomodan solas para gastar el menor largo posible.</li>
 <li>Usa PNG con fondo transparente. <b>«Con fondo»</b> avisa que esa imagen no trae transparencia: su fondo también se imprime. Toca <b>Quitar fondo</b> para borrarlo.</li></ul></div></details>
-<details class="faq"><summary>Nuevo en esta versión</summary><div class="faq-b"><ul>
-<li><b>Más zoom en todos los módulos</b>: toca el porcentaje para elegir, usa las lupas o pellizca con dos dedos. De cerca, los diseños de la mesa se ven con toda su calidad.</li>
-<li>Lo que mandas desde un diseño de la mesa a <b>Mejorar</b>, <b>Quitar fondo</b> o <b>Semitonos</b> vuelve y <b>reemplaza</b> a ese diseño, con su cantidad y su tamaño. <b>Agregar aparte</b> lo pone además del original.</li>
-<li><b>Semitransparente</b>: avisa si un diseño tiene brillos o sombras que en DTF salen con halo blanco. Pásalo por Semitonos.</li>
-<li><b>Juntar las copias en filas</b> (Medida de la mesa): más fácil de cortar y de contar. Te dice cuánto rollo más gasta.</li>
-<li>En el celular, el largo, el costo y <b>Exportar</b> quedan siempre abajo.</li>
-<li><b>Rehacer</b>, junto a Deshacer. En la computadora, Ctrl + Z y Ctrl + Y.</li></ul></div></details>
-<details class="faq"><summary>Costo, respaldo y ahorro de rollo</summary><div class="faq-b"><ul>
-<li><b>Encajar por la forma del dibujo</b>: mete unas piezas en los espacios vacíos de otras y gasta menos rollo. Viene activado. Se corta con tijera; si prefieres cortes rectos, apágalo.</li>
-<li><b>Llenar el pliego</b>: agrega copias de un diseño hasta completar el largo.</li>
-<li><b>Precio del metro</b>: escribe lo que pagas y verás el costo del trabajo y de cada pieza. <b>Copiar resumen</b> lo deja listo para enviar.</li>
-<li><b>Guardar respaldo</b> (Mis mesas): un archivo con tus mesas e imágenes, para no perderlas o abrirlas en otro equipo.</li>
-<li><b>Muestra</b>: enseña el diseño en camisetas, tazas, termos y más, en 3D y con su tamaño real. Gíralo, cambia colores y fondo, y descarga la imagen o el video.</li>
-<li>También puedes <b>pegar</b> una imagen copiada con Ctrl + V.</li></ul></div></details>
-<details class="faq"><summary>2) Tamaño y cantidad</summary><div class="faq-b"><ul>
-<li>En cada diseño elige el <b>tamaño</b> (espalda, frente, pecho, insignia de 8 cm, manga…) o escribe el ancho o el alto. La proporción no se deforma.</li>
-<li>En <b>Cant.</b> pones cuántas copias quieres.</li>
-<li>El aviso de <b>DPI</b> dice si la imagen aguanta ese tamaño: verde es buena, amarillo es aceptable y rojo saldrá borrosa.</li></ul></div></details>
-<details class="faq"><summary>3) Medida de la mesa</summary><div class="faq-b"><ul>
-<li>Elige el formato: DTF de 58 o de 57 cm (según tu proveedor), A3, A4, carta o una medida propia.</li>
-<li>Con <b>Pliego continuo</b> (viene activo en DTF), si tus piezas pasan del alto, el mismo pliego sigue hacia abajo, hasta 10 metros. Si lo apagas, o usas A4, A3 o carta, se crean varias mesas.</li>
-<li><b>Separación</b> es el espacio entre piezas y <b>Margen</b>, el borde que queda libre.</li>
-<li><b>Cortar el largo que sobra</b> deja el pliego justo hasta la última pieza.</li></ul></div></details>
-<details class="faq"><summary>4) Mover y editar piezas</summary><div class="faq-b"><ul>
-<li>Para mover una pieza, arrástrala. En el celular, primero tócala para elegirla y luego arrástrala.</li>
-<li>Con la pieza elegida puedes <b>girarla</b>, <b>duplicarla</b> o <b>eliminarla</b>. <b>Deshacer</b> vuelve un paso atrás.</li>
-<li><b>Acomodar</b> vuelve a ordenar todo de forma automática.</li></ul></div></details>
-<details class="faq"><summary>5) Zoom y fondo de la vista</summary><div class="faq-b"><ul>
-<li>Usa las lupas para acercar o alejar. Toca el <b>porcentaje</b> para elegir de una lista: desde ver todo hasta 1600 %.</li>
-<li>En el Armador, elige una pieza y luego <b>Pieza elegida</b> para verla de cerca. En Muestra, <b>Ver el diseño</b> hace lo mismo.</li>
-<li>En todos los módulos puedes pellizcar con dos dedos en el celular, o usar Ctrl + rueda en la computadora.</li>
-<li>Los círculos de color cambian el fondo de la vista (transparente, negro, blanco o gris) para revisar tus diseños. No salen en el archivo.</li></ul></div></details>
-<details class="faq"><summary>6) Exportar</summary><div class="faq-b"><ul>
-<li><b>PNG</b> es para imprimir. <b>PSD con capas</b> trae cada diseño en su capa para editar en Photoshop; si el pliego pasa de 2,54 m sale como <b>PSB</b>, el formato grande de Photoshop. <b>PDF</b> es para enviar (hasta 5,08 m).</li>
-<li>Activa <b>Espejo</b> para sublimación.</li>
-<li>Si en DTF te sale un halo blanco alrededor de los diseños, usa <b>Contraer borde</b> o activa <b>Bordes sólidos</b>. Si el diseño tiene brillos o sombras, mejor pásalo por <b>Semitonos</b>.</li></ul></div></details>
-<details class="faq"><summary>7) Mis mesas</summary><div class="faq-b"><ul>
-<li>La mesa en la que trabajas se guarda sola: si cierras la app, la encuentras igual al volver.</li>
-<li>Para tener varias, escribe un nombre en <b>Mis mesas</b> y toca <b>Guardar</b>. Luego puedes abrirlas o borrarlas.</li>
-<li>Todo se guarda solo en este dispositivo. Si borras los datos del navegador, se pierden. Exporta tus archivos antes.</li></ul></div></details>
-<details class="faq"><summary>8) Mejorar calidad</summary><div class="faq-b"><ul>
-<li>Agranda una imagen pequeña o borrosa 2 o 4 veces con IA y le limpia los bordes. La transparencia se conserva.</li>
-<li>Elige <b>Dibujo o logo</b> o <b>Foto</b>. Si no te gusta cómo queda, prueba el otro.</li>
-<li>Compara <b>Antes</b> y <b>Después</b> con la lupa.</li>
-<li>Hazlo <b>antes de Semitonos</b>: los puntos de un semitono no se deben agrandar.</li>
-<li>No inventa lo que no se ve: una letra que ya no se lee puede quedar deformada.</li></ul></div></details>
-<details class="faq"><summary>9) Quitar fondo</summary><div class="faq-b"><ul>
+<details class="faq"><summary>2) Quitar fondo</summary><div class="faq-b"><ul>
 <li><b>Un solo color</b>: para fondos blancos, negros o de otro color parejo. El fondo se detecta solo.</li>
 <li><b>Con IA</b>: para fotos y fondos con varios colores. La primera vez se descarga; después funciona sin internet. Puede tardar cerca de un minuto en un celular.</li>
 <li>Si queda fondo, sube la <b>Tolerancia</b>. Si se come el diseño, bájala.</li>
@@ -746,17 +753,65 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 <li>La vista <b>Guía</b> marca en rosado lo que se quita. Revisa también sobre negro y sobre blanco.</li>
 <li>Al terminar, envíalo a Semitonos o al Armador, o descarga el PNG.</li>
 <li>Si el diseño tiene brillos o humo que se funden con el fondo, usa Semitonos directamente.</li></ul></div></details>
-<details class="faq"><summary>10) Semitonos</summary><div class="faq-b"><ul>
+<details class="faq"><summary>3) Mejorar calidad</summary><div class="faq-b"><ul>
+<li>Agranda una imagen pequeña o borrosa 2 o 4 veces con IA y le limpia los bordes. La transparencia se conserva.</li>
+<li>Elige <b>Dibujo o logo</b> o <b>Foto</b>. Si no te gusta cómo queda, prueba el otro.</li>
+<li>Compara <b>Antes</b> y <b>Después</b> con la lupa.</li>
+<li>Hazlo <b>antes de Semitonos</b>: los puntos de un semitono no se deben agrandar.</li>
+<li>No inventa lo que no se ve: una letra que ya no se lee puede quedar deformada.</li></ul></div></details>
+<details class="faq"><summary>4) Semitonos</summary><div class="faq-b"><ul>
 <li>Arriba cambias de módulo. En <b>Semitonos</b> carga un diseño, o toca <b>Enviar a Semitonos</b> en un diseño del Armador.</li>
-<li>Primero pon el <b>tamaño final</b>: los puntos se crean para esa medida.</li>
+<li>Primero elige <b>de qué tamaño lo vas a imprimir</b>: los puntos se crean para esa medida.</li>
 <li>Elige un <b>ajuste guardado</b> y corrige con <b>Negro</b>, <b>Medios tonos</b> y <b>Blanco</b>. Toca la vista previa para ver los puntos reales.</li>
 <li><b>Enviar al Armador</b> lo pone en tu mesa. Ahí puedes moverlo, girarlo y copiarlo, pero no cambies su tamaño.</li>
-<li>El diseño abierto en Semitonos no se guarda al cerrar la app; tus ajustes sí.</li></ul></div></details>
-<details class="faq"><summary>11) Instalar y usar sin internet</summary><div class="faq-b"><ul>
+<li>El diseño abierto y tus ajustes se guardan solos en este dispositivo.</li></ul></div></details>
+<details class="faq"><summary>5) Tamaño y cantidad</summary><div class="faq-b"><ul>
+<li>En cada diseño elige el <b>tamaño</b> (espalda, frente, pecho, insignia de 8 cm, manga…) o escribe el ancho o el alto. La proporción no se deforma.</li>
+<li>En <b>Cant.</b> pones cuántas copias quieres.</li>
+<li>El aviso de <b>DPI</b> dice si la imagen aguanta ese tamaño: verde es buena, amarillo es aceptable y rojo saldrá borrosa.</li></ul></div></details>
+<details class="faq"><summary>6) Medida de la mesa</summary><div class="faq-b"><ul>
+<li>Elige el formato: DTF de 58 o de 57 cm (según tu proveedor), A3, A4, carta o una medida propia.</li>
+<li>Toca <b>Medida de la mesa</b> para abrirla.</li>
+<li>Con <b>Pliego continuo</b> (viene activo en DTF), si tus piezas pasan del alto, el mismo pliego sigue hacia abajo, hasta 10 metros. Si lo apagas, o usas A4, A3 o carta, se crean varias mesas.</li>
+<li><b>Separación</b> es el espacio entre piezas y <b>Margen</b>, el borde que queda libre.</li>
+<li><b>Cortar el largo que sobra</b> deja el pliego justo hasta la última pieza.</li></ul></div></details>
+<details class="faq"><summary>7) Mover y editar piezas</summary><div class="faq-b"><ul>
+<li>Para mover una pieza, arrástrala. En el celular, primero tócala para elegirla y luego arrástrala.</li>
+<li>Con la pieza elegida puedes <b>girarla</b>, <b>duplicarla</b> o <b>eliminarla</b>. <b>Deshacer</b> vuelve un paso atrás.</li>
+<li><b>Acomodar</b> vuelve a ordenar todo de forma automática.</li></ul></div></details>
+<details class="faq"><summary>8) Zoom y fondo de la vista</summary><div class="faq-b"><ul>
+<li>Usa las lupas para acercar o alejar. Toca el <b>porcentaje</b> para elegir de una lista: desde ver todo hasta 1600 %.</li>
+<li>En el Armador, elige una pieza y luego <b>Pieza elegida</b> para verla de cerca. En Muestra, <b>Ver el diseño</b> hace lo mismo.</li>
+<li>En todos los módulos puedes pellizcar con dos dedos en el celular, o usar Ctrl + rueda en la computadora.</li>
+<li>Los círculos de color cambian el fondo de la vista (transparente, negro, blanco o gris) para revisar tus diseños. No salen en el archivo.</li></ul></div></details>
+<details class="faq"><summary>9) Exportar</summary><div class="faq-b"><ul>
+<li>Si sale <b>Revisa antes de exportar</b>, algún diseño tiene fondo o baja calidad. Arréglalo con el botón del aviso o exporta así.</li>
+<li><b>PNG</b> es para imprimir. <b>PSD con capas</b> trae cada diseño en su capa para editar en Photoshop; si el pliego pasa de 2,54 m sale como <b>PSB</b>, el formato grande de Photoshop. <b>PDF</b> es para enviar (hasta 5,08 m).</li>
+<li>Activa <b>Espejo</b> para sublimación.</li>
+<li>Si en DTF te sale un halo blanco alrededor de los diseños, usa <b>Contraer borde</b> o activa <b>Bordes sólidos</b>. Si el diseño tiene brillos o sombras, mejor pásalo por <b>Semitonos</b>.</li></ul></div></details>
+<details class="faq"><summary>10) Costo, respaldo y ahorro de rollo</summary><div class="faq-b"><ul>
+<li><b>Encajar por la forma del dibujo</b>: mete unas piezas en los espacios vacíos de otras y gasta menos rollo. Viene activado. Se corta con tijera; si prefieres cortes rectos, apágalo.</li>
+<li><b>Llenar el pliego</b>: agrega copias de un diseño hasta completar el largo.</li>
+<li><b>Precio del metro</b>: escribe lo que pagas y verás el costo del trabajo y de cada pieza. <b>Copiar resumen</b> lo deja listo para enviar.</li>
+<li><b>Guardar respaldo</b> (Mis mesas): un archivo con tus mesas e imágenes, para no perderlas o abrirlas en otro equipo.</li>
+<li><b>Muestra</b>: enseña el diseño en camisetas, tazas, termos y más, en 3D y con su tamaño real. Gíralo, cambia colores y fondo, y descarga la imagen o el video.</li>
+<li>También puedes <b>pegar</b> una imagen copiada con Ctrl + V.</li></ul></div></details>
+<details class="faq"><summary>11) Mis mesas</summary><div class="faq-b"><ul>
+<li>La mesa en la que trabajas se guarda sola: si cierras la app, la encuentras igual al volver.</li>
+<li>Para tener varias, escribe un nombre en <b>Mis mesas</b> y toca <b>Guardar</b>. Luego puedes abrirlas o borrarlas.</li>
+<li>Todo se guarda solo en este dispositivo. Si borras los datos del navegador, se pierden. Exporta tus archivos antes.</li></ul></div></details>
+<details class="faq"><summary>12) Instalar y usar sin internet</summary><div class="faq-b"><ul>
 <li><b>Android (Chrome):</b> toca el menú ⋮ y luego <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</li>
 <li><b>iPhone (Safari):</b> toca <b>Compartir</b> y luego <b>Agregar a inicio</b>.</li>
 <li><b>Computadora (Chrome o Edge):</b> toca el ícono de instalar en la barra de direcciones.</li>
 <li>Después de abrirla una vez con internet, funciona sin conexión. Cuando haya una versión nueva, verás un aviso para actualizar.</li></ul></div></details>
+<details class="faq"><summary>Nuevo en esta versión</summary><div class="faq-b"><ul>
+<li>Antes de exportar, la app avisa si un diseño <b>tiene fondo</b> o <b>baja calidad</b>, con el botón para arreglarlo.</li>
+<li>Lo que dejas abierto en <b>Mejorar</b>, <b>Quitar fondo</b> y <b>Semitonos</b> se guarda solo y sigue ahí si se recarga la página. Cambiar entre «Un solo color» y «Con IA» ya no borra tus retoques.</li>
+<li>En el celular, esos tres módulos tienen abajo el botón de <b>enviar</b>.</li>
+<li>Al quitar un diseño, el aviso trae <b>Deshacer</b>.</li>
+<li><b>Medida de la mesa</b> viene cerrada: tócala para abrirla.</li>
+<li>En <b>Semitonos</b> eliges el tamaño de una lista, igual que en el Armador.</li></ul></div></details>
 </section>
 
 <section class="sheet" id="sheet_ajustes" role="dialog" aria-modal="true" aria-labelledby="aj_t" hidden>
@@ -774,7 +829,7 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 <script>
 /* ═══ Base: números, unidades y avisos (lo que el motor del Armador espera encontrar) ═══ */
 const $=id=>document.getElementById(id);
-const PWA_VER='v1_10_1';
+const PWA_VER='v1_11_0';
 const ALL_RECALCS=[];
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:v;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
 
@@ -887,15 +942,43 @@ function setDecimalSep(s){
 }
 window.setUnitSystem=setUnitSystem;window.setDecimalSep=setDecimalSep;
 
-/* aviso corto abajo de la pantalla */
-function suiteToast(msg){
+/* aviso corto abajo de la pantalla. acc={t,fn} agrega un botón, por ejemplo Deshacer, y lo deja más tiempo */
+function suiteToast(msg,acc){
   let t=document.getElementById('suite_toast');
   if(!t){t=document.createElement('div');t.id='suite_toast';t.className='suite-toast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');document.body.appendChild(t);}
-  const txt=msg||'Listo';
-  t.textContent=txt;t.classList.toggle('multi',txt.length>38);void t.offsetWidth;t.classList.add('show');
+  const txt=msg||'Listo',fuera=()=>t.classList.remove('show');
+  t.textContent=txt;t.classList.toggle('multi',txt.length>38);t.classList.toggle('con-acc',!!acc);
+  if(acc){const b=document.createElement('button');b.type='button';b.textContent=acc.t;b.addEventListener('click',()=>{fuera();acc.fn();});t.appendChild(b);}
+  void t.offsetWidth;t.classList.add('show');
   clearTimeout(suiteToast._t);
-  suiteToast._t=setTimeout(()=>t.classList.remove('show'),Math.min(8000,Math.max(1400,1400+(txt.length-20)*55)));
+  suiteToast._t=setTimeout(fuera,acc?8000:Math.min(9000,Math.max(2200,2200+(txt.length-20)*60)));
 }
+/* error al cargar: además del aviso, queda escrito junto al botón de cargar del módulo (me, fo, se, mu o arm) hasta la siguiente carga */
+function errorCarga(mod,msg,corto){
+  const d=$(mod+'_cargar').closest('.arm-drop');let e=$(mod+'_err');
+  if(!e){if(!msg)return;e=document.createElement('div');e.id=mod+'_err';e.className='arm-warn';e.setAttribute('role','alert');d.after(e);}
+  e.hidden=!msg;e.textContent=msg||'';if(msg)suiteToast(corto||msg);
+}
+const noAbre=(mod,n)=>errorCarga(mod,'No se pudo abrir «'+n+'». El archivo está dañado o no es una imagen. Pídelo otra vez en PNG o JPG.','No se pudo abrir: '+n),
+  noEsImagen=mod=>errorCarga(mod,'Solo se pueden cargar imágenes PNG, JPG o WebP. Si tienes un PDF o un archivo de Illustrator, expórtalo primero como PNG.','Solo se pueden cargar imágenes PNG, JPG o WebP.');
+
+/* ═══ Trabajo sin terminar de Mejorar, Quitar fondo y Semitonos: se guarda solo en el dispositivo y vuelve al recargar.
+   Cada módulo usa sus claves («fondo», «fondo_img»…). La marca en localStorage dice si hay algo que abrir. ═══ */
+const Trabajo=(function(){
+  const pend=new Map(),sueltos=[];let dbp=null,mal=false,ult=Promise.resolve(),escribe=0;
+  const db=()=>dbp||(dbp=new Promise((ok,no)=>{const q=indexedDB.open('armador-trabajo',1);q.onupgradeneeded=()=>q.result.createObjectStore('t');q.onsuccess=()=>{q.result.onversionchange=()=>{q.result.close();dbp=null;};ok(q.result);};q.onerror=()=>no(q.error);}).catch(e=>{dbp=null;throw e;}));
+  const tx=async(m,f)=>{const d=await db();return new Promise((ok,no)=>{const t=d.transaction('t',m),r=f(t.objectStore('t'));t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>no(t.error);});};
+  function ya(k){const p=pend.get(k);if(!p)return;clearTimeout(p.t);pend.delete(k);escribe++;ult=ult.then(async()=>{const v=await p.fn();if(v)await tx('readwrite',o=>o.put(v,k));mal=false;if(v)LS.set('armador_trabajo_'+k,'1');}).catch(e=>{mal=true;console.warn('Trabajo: no se guardó',e);}).finally(()=>{escribe--;});}
+  const todo=()=>[...pend.keys()].forEach(ya);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')todo();});window.addEventListener('pagehide',todo);
+  window.addEventListener('beforeunload',e=>{const falta=pend.size||escribe;todo();if((falta||mal)&&sueltos.some(f=>f())){e.preventDefault();e.returnValue='';}}); // solo pregunta si algo no alcanzó a guardarse
+  return{
+    guardar(k,fn,ms){const p=pend.get(k);if(p)clearTimeout(p.t);pend.set(k,{fn,t:setTimeout(()=>ya(k),ms==null?500:ms)});},
+    hay:k=>LS.get('armador_trabajo_'+k,'')==='1',leer:k=>tx('readonly',o=>o.get(k)),sinEnviar:f=>{sueltos.push(f);},
+    listo:async()=>{todo();await ult;}
+  };
+})();
+window.__trabajo=Trabajo;
 function confirmReset(msg){return confirm(msg);}
 
 /* ═══════════════════════════════════════════════════════════
@@ -1126,11 +1209,12 @@ function confirmReset(msg){return confirm(msg);}
   const nap=()=>new Promise(r=>setTimeout(r,0));
   /* Prueba órdenes conocidos y luego cambios al azar (semilla fija) durante un máximo de 0,4 s. */
   async function optimize(items,uw,uh,sep,canRot,tk,ms){
-    const n=items.length,idx=items.map((_,i)=>i);let best=null;
+    const n=items.length,idx=items.map((_,i)=>i);let best=null,fin=null; // fin: a igual largo, el que gira menos piezas
     const fits=(i,r)=>{const w=r?items[i].h:items[i].w,h=r?items[i].w:items[i].h;return w<=uw+1e-9&&h<=uh+1e-9;};
     const norm=r=>r.map((v,i)=>fits(i,v)?v:(canRot&&fits(i,1-v)?1-v:v));
     const attempt=(o,r)=>{
       const p=place(items,o,r,uw,uh,sep);if(!p)return;
+      const nr=p.out.reduce((a,q)=>a+(q.r?1:0),0);if(!fin||p.cost<fin.cost-1e-6||p.cost<=fin.cost+1e-6&&nr<fin.nr)fin={cost:p.cost,out:p.out,nr};
       if(!best||p.cost<=best.cost+1e-9){
         if(!r){r=[];p.out.forEach(q=>{r[q.i]=q.r;});}
         best={cost:p.cost,out:p.out,o:o.slice(),r:r.slice()};
@@ -1141,7 +1225,7 @@ function confirmReset(msg){return confirm(msg);}
       attempt(o,norm(idx.map(()=>0)));
       if(canRot){attempt(o,null);attempt(o,norm(idx.map(()=>1)));}
     }
-    if(!best||n<2)return best;
+    if(!best||n<2)return fin;
     const low=items.reduce((a,i)=>a+i.w*i.h,0)/uw;
     let seed=7;const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff;};
     const t0=performance.now();let t1=t0,it=0;
@@ -1160,7 +1244,7 @@ function confirmReset(msg){return confirm(msg);}
       }
       attempt(o,r);
     }
-    return best;
+    return fin;
   }
   let ahorro=0,vieja=false; // vieja: mesa guardada antes de la V1.8.0, acomodada por cuadros
   const conId=pz=>pz.map(p=>Object.assign({id:uid('p')},p));
@@ -1280,7 +1364,7 @@ function confirmReset(msg){return confirm(msg);}
     fut.push(hist.pop());volver();
   }
   function rehacer(){if(fut.length){hist.push(fut.pop());volver();}}
-  function volver(){token++;busy=false;ahorro=0;noFit=[];S=JSON.parse(hist[hist.length-1]);sel=null;refresh();persist();}
+  function volver(){parar();ahorro=0;noFit=[];S=JSON.parse(hist[hist.length-1]);sel=null;refresh();persist();}
 
   /* ── revisión de la mesa ── */
   function problems(s){
@@ -1438,7 +1522,7 @@ function confirmReset(msg){return confirm(msg);}
       const el=document.createElement('div');el.className='arm-r';el.dataset.id=d.id;
       el.innerHTML='<div class="arm-th"></div><div class="arm-m"><div class="arm-n"><b></b><span class="arm-d arm-dpi"></span><span class="arm-d fo" hidden title="La imagen no trae transparencia: su fondo se imprime">con fondo</span><span class="arm-d med su" hidden title="Tiene brillos o sombras semitransparentes: en DTF salen con un halo blanco">semitransparente</span>'+(d.semi?'<span class="arm-d arm-semi">semitono</span>':'')+
         '<button type="button" class="arm-x" data-arm="quitar" aria-label="Quitar diseño"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"></path><path d="M6 6l12 12"></path></svg></button></div>'+
-        '<div class="arm-f"><div><label>Tamaño</label><select class="arm-sz" aria-label="Tamaño"></select></div><div><label>Ancho ('+unitLabelText('len')+')</label><input class="arm-dw" type="text" inputmode="decimal" data-utype="len" aria-label="Ancho"></div><div><label>Alto ('+unitLabelText('len')+')</label><input class="arm-dh" type="text" inputmode="decimal" data-utype="len" aria-label="Alto"></div><div><label>Cant.</label><input class="arm-dq" type="text" inputmode="numeric" aria-label="Cantidad"></div></div>'+'<div class="arm-envs">'+(d.semi?'':'<button type="button" class="arm-env" data-arm="mejorar" hidden>Mejorar calidad</button><button type="button" class="arm-env" data-arm="fondo" hidden>Quitar fondo</button><button type="button" class="arm-env" data-arm="semitonos">Semitonos</button>')+'<button type="button" class="arm-env" data-arm="muestra">Ver en producto</button><button type="button" class="arm-env" data-arm="llenar" title="Agrega copias hasta completar el largo">Llenar el pliego</button></div><div class="arm-cu muted"></div>'+'</div>';
+        '<div class="arm-f"><div><label>Tamaño</label><select class="arm-sz" aria-label="Tamaño"></select></div><div><label>Ancho ('+unitLabelText('len')+')</label><input class="arm-dw" type="text" inputmode="decimal" data-utype="len" aria-label="Ancho"></div><div><label>Alto ('+unitLabelText('len')+')</label><input class="arm-dh" type="text" inputmode="decimal" data-utype="len" aria-label="Alto"></div><div><label>Cant.</label><input class="arm-dq" type="text" inputmode="numeric" aria-label="Cantidad"></div></div>'+'<div class="arm-envs">'+(d.semi?'':'<button type="button" class="arm-env" data-arm="mejorar" hidden>Mejorar calidad</button><button type="button" class="arm-env" data-arm="fondo" hidden>Quitar fondo</button><button type="button" class="arm-env ex" data-arm="semitonos">Semitonos</button>')+'<button type="button" class="arm-env ex" data-arm="muestra">Ver en producto</button><button type="button" class="arm-env ex" data-arm="llenar" title="Agrega copias hasta completar el largo">Llenar el pliego</button><button type="button" class="arm-env b-mas" data-arm="mas" aria-expanded="false">Más</button></div><div class="arm-cu muted"></div>'+'</div>';
       el.querySelector('b').textContent=nameOf(d.id);el.querySelector('b').title=nameOf(d.id);
       host.appendChild(el);
     });
@@ -1513,7 +1597,7 @@ function confirmReset(msg){return confirm(msg);}
     if(sm.length)w.push('«'+nameOf(sm[0].id)+'» tiene semitono y le cambiaste el tamaño: los puntos se deforman. Devuélvele '+len(semiW(sm[0]),2)+' de ancho o vuelve a crearlo en Semitonos.');
     const sv=S.designs.filter(suave),q=sv.length?'«'+nameOf(sv[0].id)+'»'+(sv.length>1?' y '+plural(sv.length-1,'diseño más','diseños más'):''):'';
     $('arm_su').hidden=!q||!!c.mir;$('arm_su').firstElementChild.textContent=c.sol?'«Bordes sólidos» corta los brillos y sombras de '+q+'. Mira en la mesa cómo queda.':q+(sv.length>1?' tienen':' tiene')+' partes semitransparentes. En DTF salen con un halo blanco. En sublimación no hay problema.';
-    $('arm_warn').hidden=!w.length;$('arm_warn').textContent=w.join(' ');
+    $('arm_warn').hidden=!w.length;$('arm_warn').textContent=w.join(' ');fillRev();
     $('arm_info').textContent=busy?(c.forma?'Buscando cómo encajar las piezas…':'Acomodando…'):!has?'':(S.man?'Acomodo a mano: lo que agregues entra en los espacios libres. Acomodar vuelve a ordenar todo.':'Toca una pieza para elegirla; luego arrástrala para moverla.')+(vieja&&c.forma&&!S.man&&S.pieces.length>1?' Toca Acomodar para que las piezas entren en los espacios vacíos.':'')+(c.forma&&!S.man&&ahorro>.5?' Encajar por la forma te ahorra '+len(ahorro)+'.':'')+(c.fila&&!S.man&&ahorro<-.5?' Las filas gastan '+len(-ahorro)+' más que el acomodo libre.':'')+(!busy&&has&&c.cont&&viewH(cur)>c.h?' Desliza dentro de la mesa para ver el resto del pliego.':'');
   }
   /* ── costo: el precio es por metro (o pie) de rollo y se guarda en centímetros. Cada pieza paga según el espacio que ocupa ── */
@@ -1544,7 +1628,7 @@ function confirmReset(msg){return confirm(msg);}
   }
   const ir=i=>$(i).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
   $('arm_bar_v').addEventListener('click',()=>ir('arm_card_mesa'));$('arm_bar_x').addEventListener('click',()=>ir('arm_card_out'));window.addEventListener('modulo:abierto',barra);
-  function refresh(){fillCfg();info();fillRows();costos();barra();draw();if(window.__svRefresh)try{window.__svRefresh();}catch(e){}}
+  function refresh(){fillCfg();info();fillRows();costos();barra();fillRev();$('arm_inicio').hidden=!!S.designs.length;draw();if(window.__svRefresh)try{window.__svRefresh();}catch(e){}}
 
   /* ── cargar imágenes ── */
   async function decode(blob){
@@ -1593,7 +1677,7 @@ function confirmReset(msg){return confirm(msg);}
   async function addFiles(list){
     const files=[...list].filter(f=>/^image\/(png|jpeg|webp)$/.test(f.type)||/\.(png|jpe?g|webp)$/i.test(f.name));
     const otros=list.length-files.length,bad=[];
-    if(!files.length){if(list.length)suiteToast('Solo se pueden cargar imágenes PNG, JPG o WebP.');return;}
+    errorCarga('arm','');if(!files.length){if(list.length)noEsImagen('arm');return;}
     if(loading){suiteToast('Espera a que terminen de cargar las imágenes anteriores.');return;}
     loading=true;const st=$('arm_estado'),txt0=st.textContent;let ok=0;
     for(let i=0;i<files.length;i++){
@@ -1609,7 +1693,7 @@ function confirmReset(msg){return confirm(msg);}
     loading=false;st.textContent=txt0;$('arm_files').value='';
     if(ok)changed();
     const m=[];if(bad.length)m.push('No se pudo abrir: '+bad.slice(0,3).join(', ')+(bad.length>3?'…':''));if(otros)m.push(plural(otros,'archivo no es una imagen compatible','archivos no son imágenes compatibles'));
-    if(m.length)suiteToast(m.join('. '));
+    if(m.length)errorCarga('arm',m.join('. ')+'.'+(bad.length?' Puede estar dañado, vacío o no ser una imagen. Pídelo otra vez en PNG o JPG.':' Usa PNG, JPG o WebP.'),m.join('. '));
   }
 
   /* ── guardar en el dispositivo (IndexedDB) ── */
@@ -1690,6 +1774,7 @@ function confirmReset(msg){return confirm(msg);}
     const z=sizeOf(S.cfg.def)||sizeOf('std'),d={id,w:z[2],p:z[0],q:1};if(o.semi){d.semi=1;d.w=semiW(d);d.p='x';}else if(o.w){d.w=o.w*srcRect(id)[2]/H.get(id).pw;d.p='x';}
     S.designs.push(d);changed();return true;
   };
+  window.__armSizes=SIZES;window.__armTam=()=>(sizeOf(S.cfg.def)||sizeOf('std'))[2];
   window.__armPNG=codePNG;window.__armDecode=decode;window.__armDownload=download;
   /* «Mis mesas»: guardados por nombre (los maneja app.js) */
   window.__armState=()=>JSON.parse(snap());
@@ -1879,6 +1964,19 @@ function confirmReset(msg){return confirm(msg);}
     const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
   }
+  /* Lo que saldría mal aunque el archivo se cree bien: diseños con fondo (en sublimación el blanco no se imprime) y de baja resolución */
+  function revisar(){
+    const D=S.designs.filter(d=>S.pieces.some(p=>p.d===d.id)),op=S.cfg.mir?[]:D.filter(d=>(H.get(d.id)||{}).op),lo=D.filter(d=>dpiOf(d)<150);
+    return{op,lo,k:op.map(d=>d.id).concat('|',lo.map(d=>d.id+dpiOf(d))).join()};
+  }
+  let visto=''; // lo que la persona ya aceptó exportar así: no se le vuelve a preguntar
+  function fillRev(){
+    const v=revisar(),t=(l,uno,varios)=>l.length===1?'«'+nameOf(l[0].id)+'» '+uno:l.length+' diseños '+varios;$('arm_rev').hidden=!(v.op.length||v.lo.length);
+    $('arm_rev_f').hidden=!v.op.length;$('arm_rev_ft').textContent=v.op.length?t(v.op,'tiene fondo y se imprime con él.','tienen fondo y se imprimen con él.'):'';
+    $('arm_rev_c').hidden=!v.lo.length;$('arm_rev_ct').textContent=v.lo.length?t(v.lo,'tiene baja calidad ('+dpiOf(v.lo[0])+' DPI): saldrá borroso.','tienen baja calidad: saldrán borrosos.'):'';
+    $('arm_bar_r').hidden=$('arm_rev').hidden||!$('arm_warn').hidden;
+  }
+  $('arm_rev_fb').addEventListener('click',()=>{const d=revisar().op[0];if(d)alModulo(d,'fondo');});$('arm_rev_cb').addEventListener('click',()=>{const d=revisar().lo[0];if(d)alModulo(d,'mejorar');});
   async function exportar(kind){
     if(exporting||!S.pieces.length)return;
     if(kind!=='psd'&&typeof CompressionStream==='undefined'){suiteToast('Tu navegador es muy antiguo para exportar. Actualízalo (Chrome 80, Safari 16.4 o más nuevo) e inténtalo otra vez.');return;}
@@ -1886,6 +1984,12 @@ function confirmReset(msg){return confirm(msg);}
     const pr=list.map(problems);
     if(pr.some(p=>p.over||p.out)&&!confirm('Hay piezas encimadas o que se salen de la mesa. ¿Exportar de todos modos?'))return;
     if(noFit.length&&!confirm('Hay diseños que no cupieron y no saldrán en el archivo. ¿Exportar de todos modos?'))return;
+    const rv=revisar();
+    if((rv.op.length||rv.lo.length)&&rv.k!==visto){
+      const c=(n,a,b)=>n===1?'1 diseño '+a:n+' diseños '+b,q=[rv.op.length?c(rv.op.length,'con fondo','con fondo'):'',rv.lo.length?c(rv.lo.length,'en baja calidad','en baja calidad'):''].filter(x=>x).join(' y ');
+      if(!confirm('Hay '+q+'. Se imprimirá así. ¿Exportar de todos modos?\n\nSi cancelas, puedes arreglarlo con los botones que están arriba de PNG.')){$('arm_rev').scrollIntoView({block:'center'});return;}
+      visto=rv.k;
+    }
     if(kind==='pdf'&&list.some(s=>outH(s)>508)){suiteToast('Una página de PDF llega hasta '+len(508,0)+'. Para este largo usa PNG o PSD.');return;}
     const psb=s=>kind==='psd'&&outH(s)*PX>PSD_MAX;
     exporting=true;const b=$('arm_'+kind),h0=b.innerHTML,note=$('arm_out_n'),n0=note.textContent;info();
@@ -2010,6 +2114,9 @@ function confirmReset(msg){return confirm(msg);}
 
   /* ── controles ── */
   $('arm_cargar').addEventListener('click',()=>$('arm_files').click());
+  $('arm_inicio').addEventListener('click',e=>{const b=e.target.closest('[data-ini]');if(!b)return;if(b.dataset.ini==='lista')$('arm_files').click();else{Modulos.abrir(b.dataset.ini);window.scrollTo(0,0);}});
+  const plegar=on=>{$('arm_med_ab').setAttribute('aria-expanded',String(on));$('arm_med_c').hidden=!on;};plegar(LS.get('armador_medida','')==='1');
+  $('arm_med_ab').addEventListener('click',()=>{const on=$('arm_med_c').hidden;plegar(on);LS.set('armador_medida',on?'1':'0');});
   $('arm_files').addEventListener('change',()=>addFiles($('arm_files').files));
   let over=0;const conArch=e=>e.dataTransfer&&[...e.dataTransfer.types].includes('Files');
   sec.addEventListener('dragenter',e=>{if(conArch(e)){over++;sec.classList.add('arm-over');}});
@@ -2076,10 +2183,13 @@ function confirmReset(msg){return confirm(msg);}
     const env=e.target.closest('[data-arm="semitonos"],[data-arm="fondo"],[data-arm="mejorar"],[data-arm="muestra"]');
     if(env){
       alModulo(design(row.dataset.id),env.dataset.arm);
+    }else if(e.target.closest('[data-arm="mas"]')){const b=e.target.closest('button'),on=!row.classList.contains('mas');row.classList.toggle('mas',on);b.setAttribute('aria-expanded',String(on));b.textContent=on?'Menos':'Más';
     }else if(e.target.closest('[data-arm="llenar"]')){if(!busy)llenar(design(row.dataset.id));
     }else if(e.target.closest('[data-arm="quitar"]')){
-      const id=row.dataset.id;S.designs=S.designs.filter(d=>d.id!==id);S.pieces=S.pieces.filter(p=>p.d!==id);sel=null;
+      const id=row.dataset.id,q=(design(id)||{}).q,nom=nameOf(id),antes=hist[hist.length-1];S.designs=S.designs.filter(d=>d.id!==id);S.pieces=S.pieces.filter(p=>p.d!==id);sel=null;
       if(S.man){compact();settled();}else repack();
+      suiteToast('Quitaste «'+(nom.length>28?nom.slice(0,27)+'…':nom)+'»'+(q>1?' ('+q+' copias)':''),{t:'Deshacer',fn(){ // si todavía está acomodando, el cambio aún no entró al historial
+        if(hist[hist.length-1]===antes)volver();else if(hist[hist.length-2]===antes)undo();else suiteToast('Ya hiciste otros cambios. Usa Deshacer, junto a Acomodar.');}});
     }else if(!e.target.closest('input,select,button')){const p=S.pieces.find(q=>q.d===row.dataset.id);if(p){sel=p.id;cur=p.s;refresh();}}
   });
   $('arm_btn_reset').addEventListener('click',()=>{
@@ -2273,8 +2383,11 @@ document.addEventListener('paste',e=>{ // pegar una imagen copiada: entra al mó
       $('se_dpi').textContent='La imagen tiene '+q+' DPI a este tamaño'+(q>=250?': buena calidad.':q>=150?': aceptable.':': se verá borrosa. Usa un tamaño menor o una imagen más grande.');
     }
     const u=medir();$('se_med').hidden=!u;if(u){$('se_med_t').textContent='Lo que lleva tinta mide cerca de '+largo(u[0],1).replace(/ \D+$/,'')+' × '+largo(u[1],1)+': lo oscuro de las orillas no se imprime.';$('se_med_b').hidden=D.aj===D.w||D.w*D.w/u[0]>58||D.w*D.w/u[0]*D.ph/D.pw>100;$('se_med_b').textContent='Que lo impreso mida '+largo(D.w,1)+' de ancho';}
-    histo();pintar();
+    const s=$('se_tama'),op='<option value="x">Otra medida</option>'+window.__armSizes.map(z=>'<option value="'+z[0]+'">'+z[1]+' ('+largo(z[2],1)+')</option>').join('');if(s.dataset.o!==op){s.innerHTML=op;s.dataset.o=op;}
+    const es=z=>D&&Math.abs(z[2]-D.w)<.006,z=D&&(window.__armSizes.find(z=>z[0]===D.p&&es(z))||window.__armSizes.find(es));s.value=z?z[0]:'x';s.disabled=!D;
+    recuerda();histo();pintar();
   }
+  $('se_tama').addEventListener('change',()=>{const z=window.__armSizes.find(z=>z[0]===$('se_tama').value);if(!D)return;if(!z){$('se_w').focus();$('se_w').select();return;}D.p=z[0];D.w=Math.min(z[2],100*D.pw/D.ph);mostrar();});
   let mide={};
   function medir(){ // tamaño del dibujo que sale con puntos, si es menor que la imagen
     if(!D)return null;const k0=JSON.stringify(V);
@@ -2326,17 +2439,29 @@ document.addEventListener('paste',e=>{ // pegar una imagen copiada: entra al mó
 
   /* ── cargar, enviar y descargar ── */
   let carga=0;
-  async function cargar(o){ // o={blob,name,w?}
-    const n=++carga;let im;
-    try{im=await window.__armDecode(o.blob);}catch(e){suiteToast('No se pudo abrir: '+o.name);return false;}
+  function recuerda(){if(!D)return;const q=D;Trabajo.guardar('semitonos',()=>D===q&&{id:q.id,name:q.name,de:q.de,w:q.w,aj:q.aj,p:q.p});}
+  let vuelve=null;
+  function recuperar(){ // el diseño que quedó abierto la última vez
+    return vuelve=vuelve||(async()=>{
+      if(D||!Trabajo.hay('semitonos')||!Trabajo.hay('semitonos_img'))return;$('se_vacio').textContent='Abriendo lo que dejaste…';
+      try{const t=await Trabajo.leer('semitonos'),g=await Trabajo.leer('semitonos_img');if(t&&g&&t.id===g.id&&await abrir({blob:g.blob,name:t.name,de:t.de},t)&&Modulos.actual()==='semitonos')suiteToast('Aquí sigue «'+t.name+'», como lo dejaste.');}catch(e){console.warn('Semitonos: no se pudo recuperar',e);}
+      $('se_vacio').textContent='Carga un diseño para ver aquí el semitono.';
+    })();
+  }
+  async function cargar(o){await recuperar();return abrir(o);}
+  async function abrir(o,t){ // o={blob,name,w?}; t: lo guardado de la última vez
+    const n=++carga;let im;if(!t)errorCarga('se','');
+    try{im=await window.__armDecode(o.blob);}catch(e){if(!t)noAbre('se',o.name);return false;}
     if(n!==carga)return false;
     let pw=im.naturalWidth||im.width,ph=im.naturalHeight||im.height;const bb=window.__armBB(im,pw,ph);
     if(bb&&(bb[2]<pw||bb[3]<ph)){const q=await createImageBitmap(im,...bb);if(im.close)im.close();im=q;if(o.w)o.w*=bb[2]/pw;pw=bb[2];ph=bb[3];if(n!==carga)return false;} // sin bordes vacíos: el ancho es el del dibujo
     if(D&&D.im.close)D.im.close();const nat=pw/PX;
-    D={im,pw,ph,name:o.name,de:o.de,w:Math.min(58,100*pw/ph,o.w||(nat>=6&&nat<=40?nat:28))};chica=null;L.inicio();contar();mostrar();return true;
+    D={im,pw,ph,id:t?t.id:Date.now(),name:o.name,de:o.de,w:Math.min(58,100*pw/ph,o.w||(nat>=20&&nat<=40?nat:window.__armTam()))}; // sin medida conocida, la misma con la que entra a la mesa
+    if(t){D.w=t.w;D.aj=t.aj;D.p=t.p;}else{const b=o.blob,id=D.id;Trabajo.guardar('semitonos_img',()=>({id,blob:b}),0);}
+    chica=null;L.inicio();contar();mostrar();return true;
   }
   const elegir=fs=>{const f=[...fs].find(f=>/^image\/(png|jpeg|webp)$/.test(f.type)||/\.(png|jpe?g|webp)$/i.test(f.name));
-    if(!f){if(fs.length)suiteToast('Solo se pueden cargar imágenes PNG, JPG o WebP.');return;}
+    if(!f){if(fs.length)noEsImagen('se');return;}
     if(fs.length>1)suiteToast('Aquí se trabaja un diseño a la vez. Se cargó «'+f.name+'».');return cargar({blob:f,name:f.name.replace(/\.[^.]+$/,'')});};
   $('se_cargar').addEventListener('click',()=>$('se_file').click());
   $('se_file').addEventListener('change',async()=>{const i=$('se_file');await elegir(i.files);i.value='';});
@@ -2354,7 +2479,7 @@ document.addEventListener('paste',e=>{ // pegar una imagen copiada: entra al mó
   const alArmador=ap=>async(blob,name)=>{if(!await Volver.mandar({blob,name,semi:1,de:D.de},ap)){suiteToast('El resultado quedó vacío: con estos niveles no se imprime nada.');Modulos.abrir('semitonos');}};
   $('se_enviar').addEventListener('click',()=>hacer('se_enviar',alArmador()));$('se_ap').addEventListener('click',()=>hacer('se_ap',alArmador(1)));
   Modulos.recibir('semitonos',cargar);
-  window.addEventListener('modulo:abierto',()=>{if(Modulos.actual()==='semitonos')mostrar();});
+  window.addEventListener('modulo:abierto',()=>{if(Modulos.actual()==='semitonos'){recuperar();mostrar();}});
   window.addEventListener('armador:tema',()=>{histo();});
   window.addEventListener('resize',pintar);
   ALL_RECALCS.push(mostrar);
@@ -2414,7 +2539,7 @@ const IA=(function(){
 (function(){
   const sec=$('view-fondo'),BAND=512,MAX=36e6,KEY='armador_fondo',PASO=2.2;
   const base={t:12,s:2,c:0,hue:0,mot:0,f:50},LIM={t:[1,100],s:[0,5],c:[0,5],f:[5,95]};
-  let V=Object.assign({},base),bg='t',ver='res',D=null,toques=[],creando=false,reloj=0,modo='liso',mano='mira',ultima='toque',grosor=18,pensando=false;
+  let V=Object.assign({},base),bg='t',ver='res',D=null,T={liso:[],ia:[]},toques=T.liso,creando=false,reloj=0,modo='liso',mano='mira',ultima='toque',grosor=18,pensando=false;
   try{const o=JSON.parse(LS.get(KEY,'{}'));Object.keys(LIM).forEach(k=>{if(o[k]>=LIM[k][0]&&o[k]<=LIM[k][1])V[k]=Math.round(o[k]);});V.mot=o.mot?1:0;if(/^[tnbg]$/.test(o.bg))bg=o.bg;}catch(e){}
   const recordar=()=>LS.set(KEY,JSON.stringify(Object.assign({bg},V)));
   const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
@@ -2585,7 +2710,7 @@ const IA=(function(){
     sec.querySelectorAll('[data-fver]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fver===ver)));
     sec.querySelectorAll('[data-fbg]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fbg===bg)));
     L.rotulos();$('fo_vacio').hidden=!!D;$('fo_nom').textContent=D?D.name:'';
-    const listo=!!(D&&D.R)&&!creando&&!pensando&&(modo==='liso'||!!D.q);['fo_semi','fo_arm','fo_png'].forEach(i=>{$(i).disabled=!listo;});Volver.boton(D,'fo_arm','fo_ap',creando);$('fo_undo').parentNode.hidden=!toques.length;$('fo_undo').disabled=creando||pensando;
+    const listo=!!(D&&D.R)&&!creando&&!pensando&&(modo==='liso'||!!D.q);['fo_semi','fo_arm','fo_png','fo_mu'].forEach(i=>{$(i).disabled=!listo;});$('fo_mu').hidden=!(D&&D.volver==='muestra');Volver.boton(D,'fo_arm','fo_ap',creando);$('fo_undo').parentNode.hidden=!toques.length;$('fo_undo').disabled=creando||pensando;
     $('fo_undo').textContent='Deshacer'+(toques.length>1?' ('+toques.length+')':'');
     $('fo_pct').textContent=D&&D.R&&(modo==='liso'||D.q)?Math.round(D.R.quit*100)+' % quitado':'';
     ia();
@@ -2595,7 +2720,7 @@ const IA=(function(){
   }
   function calcular(){clearTimeout(reloj);reloj=0;if(!D)return;
     if(modo==='ia'){if(D.q&&D.qf!==V.f){D.qd=afinar(D.d,D.W,D.H,D.q,1-V.f/100);D.qf=V.f;}D.R=recortar(D.q?D.qd:D.d,D.W,D.H,Object.assign({},V,{s:0,hue:0,mot:V.mot||D.jpg,pal:!V.mot}),null,toques);}
-    else D.R=recortar(D.d,D.W,D.H,Object.assign({},V,{mot:V.mot||D.jpg,pal:!V.mot}),D.c,toques);mostrar();}
+    else D.R=recortar(D.d,D.W,D.H,Object.assign({},V,{mot:V.mot||D.jpg,pal:!V.mot}),D.c,toques);recuerda();mostrar();}
   function pronto(){recordar();clearTimeout(reloj);reloj=setTimeout(calcular,D&&D.W*D.H>2e6?140:20);}
   Object.keys(LIM).forEach(k=>{
     const el=$('fo_'+k),r=$('fo_'+k+'_r'),val=()=>{const v=Math.round(parseEU(el.value));return el.value.trim()&&v>=LIM[k][0]&&v<=LIM[k][1]?v:null;};
@@ -2606,7 +2731,7 @@ const IA=(function(){
   ['hue','mot'].forEach(k=>$('fo_'+k).addEventListener('change',()=>{V[k]=$('fo_'+k).checked?1:0;pronto();}));
   $('fo_color').addEventListener('input',()=>{if(!D)return;const h=$('fo_color').value;D.c=[1,3,5].map(i=>parseInt(h.substr(i,2),16));D.mano=true;pronto();});
   $('fo_auto').addEventListener('click',()=>{D.c=D.det.c||null;D.mano=false;calcular();});
-  $('fo_undo').addEventListener('click',()=>{toques.pop();calcular();});
+  $('fo_undo').addEventListener('click',()=>{toques.pop();D.salio=0;calcular();});
   sec.addEventListener('click',e=>{const b=e.target.closest('[data-fver],[data-fbg]');if(!b)return;if(b.dataset.fver)ver=b.dataset.fver;else{bg=b.dataset.fbg;recordar();}mostrar();});
   /* ── con IA ── */
   let seg=0,crono=0,fase='';
@@ -2620,14 +2745,17 @@ const IA=(function(){
     $('fo_iat').textContent=pensando?fase:D&&D.q?'Listo. Compáralo con «Original»: la IA puede borrar partes del diseño. Se corrige con el lápiz.':LS.get('armador_ia','')?'Ya está descargada en este dispositivo.'+(t?' Tarda unos '+t+' segundos.':''):'La primera vez descarga unos 57 MB: mejor con wifi. Después funciona sin internet. Tus imágenes no se suben.';
     $('fo_barra').hidden=!pensando;
   }
+  async function chica(blob){ // la imagen a 1024 × 1024 sobre blanco, como la espera la IA
+    const n=IA.Z,c=mk(n,n),x=c.getContext('2d',{willReadFrequently:true}),im=await createImageBitmap(blob);x.fillStyle='#fff';x.fillRect(0,0,n,n);x.imageSmoothingQuality='high';x.drawImage(im,0,0,n,n);im.close();
+    const d=x.getImageData(0,0,n,n).data;c.width=c.height=1;return d;
+  }
   async function pensar(){
     if(pensando){IA.cancelar();return;}if(!D||creando)return;
     if(typeof DecompressionStream==='undefined'||typeof WebAssembly==='undefined'){suiteToast('Tu navegador es muy antiguo para la IA. Actualízalo (Chrome 80, Safari 16.4 o más nuevo).');return;}
-    const q=D,n=IA.Z,c=mk(n,n),x=c.getContext('2d',{willReadFrequently:true});pensando=true;fase='Preparando…';$('fo_barra').firstElementChild.style.width='0';mostrar();
+    const q=D;pensando=true;fase='Preparando…';$('fo_barra').firstElementChild.style.width='0';mostrar();
     const barra=(p,t)=>{fase=t;$('fo_iat').textContent=t;$('fo_barra').firstElementChild.style.width=Math.round(p*100)+'%';};
     try{
-      const im=await createImageBitmap(q.blob);x.fillStyle='#fff';x.fillRect(0,0,n,n);x.imageSmoothingQuality='high';x.drawImage(im,0,0,n,n);im.close();
-      const ch=x.getImageData(0,0,n,n).data,t=+LS.get('armador_ia_seg','0')||20,nueva=!LS.get('armador_ia','');
+      const ch=await chica(q.blob),t=+LS.get('armador_ia_seg','0')||20,nueva=!LS.get('armador_ia','');
       const m=await IA.mascara(ch,(f,p)=>{
         if(f==='carga'){barra(p*.4,(nueva?'Descargando la IA: ':'Abriendo la IA: ')+Math.round(p*100)+' %');return;}
         LS.set('armador_ia','1');seg=Date.now();const paso=()=>{const s=(Date.now()-seg)/1000;barra(.4+.58*(1-Math.exp(-1.6*s/t)),'Buscando el diseño… '+Math.round(s)+' s');};paso();crono=setInterval(paso,500);
@@ -2637,14 +2765,14 @@ const IA=(function(){
       let mx=0;for(const v of m)if(v>mx)mx=v;
       if(mx<.3){suiteToast('La IA no encontró un diseño claro en esta imagen. Prueba con «Un solo color» o con el lápiz.');return;}
       for(let i=0;i<m.length;i++)m[i]=Math.min(1,m[i]/mx);
-      q.q=preparar(m,ch);q.qf=null;toques=[];
+      q.q=preparar(m,ch);q.qf=null;const g=Uint8Array.from(m,v=>Math.round(v*255)),id=q.id;Trabajo.guardar('fondo_ia',()=>({id,m:g}),0); // los retoques se quedan: van encima de la máscara
     }catch(e){
       if(e.message!=='cancelado'){console.warn('IA: no se pudo usar',e);suiteToast(e.message==='parte'?'No se pudo descargar la IA. Revisa tu conexión y que la carpeta «ia» esté junto a la app.':'Este dispositivo no pudo usar la IA: suele ser falta de memoria. Cierra otras apps o prueba en una computadora.');}
-    }finally{clearInterval(crono);pensando=false;c.width=c.height=1;if(D)calcular();else mostrar();}
+    }finally{clearInterval(crono);pensando=false;if(D)calcular();else mostrar();}
   }
   $('fo_ir').addEventListener('click',pensar);
   sec.addEventListener('click',e=>{const b=e.target.closest('[data-fmodo],[data-mano]');if(!b||b.disabled)return;
-    if(b.dataset.mano){usar(b.dataset.mano);return;}if(b.dataset.fmodo===modo)return;modo=b.dataset.fmodo;toques=[];if(D)calcular();else mostrar();});
+    if(b.dataset.mano){usar(b.dataset.mano);return;}if(b.dataset.fmodo===modo)return;modo=b.dataset.fmodo;toques=T[modo];if(D)calcular();else mostrar();}); // cada modo conserva sus retoques
   function usar(m){mano=m;if(m!=='mira')ultima=m;mostrar();if(conPincel())ejemplar();else circulo();}
   $('fo_lapiz').addEventListener('click',()=>usar(mano==='mira'?ultima:'mira'));
   $('fo_grosor').addEventListener('input',()=>{grosor=+$('fo_grosor').value;ejemplar();});
@@ -2654,7 +2782,7 @@ const IA=(function(){
     if(toques.length>=240){suiteToast('Llegaste al máximo de toques.');return;}
     const s=[0,0,0];let n=0;for(let b=Math.max(0,y-1);b<=Math.min(D.H-1,y+1);b++)for(let a=Math.max(0,x-1);a<=Math.min(D.W-1,x+1);a++){const i=(b*D.W+a)*4;for(let j=0;j<3;j++)s[j]+=D.d[i+j];n++;}
     const i=(y*D.W+x)*4,m=s.map(v=>Math.round(v/n)),e=Math.hypot(m[0]-D.d[i],m[1]-D.d[i+1],m[2]-D.d[i+2]);
-    toques.push({x,y,c:e>V.t*PASO?[D.d[i],D.d[i+1],D.d[i+2]]:m});calcular();
+    toques.push({x,y,c:e>V.t*PASO?[D.d[i],D.d[i+1],D.d[i+2]]:m});D.salio=0;calcular();
   }
   let mov=null,traza=null;
   const punto=e=>{const r=cv.getBoundingClientRect(),s=cv.width/r.width;return[vis.x0+((e.clientX-r.left)*s-vis.dx)/vis.k-.5,vis.y0+((e.clientY-r.top)*s-vis.dy)/vis.k-.5];}; // medido desde el centro de cada píxel, para pintar justo dentro del círculo
@@ -2668,7 +2796,7 @@ const IA=(function(){
     if(!mov||e.pointerId!==mov.id)return;const dx=e.clientX-mov.x,dy=e.clientY-mov.y;if(Math.hypot(dx,dy)>6)mov.m=true;if(L.zoom&&mov.m)L.arrastra(mov,dx,dy);
   });
   cv.addEventListener('pointercancel',()=>{mov=null;if(traza&&traza.e)traza=null;if(traza)soltar();});
-  function soltar(){traza=null;let n=0;const z=D.R.out;for(let i=3;i<z.length;i+=4)if(!z[i])n++;D.R.quit=n/(D.W*D.H);mostrar();}
+  function soltar(){traza=null;let n=0;const z=D.R.out;for(let i=3;i<z.length;i+=4)if(!z[i])n++;D.R.quit=n/(D.W*D.H);D.salio=0;recuerda();mostrar();}
   cv.addEventListener('pointerup',e=>{
     if(traza){if(e.pointerId===traza.id){if(traza.e)empezar();soltar();}return;}
     const m=mov;mov=null;if(!m||m.m||!vis||!D.R||creando||pensando)return;const r=cv.getBoundingClientRect(),s=cv.width/r.width;
@@ -2682,19 +2810,36 @@ const IA=(function(){
 
   /* ── cargar, enviar y descargar ── */
   let carga=0;
-  async function cargar(o){ // o={blob,name,w?}
-    IA.cancelar();const n=++carga;let im;try{im=await window.__armDecode(o.blob);}catch(e){suiteToast('No se pudo abrir: '+o.name);return false;}
+  /* Lo que está abierto se guarda solo: la imagen y la máscara de la IA una vez, y los ajustes y retoques en cada cambio */
+  function recuerda(){if(!D)return;const q=D;Trabajo.guardar('fondo',()=>D===q&&{id:q.id,name:q.name,w:q.w,de:q.de,volver:q.volver,c:q.c,mano:q.mano,salio:q.salio,modo,V:Object.assign({},V),T:JSON.parse(JSON.stringify(T))});}
+  const sinEnviar=()=>!!D&&!D.salio&&T.liso.length+T.ia.length>0;Trabajo.sinEnviar(sinEnviar);
+  let vuelve=null;
+  function recuperar(){ // abre lo que quedó de la última vez; solo la primera vez que se entra al módulo
+    return vuelve=vuelve||(async()=>{
+      if(D||!Trabajo.hay('fondo')||!Trabajo.hay('fondo_img'))return;$('fo_vacio').textContent='Abriendo lo que dejaste…';
+      try{const t=await Trabajo.leer('fondo'),g=await Trabajo.leer('fondo_img');if(t&&g&&t.id===g.id){const ia=Trabajo.hay('fondo_ia')&&await Trabajo.leer('fondo_ia');if(await abrir(Object.assign({blob:g.blob},t),t,ia&&ia.id===t.id?ia.m:null)&&Modulos.actual()==='fondo')suiteToast('Aquí sigue «'+t.name+'», como lo dejaste.');}}catch(e){console.warn('Quitar fondo: no se pudo recuperar',e);}
+      $('fo_vacio').textContent='Carga una imagen para quitarle el fondo.';
+    })();
+  }
+  async function cargar(o){await recuperar();return abrir(o);}
+  async function abrir(o,t,mia){ // o={blob,name,w?}; t y mia: lo guardado de la última vez
+    const n=++carga;let im;if(!t)errorCarga('fo','');try{im=await window.__armDecode(o.blob);}catch(e){if(!t)noAbre('fo',o.name);return false;}
     const W=im.naturalWidth||im.width,H=im.naturalHeight||im.height,fin=()=>{if(im.close)im.close();};
     if(n!==carga){fin();return false;}
     if(W*H>MAX){fin();suiteToast('La imagen es muy grande ('+W+' × '+H+' px). El máximo es de 36 millones de píxeles, por ejemplo 6000 × 6000.');return false;}
+    if(!t&&sinEnviar()&&!confirm('Los retoques de «'+D.name+'» no se han enviado ni descargado. ¿Cargar otra imagen y perderlos?')){fin();return false;}
     let d;try{
       d=new Uint8ClampedArray(W*H*4);const c=mk(W,Math.min(H,BAND)),x=c.getContext('2d',{willReadFrequently:true});
       for(let y=0;y<H;y+=BAND){const h=Math.min(BAND,H-y);x.clearRect(0,0,W,BAND);x.drawImage(im,0,y,W,h,0,0,W,h);d.set(x.getImageData(0,0,W,h).data,y*W*4);}c.width=c.height=1;
     }catch(e){suiteToast('Este dispositivo no tiene memoria para una imagen tan grande.');return false;}finally{fin();}
-    const det=detectar(d,W,H);D={d,W,H,blob:o.blob,name:o.name,w:o.w,de:o.de,jpg:/jpe?g/.test(o.blob.type),det,c:det.c||null,mano:false};toques=[];V.hue=0;L.inicio();calcular();return true;
+    const det=detectar(d,W,H);let ch=null;if(mia)try{ch=await chica(o.blob);}catch(e){}if(n!==carga)return false;
+    IA.cancelar();D={d,W,H,id:t?t.id:Date.now(),blob:o.blob,name:o.name,w:o.w,de:o.de,volver:o.volver,salio:0,jpg:/jpe?g/.test(o.blob.type),det,c:det.c||null,mano:false};T={liso:[],ia:[]};V.hue=0;
+    if(t){V=Object.assign({},base,t.V);T=t.T;modo=t.modo==='ia'?'ia':'liso';D.c=t.c;D.mano=!!t.mano;D.salio=t.salio;if(ch)D.q=preparar(Float32Array.from(mia,v=>v/255),ch);}
+    else{const b=o.blob,id=D.id;Trabajo.guardar('fondo_img',()=>({id,blob:b}),0);}
+    toques=T[modo];L.inicio();calcular();return true;
   }
   const elegir=fs=>{const f=[...fs].find(f=>/^image\/(png|jpeg|webp)$/.test(f.type)||/\.(png|jpe?g|webp)$/i.test(f.name));
-    if(!f){if(fs.length)suiteToast('Solo se pueden cargar imágenes PNG, JPG o WebP.');return;}
+    if(!f){if(fs.length)noEsImagen('fo');return;}
     if(fs.length>1)suiteToast('Aquí se trabaja una imagen a la vez. Se cargó «'+f.name+'».');return cargar({blob:f,name:f.name.replace(/\.[^.]+$/,'')});};
   $('fo_cargar').addEventListener('click',()=>$('fo_file').click());
   $('fo_file').addEventListener('change',async()=>{const i=$('fo_file');await elegir(i.files);i.value='';});
@@ -2707,7 +2852,7 @@ const IA=(function(){
     creando=true;const b=$(id),t0=b.textContent,q=D,n=q.name.replace(/_sin_fondo$/,'')+'_sin_fondo';mostrar();
     try{
       const blob=await window.__armPNG(q.W,q.H,async cb=>{for(let y=0;y<q.H;y+=BAND){const h=Math.min(BAND,q.H-y);await cb(q.R.out.subarray(y*q.W*4,(y+h)*q.W*4),y,h);b.textContent='Creando '+Math.min(99,Math.floor((y+h)/q.H*100))+'%';await new Promise(r=>setTimeout(r));}});
-      await fn({blob,name:n,w:q.w,de:q.de});
+      await fn({blob,name:n,w:q.w,de:q.de});q.salio=1;recuerda();
     }catch(e){console.warn('Quitar fondo: no se pudo crear',e);suiteToast('No se pudo crear el archivo en este dispositivo. Prueba con una imagen más pequeña.');}
     creando=false;b.textContent=t0;mostrar();
   }
@@ -2715,7 +2860,8 @@ const IA=(function(){
   $('fo_semi').addEventListener('click',()=>hacer('fo_semi',o=>Modulos.enviar('semitonos',o)));
   $('fo_arm').addEventListener('click',()=>hacer('fo_arm',o=>Volver.mandar(o)));$('fo_ap').addEventListener('click',()=>hacer('fo_ap',o=>Volver.mandar(o,1)));
   Modulos.recibir('fondo',cargar);
-  window.addEventListener('modulo:abierto',()=>{if(Modulos.actual()==='fondo')mostrar();});
+  $('fo_mu').addEventListener('click',()=>hacer('fo_mu',o=>Modulos.enviar('muestra',o)));
+  window.addEventListener('modulo:abierto',()=>{if(Modulos.actual()==='fondo'){recuperar();mostrar();}});
   window.addEventListener('resize',pintar);
   window.__fondo={estado:()=>({v:Object.assign({},V),toques:toques.length,c:D&&D.c,name:D&&D.name,quit:D&&D.R&&D.R.quit,modo,ia:!!(D&&D.q),pensando,listo:!!D&&!reloj,zoom:L.zoom,lisa:D&&D.det.lisa}),recortar,detectar};
   mostrar();
@@ -2878,14 +3024,14 @@ const IA=(function(){
         if(pensando===yo){$('me_iat').textContent=fase;$('me_barra').firstElementChild.style.width=Math.round(frac*100)+'%';}
       });
       LS.set('armador_mejora_'+tipo,String(Math.max(1,Math.round((Date.now()-t0)/n))));
-      if(D===q){q.R={out,x,tipo};ver='res';}
+      if(D===q){q.R={out,x,tipo};q.salio=0;ver='res';recuerda();guardaRes(q);}
     }catch(e){
       if(e.message!=='cancelado'){console.warn('Mejorar: no se pudo',e);suiteToast(e.message==='parte'?'No se pudo descargar la IA. Revisa tu conexión y que la carpeta «ia» esté junto a la app.':'Este dispositivo no pudo mejorar la imagen: suele ser falta de memoria. Prueba con 2 veces o en una computadora.');}
     }finally{if(pensando===yo)pensando=null;mostrar();}
   }
   $('me_ir').addEventListener('click',pensar);
   sec.addEventListener('click',e=>{const b=e.target.closest('[data-mver],[data-mbg],[data-mtipo],[data-mx]');if(!b||b.disabled)return;const s=b.dataset;
-    if(s.mver)ver=s.mver;else if(s.mbg)bg=s.mbg;else if(s.mtipo)V.tipo=s.mtipo;else V.x=+s.mx;recordar();mostrar();});
+    if(s.mver)ver=s.mver;else if(s.mbg)bg=s.mbg;else if(s.mtipo)V.tipo=s.mtipo;else V.x=+s.mx;recordar();recuerda();mostrar();});
   let mov=null;
   cv.addEventListener('pointerdown',e=>{if(!D||!L.zoom||mov)return;mov={x:e.clientX,y:e.clientY,cx:L.cx,cy:L.cy,id:e.pointerId};try{cv.setPointerCapture(e.pointerId);}catch(_){}});
   cv.addEventListener('pointermove',e=>{if(mov&&e.pointerId===mov.id)L.arrastra(mov,e.clientX-mov.x,e.clientY-mov.y);});
@@ -2893,19 +3039,42 @@ const IA=(function(){
 
   /* ── cargar, enviar y descargar ── */
   let carga=0;
-  async function cargar(o){ // o={blob,name,w?}
-    if(pensando&&pensando.parar)pensando.parar();const n=++carga;let im;try{im=await window.__armDecode(o.blob);}catch(e){suiteToast('No se pudo abrir: '+o.name);return false;}
+  function recuerda(){if(!D)return;const q=D;Trabajo.guardar('mejorar',()=>D===q&&{id:q.id,name:q.name,w:q.w,de:q.de,salio:q.salio,x:V.x,tipo:V.tipo});}
+  function guardaRes(q){ // el resultado, como PNG sin pérdida
+    const R=q.R,W=q.W*R.x,H=q.H*R.x;if(typeof CompressionStream==='undefined')return;
+    Trabajo.guardar('mejorar_res',async()=>D===q&&q.R===R&&{id:q.id,x:R.x,tipo:R.tipo,blob:await window.__armPNG(W,H,async cb=>{for(let y=0;y<H;y+=BAND){const h=Math.min(BAND,H-y);await cb(R.out.slice(y*W*4,(y+h)*W*4),y,h);await new Promise(r=>setTimeout(r));}})},0);
+  }
+  const sinEnviar=()=>!!(D&&D.R&&!D.salio);Trabajo.sinEnviar(sinEnviar);
+  function leePix(im,W,H){
+    const d=new Uint8ClampedArray(W*H*4),c=mk(W,Math.min(H,BAND)),x=c.getContext('2d',{willReadFrequently:true});
+    for(let y=0;y<H;y+=BAND){const h=Math.min(BAND,H-y);x.clearRect(0,0,W,BAND);x.drawImage(im,0,y,W,h,0,0,W,h);d.set(x.getImageData(0,0,W,h).data,y*W*4);}c.width=c.height=1;return d;
+  }
+  let vuelve=null;
+  function recuperar(){ // la imagen que quedó abierta la última vez y, si ya estaba, su versión mejorada
+    return vuelve=vuelve||(async()=>{
+      if(D||!Trabajo.hay('mejorar')||!Trabajo.hay('mejorar_img'))return;$('me_vacio').textContent='Abriendo lo que dejaste…';
+      try{const t=await Trabajo.leer('mejorar'),g=await Trabajo.leer('mejorar_img');if(t&&g&&t.id===g.id&&await abrir(Object.assign({blob:g.blob},t),t)){
+        const q=D,r=Trabajo.hay('mejorar_res')&&await Trabajo.leer('mejorar_res');
+        if(r&&r.id===t.id){const im=await window.__armDecode(r.blob),out=leePix(im,q.W*r.x,q.H*r.x);if(im.close)im.close();if(D===q&&!q.R&&!pensando){q.R={out,x:r.x,tipo:r.tipo};ver='res';mostrar();}}
+        if(Modulos.actual()==='mejorar')suiteToast('Aquí sigue «'+t.name+'», como la dejaste.');}}catch(e){console.warn('Mejorar: no se pudo recuperar',e);}
+      $('me_vacio').textContent='Carga una imagen para mejorarla.';
+    })();
+  }
+  async function cargar(o){await recuperar();return abrir(o);}
+  async function abrir(o,t){ // o={blob,name,w?}; t: lo guardado de la última vez
+    const n=++carga;let im;if(!t)errorCarga('me','');try{im=await window.__armDecode(o.blob);}catch(e){if(!t)noAbre('me',o.name);return false;}
     const W=im.naturalWidth||im.width,H=im.naturalHeight||im.height,fin=()=>{if(im.close)im.close();};
     if(n!==carga){fin();return false;}
     if(W*H>MAX){fin();suiteToast('Esta imagen ya es muy grande ('+W+' × '+H+' px): no hace falta agrandarla.');return false;}
-    let d;try{
-      d=new Uint8ClampedArray(W*H*4);const c=mk(W,Math.min(H,BAND)),x=c.getContext('2d',{willReadFrequently:true});
-      for(let y=0;y<H;y+=BAND){const h=Math.min(BAND,H-y);x.clearRect(0,0,W,BAND);x.drawImage(im,0,y,W,h,0,0,W,h);d.set(x.getImageData(0,0,W,h).data,y*W*4);}c.width=c.height=1;
-    }catch(e){suiteToast('Este dispositivo no tiene memoria para una imagen tan grande.');return false;}finally{fin();}
-    D={d,W,H,name:o.name,w:o.w,de:o.de,R:null};if(!cabe(V.x)&&cabe(2))V.x=2;ver='ori';L.inicio();mostrar();return true;
+    if(!t&&sinEnviar()&&!confirm('La versión mejorada de «'+D.name+'» no se ha enviado ni descargado. ¿Cargar otra imagen y perderla?')){fin();return false;}
+    if(pensando&&pensando.parar)pensando.parar();
+    let d;try{d=leePix(im,W,H);}catch(e){suiteToast('Este dispositivo no tiene memoria para una imagen tan grande.');return false;}finally{fin();}
+    D={d,W,H,id:t?t.id:Date.now(),name:o.name,w:o.w,de:o.de,R:null,salio:t?t.salio:0};
+    if(t){V.x=t.x===2?2:4;V.tipo=t.tipo==='g'?'g':'d';}else{const b=o.blob,id=D.id;Trabajo.guardar('mejorar_img',()=>({id,blob:b}),0);}
+    if(!cabe(V.x)&&cabe(2))V.x=2;ver='ori';L.inicio();recuerda();mostrar();return true;
   }
   const elegir=fs=>{const f=[...fs].find(f=>/^image\/(png|jpeg|webp)$/.test(f.type)||/\.(png|jpe?g|webp)$/i.test(f.name));
-    if(!f){if(fs.length)suiteToast('Solo se pueden cargar imágenes PNG, JPG o WebP.');return;}
+    if(!f){if(fs.length)noEsImagen('me');return;}
     if(fs.length>1)suiteToast('Aquí se trabaja una imagen a la vez. Se cargó «'+f.name+'».');return cargar({blob:f,name:f.name.replace(/\.[^.]+$/,'')});};
   $('me_cargar').addEventListener('click',()=>$('me_file').click());
   $('me_file').addEventListener('change',async()=>{const i=$('me_file');await elegir(i.files);i.value='';});
@@ -2917,7 +3086,7 @@ const IA=(function(){
     creando=true;const b=$(id),t0=b.textContent,q=D,R=q.R,W=q.W*R.x,H=q.H*R.x;mostrar();
     try{
       const blob=await window.__armPNG(W,H,async cb=>{for(let y=0;y<H;y+=BAND){const h=Math.min(BAND,H-y);await cb(R.out.subarray(y*W*4,(y+h)*W*4),y,h);b.textContent='Creando '+Math.min(99,Math.floor((y+h)/H*100))+'%';await new Promise(r=>setTimeout(r));}});
-      await fn({blob,name:q.name.replace(/_mejorada$/,'')+'_mejorada',w:q.w,de:q.de});
+      await fn({blob,name:q.name.replace(/_mejorada$/,'')+'_mejorada',w:q.w,de:q.de});q.salio=1;recuerda();
     }catch(e){console.warn('Mejorar: no se pudo crear',e);suiteToast('No se pudo crear el archivo en este dispositivo. Prueba con 2 veces.');}
     creando=false;b.textContent=t0;mostrar();
   }
@@ -2926,7 +3095,7 @@ const IA=(function(){
   $('me_semi').addEventListener('click',()=>hacer('me_semi',o=>Modulos.enviar('semitonos',o)));
   $('me_arm').addEventListener('click',()=>hacer('me_arm',o=>Volver.mandar(o)));$('me_ap').addEventListener('click',()=>hacer('me_ap',o=>Volver.mandar(o,1)));
   Modulos.recibir('mejorar',cargar);
-  window.addEventListener('modulo:abierto',()=>{if(Modulos.actual()==='mejorar')mostrar();});
+  window.addEventListener('modulo:abierto',()=>{if(Modulos.actual()==='mejorar'){recuperar();mostrar();}});
   window.addEventListener('resize',pintar);
   window.__mejorar={estado:()=>({tipo:V.tipo,x:V.x,name:D&&D.name,listo:!!(D&&D.R),pensando:!!pensando,W:D&&D.W,H:D&&D.H,ver,zoom:L.zoom}),cuadro};
   mostrar();
@@ -3075,7 +3244,7 @@ const IA=(function(){
     const h=d.w*d.k;d.x=p==='izq'?8.5*q:p==='lado'?A/4:0;
     d.y=p==='llenar'||t==='manga'||t==='vuelta'||t==='taza'||t==='plano'?B/2:p==='izq'?7*q:p==='bajo'?Math.min(B-h/2,B*.62):p==='cuello'?3*q+h/2:(t==='frente'?2.5:5)*q+h/2;d.pos=p;
   }
-  function inicial(z,g,auto){const t=tipo(z),d={im:g.im,k:g.k,name:g.name,w:g.w,auto:auto?1:0};colocar(d,z,t==='frente'?(g.w<=12?'izq':'centro'):t==='espalda'?(g.w<=12?'cuello':'alta'):t==='taza'?'lados':'medio');return d;}
+  function inicial(z,g,auto){const t=tipo(z),d={im:g.im,op:g.op,k:g.k,name:g.name,w:g.w,auto:auto?1:0};colocar(d,z,t==='frente'?(g.w<=12?'izq':'centro'):t==='espalda'?(g.w<=12?'cuello':'alta'):t==='taza'?'lados':'medio');return d;}
   function heredar(){ // al cambiar de producto, el último diseño pasa a su zona principal
     const k=clave(),z=prod().zones[0],o=D[k]=D[k]||{};if(!ultimo)return;const hay=Object.keys(o).filter(i=>o[i]);
     if(!hay.length&&!o.vacio||hay.some(i=>o[i].auto&&o[i].im!==ultimo.im)){Object.keys(o).forEach(i=>{if(o[i]&&o[i].auto)delete o[i];});if(!o[z.id])o[z.id]=inicial(z,ultimo,1);}
@@ -3090,7 +3259,7 @@ const IA=(function(){
     const ex=(p.accessories||[]).map(a=>'<label class="chk-label"><input type="checkbox" data-extra="'+a.material+'"'+(V.extra[p.id+a.material]?' checked':'')+'> '+a.label+'</label>').join('');if($('mu_extras').dataset.o!==ex){$('mu_extras').innerHTML=ex;$('mu_extras').dataset.o=ex;}
     $('mu_zonas').hidden=p.zones.length<2;const zs=p.zones.map(q=>'<button type="button" data-zona="'+q.id+'" aria-pressed="'+(q.id===zona)+'">'+q.label+(dis(q)?' •':'')+'</button>').join('');if($('mu_zonas').dataset.o!==zs){$('mu_zonas').innerHTML=zs;$('mu_zonas').dataset.o=zs;}
     const ps=POS[tipo(z)].map(q=>'<button type="button" data-pos="'+q[0]+'" aria-pressed="'+!!(d&&d.pos===q[0])+'"'+(d?'':' disabled')+'>'+q[1]+'</button>').join('');if($('mu_pos').dataset.o!==ps){$('mu_pos').innerHTML=ps;$('mu_pos').dataset.o=ps;}
-    $('mu_nom').textContent=d?d.name:'';$('mu_medida').textContent=d?tam(d,z):'';$('mu_quitar').hidden=!d;$('mu_wb').checked=!!V.wb;$('mu_wb_l').hidden=!tallas();
+    $('mu_nom').textContent=d?d.name:'';$('mu_op').hidden=!(d&&d.op&&tallas()&&!V.wb);$('mu_medida').textContent=d?tam(d,z):'';$('mu_quitar').hidden=!d;$('mu_wb').checked=!!V.wb;$('mu_wb_l').hidden=!tallas();
     ['mu_w','mu_w_r','mu_rot','mu_rot_r'].forEach(i=>{$(i).disabled=!d;});const pon=(i,v)=>{if(document.activeElement!==$(i))$(i).value=v;};
     if(d){$('mu_w_r').max=Math.floor(topeW(d,z)*2)/2;pon('mu_w',largo(d.w));$('mu_w_r').value=d.w;pon('mu_rot',String(d.rot));$('mu_rot_r').value=d.rot;}else{pon('mu_w','');pon('mu_rot','');}
     const pt='<option value="*">Todo</option>'+(p.parts.length>1?p.parts.map(q=>'<option value="'+q.material+'">'+q.label+'</option>').join(''):''),s=$('mu_parte');if(s.dataset.o!==pt){s.innerHTML=pt;s.dataset.o=pt;parte='*';}s.value=parte;
@@ -3127,7 +3296,8 @@ const IA=(function(){
   $('mu_talla').addEventListener('change',()=>{V.talla=$('mu_talla').value;recordar();prod().zones.forEach(z=>{const d=dis(z);if(d&&d.pos){const r=d.rot;colocar(d,z,d.pos);d.rot=r;}});cambio();});
   $('mu_par').addEventListener('change',()=>{V.par=$('mu_par').checked?1:0;if(visor&&listo){V.par?visor.startPair():visor.endPair();vista=V.par?'front':vistaIni();encuadrar();}mostrar();});
   $('mu_extras').addEventListener('change',e=>{const m=e.target.dataset.extra;if(!m)return;V.extra[V.prod+m]=e.target.checked?1:0;if(visor)visor.setPartVisible(m,e.target.checked);ver();});
-  $('mu_wb').addEventListener('change',()=>{V.wb=$('mu_wb').checked?1:0;recordar();if(visor)visor.setWhiteBlend(!!V.wb);ver();});
+  $('mu_wb').addEventListener('change',()=>{V.wb=$('mu_wb').checked?1:0;recordar();if(visor)visor.setWhiteBlend(!!V.wb);ver();mostrar();});
+  $('mu_op_ir').addEventListener('click',()=>{const d=dis();if(d&&d.op&&!ocupado)Modulos.enviar('fondo',Object.assign({volver:'muestra'},d.op));});
   const ancho=v=>{const d=dis(),z=Z();if(!d||!(v>=2&&v<=topeW(d,z)+.01))return false;const a=d.y-d.w*d.k/2;if(d.pos==='centro'||d.pos==='alta'||d.pos==='cuello')d.y=a+v*d.k/2;d.w=d.w1=v;d.w0=0;d.auto=0;cambio();return true;};
   $('mu_w_r').addEventListener('input',()=>ancho(+$('mu_w_r').value));$('mu_w').addEventListener('input',()=>ancho(readMetric($('mu_w'))));
   $('mu_w').addEventListener('blur',()=>{const v=readMetric($('mu_w')),d=dis();if(d&&!(v>=2&&v<=topeW(d,Z())+.05))suiteToast('Escribe un ancho entre '+largo(2)+' y '+largo(topeW(d,Z()))+' '+unitLabelText('len')+'.');setTimeout(mostrar);});
@@ -3174,20 +3344,20 @@ const IA=(function(){
   /* ── cargar ── */
   let carga=0;
   async function cargar(o){ // o={blob,name,w?}
-    const n=++carga;let im;try{im=await window.__armDecode(o.blob);}catch(e){suiteToast('No se pudo abrir: '+o.name);return false;}
+    errorCarga('mu','');const n=++carga,de0=o;let im,op=true;try{im=await window.__armDecode(o.blob);}catch(e){noAbre('mu',o.name);return false;}
     const W=im.naturalWidth||im.width,H=im.naturalHeight||im.height;let c;
     try{ // quita los bordes vacíos y guarda una copia de hasta 2000 px
       const k0=Math.min(1,2000/Math.max(W,H)),a=mk(Math.max(1,Math.round(W*k0)),Math.max(1,Math.round(H*k0))),x=a.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(im,0,0,a.width,a.height);
-      const p=x.getImageData(0,0,a.width,a.height).data;let x0=a.width,x1=-1,y0=-1,y1=-1;for(let y=0;y<a.height;y++)for(let i=0;i<a.width;i++)if(p[(y*a.width+i)*4+3]>5){if(y0<0)y0=y;y1=y;if(i<x0)x0=i;if(i>x1)x1=i;}
+      const p=x.getImageData(0,0,a.width,a.height).data;let x0=a.width,x1=-1,y0=-1,y1=-1;for(let y=0;y<a.height;y++)for(let i=0;i<a.width;i++){if(p[(y*a.width+i)*4+3]<250)op=false;if(p[(y*a.width+i)*4+3]>5){if(y0<0)y0=y;y1=y;if(i<x0)x0=i;if(i>x1)x1=i;}}
       if(y0<0){suiteToast('La imagen está vacía.');return false;}
       c=mk(x1-x0+1,y1-y0+1);c.getContext('2d').drawImage(a,-x0,-y0);if(o.w)o={name:o.name,w:o.w*c.width/a.width};a.width=a.height=1;
     }finally{if(im.close)im.close();}
     if(n!==carga||ocupado)return false;
-    ultimo={im:c,k:c.height/c.width,name:o.name,w:Math.max(2,Math.min(60,o.w||28))};const k=D[clave()]=D[clave()]||{};delete k.vacio;k[Z().id]=inicial(Z(),ultimo,0);
+    ultimo={im:c,op:op?{blob:de0.blob,name:de0.name,w:de0.w,de:de0.de}:null,k:c.height/c.width,name:o.name,w:Math.max(2,Math.min(60,o.w||28))};const k=D[clave()]=D[clave()]||{};delete k.vacio;k[Z().id]=inicial(Z(),ultimo,0);
     if(tallas()&&o.w&&k[Z().id].w<o.w-.3&&k[Z().id].pos!=='izq'&&k[Z().id].pos!=='cuello')suiteToast('En esta talla el modelo muestra hasta '+largo(k[Z().id].w)+' '+unitLabelText('len')+' de ancho para este diseño.');
     parar();verZona();cambio();return true;
   }
-  const elegir=fs=>{const f=[...fs].find(f=>/^image\/(png|jpeg|webp)$/.test(f.type)||/\.(png|jpe?g|webp)$/i.test(f.name));if(!f){if(fs.length)suiteToast('Solo se pueden cargar imágenes PNG, JPG o WebP.');return;}return cargar({blob:f,name:f.name.replace(/\.[^.]+$/,'')});};
+  const elegir=fs=>{const f=[...fs].find(f=>/^image\/(png|jpeg|webp)$/.test(f.type)||/\.(png|jpe?g|webp)$/i.test(f.name));if(!f){if(fs.length)noEsImagen('mu');return;}return cargar({blob:f,name:f.name.replace(/\.[^.]+$/,'')});};
   $('mu_cargar').addEventListener('click',()=>$('mu_file').click());$('mu_file').addEventListener('change',async()=>{const i=$('mu_file');await elegir(i.files);i.value='';});
   const arch=e=>e.dataTransfer&&[...e.dataTransfer.types].includes('Files');sec.addEventListener('dragover',e=>{if(arch(e))e.preventDefault();});sec.addEventListener('drop',e=>{if(!arch(e))return;e.preventDefault();elegir(e.dataTransfer.files);});
 
@@ -3238,6 +3408,23 @@ const IA=(function(){
   window.__muestra={estado:()=>{const d=dis();return{prod:V.prod,zona,listo:listo===V.prod,ocupado,v:Object.assign({},V),u:u(),d:d&&{name:d.name,w:d.w,k:d.k,x:d.x,y:d.y,rot:d.rot,pos:d.pos,dup:d.dup}};},imagen,zoom:()=>zoom(),visor:()=>visor,hoja:()=>hoja(Z())};
   vista=vistaIni();mostrar();
   if(LS.get('armador_modulo','')==='muestra')Modulos.abrir('muestra');
+})();
+
+/* ═══ Celular: barra fija con la acción que sigue en Mejorar, Quitar fondo y Semitonos. Copia el estado del botón de verdad y lo presiona ═══ */
+(function(){
+  const bar=$('mod_bar'),x=$('mod_bar_x'),t=i=>$(i).textContent,M={
+    mejorar:()=>({nom:'me_nom',b:$('me_arm').disabled&&!/^Creando/.test(t('me_arm'))?'me_ir':'me_arm',l:$('me_arm').disabled?'Mejorar':'Mejorada'}),
+    fondo:()=>({nom:'fo_nom',b:!$('fo_ia').hidden&&($('fo_fuerza').hidden||/^Cancelar/.test(t('fo_ir')))?'fo_ir':$('fo_mu').hidden?'fo_arm':'fo_mu',l:t('fo_pct')||'Quitar fondo'}),
+    semitonos:()=>({nom:'se_nom',b:'se_enviar',l:t('se_tam')})
+  };let act=null;
+  function poner(){
+    const m=M[Modulos.actual()],o=m&&m(),on=!!o&&!!t(o.nom);bar.hidden=!on;document.body.classList.toggle('con-barra-m',on);if(!on)return;act=o.b;
+    [[$('mod_bar_l'),o.l],[$('mod_bar_t'),t(o.nom)],[x,t(o.b)]].forEach(([e,v])=>{if(e.textContent!==v)e.textContent=v;});x.disabled=$(o.b).disabled;
+  }
+  x.addEventListener('click',()=>{if(act)$(act).click();});
+  $('mod_bar_m').addEventListener('click',()=>{const c=document.querySelector('.view.active .arm-out');if(c)c.scrollIntoView({block:'end',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+  const ob=new MutationObserver(poner);['me_nom','me_arm','me_ir','fo_nom','fo_pct','fo_arm','fo_mu','fo_ir','fo_ia','fo_fuerza','se_nom','se_tam','se_enviar'].forEach(i=>ob.observe($(i),{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['disabled','hidden']}));
+  window.addEventListener('modulo:abierto',poner);poner();
 })();
 
 /* ═══ App: Mis mesas, guía, ajustes, tema y actualización ═══ */
@@ -3311,11 +3498,11 @@ const IA=(function(){
     if(abierta)cerrar(true);
     const sh=$(id);origen=document.activeElement;abierta=sh;
     veil.hidden=false;sh.hidden=false;void sh.offsetWidth;veil.classList.add('show');sh.classList.add('show');
-    sh.querySelector('.sh-x').focus({preventScroll:true});
+    document.querySelectorAll('.app,.arm-bar,.upd').forEach(e=>{e.inert=true;});sh.querySelector('.sh-x').focus({preventScroll:true});
     if(id==='sheet_ajustes')ajustes();
   }
   function cerrar(ya){
-    if(!abierta)return;const sh=abierta;abierta=null;
+    if(!abierta)return;const sh=abierta;abierta=null;document.querySelectorAll('.app,.arm-bar,.upd').forEach(e=>{e.inert=false;});
     sh.classList.remove('show');veil.classList.remove('show');
     const fin=()=>{if(!sh.classList.contains('show'))sh.hidden=true;if(!abierta)veil.hidden=true;};
     if(ya)fin();else setTimeout(fin,320);
