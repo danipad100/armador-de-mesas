@@ -229,6 +229,10 @@ body.dark .suite-toast{background:rgba(236,230,234,.95);color:#1c1519}
 .arm-nav[hidden],.arm-warn[hidden],.arm-more[hidden],.arm-all[hidden],.arm-foot[hidden]{display:none!important}
 #arm_wrap{position:relative;overflow:hidden;border-radius:12px}
 #arm_inner{position:relative}
+.arm-hace{position:fixed;left:50%;bottom:92px;z-index:1100;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;background:#0b6b5d;color:#fff;font-weight:700;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s}
+.arm-hace.show{opacity:1;visibility:visible}
+.arm-hace i{width:18px;height:18px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:arm-gira .8s linear infinite}
+@keyframes arm-gira{to{transform:rotate(360deg)}}
 #arm_canvas{display:block;position:sticky;top:0;left:0;touch-action:pan-x pan-y;outline-offset:-2px}
 .arm-z{display:inline-flex;align-items:center;gap:2px}
 #arm_zoom{appearance:none;border:none;background:none;min-width:58px;height:44px;padding:0;color:var(--ink);font:600 13px var(--font-body);font-variant-numeric:tabular-nums;cursor:pointer;touch-action:manipulation}
@@ -319,7 +323,7 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
   .arm-bar:not([hidden]){position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid rgba(120,100,110,.25);box-shadow:0 -4px 18px rgba(0,0,0,.12)}
   .arm-bar>div{flex:1;min-width:0;line-height:1.2}.arm-bar strong{display:block;font:700 18px var(--font-display);font-variant-numeric:tabular-nums;white-space:nowrap}.arm-bar span{font-size:12px;color:var(--muted);white-space:nowrap}.arm-bar.mal span{color:var(--imp-ink);background:var(--imp-bg);border-radius:99px;padding:1px 8px;font-weight:600}
   .arm-bar .btn{min-height:44px;padding-left:14px;padding-right:14px;flex:none}
-  .con-barra .app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}.con-barra .suite-toast{bottom:calc(76px + env(safe-area-inset-bottom))}
+  .con-barra .app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}.con-barra .suite-toast{bottom:calc(76px + env(safe-area-inset-bottom))}.con-barra .arm-hace{bottom:calc(128px + env(safe-area-inset-bottom))}
   #view-armador .arm-envs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-10px;padding-right:10px}#view-armador .arm-envs::-webkit-scrollbar{display:none}.arm-envs .arm-env{flex:none}
   #arm_card_mesa,#arm_card_out{scroll-margin-top:8px}
 }
@@ -354,7 +358,7 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 }
 </style>
 </head>
-<body data-app-version="V1.7.1">
+<body data-app-version="V1.8.0">
 <script>(function(){var t='';try{t=localStorage.getItem('armador_theme')||'';}catch(e){}if(!t)try{t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}catch(e){t='light';}document.documentElement.dataset.theme=t;if(t==='dark')document.body.classList.add('dark');})();</script>
 <div class="app">
 <header class="app-header">
@@ -593,6 +597,7 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 <button type="button" class="btn neutral" id="arm_next">Siguiente ▶</button>
 </div>
 <div id="arm_wrap"><div id="arm_inner"><canvas id="arm_canvas" tabindex="0" role="img" aria-label="Vista de la mesa de trabajo"></canvas></div></div>
+<div class="arm-hace" id="arm_hace" role="status"><i aria-hidden="true"></i><span></span></div>
 <div class="arm-warn" id="arm_warn" role="status" hidden></div>
 <div class="muted arm-info" id="arm_info"></div>
 </div></div></div>
@@ -613,7 +618,7 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 <label class="chk-label"><input type="checkbox" id="arm_c_cont" checked> Pliego continuo (si pasa del alto, sigue en el mismo)</label>
 <label class="chk-label"><input type="checkbox" id="arm_c_rot" checked> Girar piezas para aprovechar</label>
 <label class="chk-label"><input type="checkbox" id="arm_c_fila"> Juntar las copias en filas (más fácil de cortar)</label>
-<label class="chk-label"><input type="checkbox" id="arm_c_forma"> Encajar por la forma del dibujo (gasta menos; se corta con tijera)</label>
+<label class="chk-label"><input type="checkbox" id="arm_c_forma" checked> Encajar por la forma del dibujo (gasta menos; se corta con tijera)</label>
 <label class="chk-label"><input type="checkbox" id="arm_c_trim" checked> Quitar bordes vacíos de cada imagen</label>
 <label class="chk-label"><input type="checkbox" id="arm_c_crop" checked> Cortar el largo que sobra</label>
 </div>
@@ -663,7 +668,7 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 </div></div></section>
 </main>
 <div class="arm-bar" id="arm_bar" hidden><div><strong id="arm_bar_l"></strong><span id="arm_bar_t"></span></div><button type="button" class="btn neutral" id="arm_bar_v">Ver mesa</button><button type="button" class="btn ok" id="arm_bar_x">Exportar</button></div>
-<footer class="footer">Armador de Mesa · @subli_mada — V1.7.1</footer>
+<footer class="footer">Armador de Mesa · @subli_mada — V1.8.0</footer>
 </div>
 
 <div class="veil" id="veil" hidden></div>
@@ -682,7 +687,7 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 <li>En el celular, el largo, el costo y <b>Exportar</b> quedan siempre abajo.</li>
 <li><b>Rehacer</b>, junto a Deshacer. En la computadora, Ctrl + Z y Ctrl + Y.</li></ul></div></details>
 <details class="faq"><summary>Costo, respaldo y ahorro de rollo</summary><div class="faq-b"><ul>
-<li><b>Encajar por la forma del dibujo</b>: mete unas piezas en los huecos de otras y gasta menos rollo. Se corta con tijera.</li>
+<li><b>Encajar por la forma del dibujo</b>: mete unas piezas en los espacios vacíos de otras y gasta menos rollo. Viene activado. Se corta con tijera; si prefieres cortes rectos, apágalo.</li>
 <li><b>Llenar el pliego</b>: agrega copias de un diseño hasta completar el largo.</li>
 <li><b>Precio del metro</b>: escribe lo que pagas y verás el costo del trabajo y de cada pieza. <b>Copiar resumen</b> lo deja listo para enviar.</li>
 <li><b>Guardar respaldo</b> (Mis mesas): un archivo con tus mesas e imágenes, para no perderlas o abrirlas en otro equipo.</li>
@@ -756,7 +761,7 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 <script>
 /* ═══ Base: números, unidades y avisos (lo que el motor del Armador espera encontrar) ═══ */
 const $=id=>document.getElementById(id);
-const PWA_VER='v1_7_1';
+const PWA_VER='v1_8_0';
 const ALL_RECALCS=[];
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:v;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
 
@@ -843,7 +848,7 @@ function confirmReset(msg){return confirm(msg);}
   const DPI=300,PX=DPI/2.54,BAND=512,MAX_PZ=400,PSD_MAX=30000,PSB_MAX=300000,MAX_W=150,MAX_H=500,ROLLO=1000;
   const FMT=[['dtf58','DTF',58,100,1],['dtf57','DTF',57,100,1],['a3','A3',29.7,42,0],['a4','A4',21,29.7,0],['carta','Carta',21.59,27.94,0]];
   const SIZES=[['espalda','Espalda oversize',30],['grande','Frente grande',28],['std','Frente estándar',25],['nino','Frente niño',20],['pecho','Pecho',9],['insignia','Insignia',8],['manga','Manga',8],['cuello','Etiqueta de cuello',6]];
-  const defCfg=()=>({fmt:'dtf58',w:58,h:100,sep:0.6,mar:0.5,cont:1,rot:1,trim:1,crop:1,mir:0,sol:0,chk:0,def:'std',bg:'t',forma:0,fila:0});
+  const defCfg=()=>({fmt:'dtf58',w:58,h:100,sep:0.6,mar:0.5,cont:1,rot:1,trim:1,crop:1,mir:0,sol:0,chk:0,def:'std',bg:'t',forma:1,fila:0,fv:1});
   let S={cfg:defCfg(),designs:[],pieces:[],man:0};
   const H=new Map();
   let cur=0,sel=null,token=0,busy=false,exporting=false,noFit=[],hist=[],fut=[],view=null,drag=null;
@@ -912,8 +917,8 @@ function confirmReset(msg){return confirm(msg);}
      cuentan como ocupados). Al poner una pieza se marca también la separación a su alrededor, así la siguiente solo mira sus celdas.
      encajar() corre en un worker y no usa nada de afuera. t={N columnas, M filas, R separación en celdas, F formas[[{w,h,m}]] por giro,
      I=[índice de forma por pieza], O=órdenes para empezar, ms tiempo} → {cost, out:[{i,r,x,y,s}]} */
-  function encajar(t){
-    const {N,M,F,I}=t,R=Math.ceil(t.R)+1,NW=Math.ceil((N+2*R)/32)+1,n=I.length;
+  function encajar(t,avisa){ // avisa(out) recibe cada acomodo más corto que aparece mientras busca
+    const pasa=v=>v.map(q=>({i:q.i,r:q.r,x:q.x,y:q.y,s:q.s})),{N,M,F,I}=t,R=Math.ceil(t.R)+1,NW=Math.ceil((N+2*R)/32)+1,n=I.length;
     F.forEach(g=>g.forEach(f=>{ // renglones de 32 celdas: la forma y la forma con su separación
       if(!f)return;
       const W=f.W=Math.ceil(f.w/32),b=f.b=new Uint32Array(W*f.h);f.area=0;
@@ -964,7 +969,7 @@ function confirmReset(msg){return confirm(msg);}
       return{cost:sum,fino:sum+Math.min(.9,peso),out};
     }
     let mejor=null,sem=11;const rnd=()=>{sem=(sem*1103515245+12345)&0x7fffffff;return sem/0x7fffffff;},t0=Date.now(),libre=I.map(()=>-1);
-    const prueba=(o,g)=>{const p=armar(o,g,mejor?mejor.cost:Infinity);if(p&&(!mejor||p.fino<=mejor.fino))mejor=Object.assign(p,{o,g});};
+    const prueba=(o,g)=>{const p=armar(o,g,mejor?mejor.cost:Infinity);if(!p||mejor&&p.fino>mejor.fino)return;const baja=!mejor||p.cost<mejor.cost;mejor=Object.assign(p,{o,g});if(baja&&avisa)avisa(pasa(p.out));};
     const ar=i=>F[I[i]].find(f=>f).area,al=i=>{const f=F[I[i]].find(f=>f);return Math.max(f.w,f.h);},ix=I.map((_,i)=>i);
     [ix.slice().sort((a,b)=>ar(b)-ar(a)||I[a]-I[b]||a-b),ix.slice().sort((a,b)=>al(b)-al(a)||I[a]-I[b]||a-b)].concat(t.O||[]).forEach(o=>{if(!mejor||Date.now()-t0<t.ms)prueba(o,libre);});
     let it=2;
@@ -973,7 +978,7 @@ function confirmReset(msg){return confirm(msg);}
       for(let j=0;j<k;j++){const a=Math.floor(rnd()*n);if(rnd()<.3){const q=Math.floor(rnd()*5)-1;g[a]=q>=0&&F[I[a]][q]?q:-1;}else{const b=Math.floor(rnd()*n),v=o[a];o[a]=o[b];o[b]=v;}}
       prueba(o,g);
     }
-    return mejor&&{cost:mejor.cost,it,ms:Date.now()-t0,out:mejor.out.map(q=>({i:q.i,r:q.r,x:q.x,y:q.y,s:q.s}))};
+    return mejor&&{cost:mejor.cost,it,ms:Date.now()-t0,out:pasa(mejor.out)};
   }
   const GF=0.2,formas=new Map(); // cuadrícula por imagen, tamaño y giro
   function forma(d,g){
@@ -1002,17 +1007,18 @@ function confirmReset(msg){return confirm(msg);}
     return false;
   }
   let obrero=null;
-  function enWorker(t){ // si el worker no abre, se calcula aquí mismo con menos tiempo
+  function enWorker(t,avisa){ // si el worker no abre, se calcula aquí mismo con menos tiempo
     if(obrero){obrero.fin();obrero=null;}
     return new Promise(ok=>{
       const aqui=()=>{t.ms=Math.min(t.ms,400);try{ok(encajar(t));}catch(e){ok(null);}};let w,u;
-      try{u=URL.createObjectURL(new Blob(['const encajar='+encajar.toString()+';onmessage=e=>postMessage(encajar(e.data));'],{type:'text/javascript'}));w=new Worker(u);}catch(e){return aqui();}
+      try{u=URL.createObjectURL(new Blob(['const encajar='+encajar.toString()+';onmessage=e=>postMessage(encajar(e.data,out=>postMessage({parcial:out})));'],{type:'text/javascript'}));w=new Worker(u);}catch(e){return aqui();}
       const yo=obrero={fin(){w.terminate();URL.revokeObjectURL(u);if(obrero===yo)obrero=null;ok(null);}};
-      w.onmessage=e=>{const v=e.data;ok(v);yo.fin();};w.onerror=()=>{const q=ok;w.terminate();if(obrero===yo)obrero=null;aqui();};w.postMessage(t);
+      w.onmessage=e=>{const v=e.data;if(v&&v.parcial){if(avisa&&obrero===yo)avisa(v.parcial);return;}ok(v);yo.fin();};w.onerror=()=>{const q=ok;w.terminate();if(obrero===yo)obrero=null;aqui();};w.postMessage(t);
     });
   }
-  /* Acomoda una lista de diseños [{id,w,q}]. Devuelve {pz piezas, alto, mesas, falta, ahorro} o null si se canceló */
-  async function pack(L,tk,rapido){
+  /* avisa(v) recibe los acomodos por forma que ya mejoran, mientras sigue buscando.
+     Acomoda una lista de diseños [{id,w,q}]. Devuelve {pz piezas, alto, mesas, falta, ahorro} o null si se canceló */
+  async function pack(L,tk,rapido,avisa){
     const c=S.cfg,uw=c.w-2*c.mar,uh=limH()-2*c.mar,items=[],falta=[];
     L.forEach(d=>{
       const w=d.w,h=heightOf(d),a=w<=uw+1e-9&&h<=uh+1e-9,b=c.rot&&h<=uw+1e-9&&w<=uh+1e-9;
@@ -1031,9 +1037,11 @@ function confirmReset(msg){return confirm(msg);}
     if(F.some(g=>!g.some(f=>f)))return A;
     await nap();if(tk!==token)return null;
     const t={N,M:Math.floor(uh/GF+1e-6),R:c.sep/GF,F,I:items.map(q=>D.findIndex(d=>d.id===q.d)),O:best?[best.out.slice().sort((a,b)=>a.s-b.s||a.y-b.y||a.x-b.x).map(q=>q.i)]:[],ms:rapido?350:Math.min(3500,900+items.length*60)};
-    const v=await enWorker(t);if(tk!==token)return null;
-    if(!v)return A;const B=res(v.out.map(q=>({i:q.i,r:q.r,x:q.x*GF,y:q.y*GF,s:q.s})));
-    if(B.n>A.n||B.n===A.n&&B.tot>A.tot-.05)return A;B.ahorro=B.n===A.n?A.tot-B.tot:0;return B;
+    const de=o=>res(o.map(q=>({i:q.i,r:q.r,x:q.x*GF,y:q.y*GF,s:q.s}))),sirve=B=>B.n<A.n||B.n===A.n&&B.tot<=A.tot-(rapido?.05:1);
+    const v=await enWorker(t,avisa&&(o=>{const B=de(o);if(tk===token&&sirve(B))avisa(B);}));if(tk!==token)return null;
+    if(!v)return A;const B=de(v.out);
+    if(!sirve(B))return A; // por menos de 1 cm no vale la pena perder el corte recto
+    B.ahorro=B.n===A.n?A.tot-B.tot:0;return B;
   }
   /* Filas por diseño: las copias de cada uno van juntas, en bloques derechos y todas con el mismo giro. Prueba giros y anchos de bloque. */
   function filas(L,uw,uh,ms){
@@ -1089,21 +1097,23 @@ function confirmReset(msg){return confirm(msg);}
     }
     return best;
   }
-  let ahorro=0;
-  function poner(v){noFit=v.falta;ahorro=v.ahorro;S.pieces=v.pz.map(p=>Object.assign({id:uid('p')},p));S.man=0;sel=null;}
-  async function repack(){
-    const tk=++token;noFit=[];busy=true;info();
-    const v=await pack(S.designs,tk);
+  let ahorro=0,vieja=false; // vieja: mesa guardada antes de la V1.8.0, acomodada por cuadros
+  const conId=pz=>pz.map(p=>Object.assign({id:uid('p')},p));
+  function poner(v){noFit=v.falta;ahorro=v.ahorro;vieja=false;S.pieces=conId(v.pz);S.man=0;sel=null;}
+  async function repack(cuenta){ // cuenta: al terminar dice cuánto se ahorró
+    const tk=++token;noFit=[];busy=true;info();if(cuenta===true)$('suite_toast')&&$('suite_toast').classList.remove('show');
+    const v=await pack(S.designs,tk,false,B=>{S.pieces=conId(B.pz);S.man=0;sel=null;info();draw();});
     if(tk!==token||!v)return;
     busy=false;poner(v);settled();
+    if(cuenta===true&&S.pieces.length)suiteToast(S.cfg.forma&&ahorro>.5?'Listo: encajar por la forma ahorra '+len(ahorro):'Listo: piezas acomodadas');
   }
   /* Llenar el pliego: agrega copias de un diseño hasta completar el largo de la mesa (en continuo, el siguiente tramo completo) */
   async function llenar(d){
     const c=S.cfg,n0=Math.max(1,sheets()),u=usedH(n0-1),meta=c.cont?Math.min(limH(),Math.max(1,Math.ceil((u-.01)/c.h))*c.h):c.h,q0=d.q,otras=total()-q0;
     if(S.man){
-      while(otras+d.q<MAX_PZ){const f=findFree(d.w,heightOf(d));if(!f||f.s>=n0||f.b>meta-c.mar+1e-6)break;S.pieces.push({id:uid('p'),d:d.id,x:f.x,y:f.y,r:f.r,s:f.s});d.q++;}
+      const me={};while(otras+d.q<MAX_PZ){const f=findFree(d,me);if(!f||f.s>=n0||f.b>meta-c.mar+1e-6)break;S.pieces.push({id:uid('p'),d:d.id,x:f.x,y:f.y,r:f.r,s:f.s});d.q++;}
     }else{
-      const tk=++token;busy=true;$('arm_info').textContent='Llenando el pliego…';
+      const tk=++token;busy=true;haciendo('Llenando el pliego…');$('arm_info').textContent='Llenando el pliego…';
       const cabe=async q=>{const v=await pack(S.designs.map(o=>o===d?Object.assign({},d,{q}):o),tk,true);return v&&!v.falta.length&&v.n<=n0&&v.al[v.n-1]<=meta+.005?v:null;};
       const f=c.forma&&forma(d,0),area=f?f.m.reduce((a,b)=>a+b,0)*GF*GF:d.w*heightOf(d);let lo=q0,hi=Math.min(MAX_PZ-otras,Math.ceil(n0*c.w*meta/area))+1,bien=null;
       while(hi-lo>1){const m=lo+Math.max(1,Math.min(hi-lo-1,Math.round((hi-lo)*(bien?.5:.4)))),v=await cabe(m);if(tk!==token)return;if(v){lo=m;bien=v;}else hi=m;}
@@ -1113,10 +1123,40 @@ function confirmReset(msg){return confirm(msg);}
   }
 
   /* ── con piezas movidas a mano: lo nuevo entra en los espacios libres ── */
-  function findFree(w0,h0,skip){
-    const c=S.cfg,n=sheets();
+  /* Lugar libre mirando el dibujo y no el cuadro; solo sirve si queda más arriba que b. me = memoria para poner varias seguidas
+     (entre llamadas solo se agregan piezas): la cuadrícula ocupada de cada mesa y desde dónde seguir buscando. */
+  function hueco(d,s,b,me){
+    const c=S.cfg,N=Math.floor((c.w-2*c.mar)/GF+1e-6),tope=limH()-c.mar,M=Math.ceil((tope-c.mar)/GF)+2,o=me[s]=me[s]||{m:new Uint8Array(N*M),ya:new Set(),de:{}},R=c.sep/GF,k=Math.ceil(R)+1,disco=[];
+    for(let y=-k;y<=k;y++)for(let x=-k;x<=k;x++)if(Math.hypot(Math.max(0,Math.abs(x)-1),Math.max(0,Math.abs(y)-1))<R-1e-6||!x&&!y)disco.push([x,y]);
+    for(const p of S.pieces){
+      if(p.s!==s||o.ya.has(p.id))continue;o.ya.add(p.id);
+      const f=forma(design(p.d),p.r);if(!f)return null;
+      const px=(p.x-c.mar)/GF,py=(p.y-c.mar)/GF,X0=Math.floor(px+1e-6),Y0=Math.floor(py+1e-6),ex=px-X0>1e-6?1:0,ey=py-Y0>1e-6?1:0,pon=(x,y)=>{if(x>=0&&y>=0&&x<N&&y<M)o.m[y*N+x]=1;};
+      for(let y=0;y<f.h;y++)for(let x=0;x<f.w;x++){
+        const q=y*f.w+x;if(!f.m[q])continue;
+        const dentro=x&&y&&x<f.w-1&&y<f.h-1&&f.m[q-1]&&f.m[q+1]&&f.m[q-f.w]&&f.m[q+f.w];
+        for(let v=0;v<=ey;v++)for(let u=0;u<=ex;u++){if(dentro)pon(X0+x+u,Y0+y+v);else for(const t of disco)pon(X0+x+u+t[0],Y0+y+v+t[1]);}
+      }
+    }
+    let r=null;
+    for(const g of c.rot?[0,1,2,3]:[0]){
+      const f=forma(d,g),w=g&1?heightOf(d):d.w,h=g&1?d.w:heightOf(d);if(!f||w>c.w-2*c.mar+1e-6)continue;
+      const cel=[];for(let i=0;i<f.m.length;i++)if(f.m[i]&&i%f.w<N)cel.push(Math.floor(i/f.w)*N+i%f.w);
+      for(let i=cel.length-1,z=7;i>0;i--){z=(z*1103515245+12345)&0x7fffffff;const j=z%(i+1),t=cel[i];cel[i]=cel[j];cel[j]=t;} // salteadas: un choque aparece pronto
+      const xm=Math.max(0,N-f.w),q=[d.id,g,d.w].join();let [y,x]=o.de[q]||[0,0],ok=false;
+      for(;;y++,x=0){
+        const fin=c.mar+y*GF+h;if(fin>tope+1e-6||fin>=(r||b||{b:1e9}).b-1e-6)break;
+        for(;x<=xm&&!ok;x++){const a=y*N+x;ok=true;for(let i=0;i<cel.length;i++)if(o.m[a+cel[i]]){ok=false;break;}if(ok)break;}
+        if(ok){r={x:c.mar+x*GF,y:c.mar+y*GF,r:g,s,b:fin};break;}
+      }
+      o.de[q]=[y,ok?x:0];
+    }
+    return r;
+  }
+  function findFree(d,me){
+    const c=S.cfg,n=sheets(),w0=d.w,h0=heightOf(d);
     for(let s=0;s<=n;s++){
-      const obs=S.pieces.filter(p=>p.s===s&&p!==skip).map(p=>{const q=dimP(p);return{x:p.x,y:p.y,x2:p.x+q.w,y2:p.y+q.h};});
+      const obs=S.pieces.filter(p=>p.s===s).map(p=>{const q=dimP(p);return{x:p.x,y:p.y,x2:p.x+q.w,y2:p.y+q.h};});
       const xs=[c.mar].concat(obs.map(o=>o.x2+c.sep)).sort((a,b)=>a-b),ys=[c.mar].concat(obs.map(o=>o.y2+c.sep)).sort((a,b)=>a-b);
       let b=null;
       for(const r of c.rot?[0,1]:[0]){
@@ -1131,17 +1171,18 @@ function confirmReset(msg){return confirm(msg);}
           if(hit)break;
         }
       }
+      if(c.forma)b=hueco(d,s,b,me||{})||b;
       if(b)return b;
     }
     return null;
   }
   function fillMissing(){
-    noFit=[];
+    noFit=[];const me={};
     S.designs.forEach(d=>{
       let mine=S.pieces.filter(p=>p.d===d.id);
       while(mine.length>d.q){const p=mine.pop();S.pieces.splice(S.pieces.indexOf(p),1);}
       for(let k=mine.length;k<d.q;k++){
-        const f=findFree(d.w,heightOf(d));
+        const f=findFree(d,me);
         if(!f){noFit.push(d.id);break;}
         S.pieces.push({id:uid('p'),d:d.id,x:f.x,y:f.y,r:f.r,s:f.s});
       }
@@ -1162,7 +1203,9 @@ function confirmReset(msg){return confirm(msg);}
     S.pieces.forEach(p=>{delete p.u;});cur=0;
   }
   const changed=()=>{if(S.man)fillMissing();else repack();};
-  function settled(){mark();refresh();persist();}
+  const parar=()=>{token++;busy=false;if(obrero)obrero.fin();};
+  function settled(){if(busy&&S.man){parar();return fillMissing();} // girar o mover con el teclado mientras acomoda: manda lo que hizo la persona
+    mark();refresh();persist();}
 
   /* ── deshacer ── */
   const snap=()=>JSON.stringify(S);
@@ -1347,7 +1390,9 @@ function confirmReset(msg){return confirm(msg);}
     sec.querySelectorAll('[data-bg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bg===c.bg?'true':'false'));
   }
   const plural=(n,a,b)=>n+' '+(n===1?a:b);
+  function haciendo(t){const e=$('arm_hace');if(t)e.lastElementChild.textContent=t;e.classList.toggle('show',!!t);}
   function info(){
+    haciendo(busy?(S.cfg.forma?'Encajando las piezas…':'Acomodando…'):'');
     const n=sheets(),c=S.cfg,has=S.pieces.length>0;
     if(cur>=n)cur=Math.max(0,n-1);
     $('arm_nav').hidden=n<2;$('arm_num').textContent=cur+1;$('arm_tot').textContent=Math.max(1,n);
@@ -1378,7 +1423,7 @@ function confirmReset(msg){return confirm(msg);}
     const sv=S.designs.filter(suave),q=sv.length?'«'+nameOf(sv[0].id)+'»'+(sv.length>1?' y '+plural(sv.length-1,'diseño más','diseños más'):''):'';
     $('arm_su').hidden=!q||!!c.mir;$('arm_su').firstElementChild.textContent=c.sol?'«Bordes sólidos» corta los brillos y sombras de '+q+'. Mira en la mesa cómo queda.':q+(sv.length>1?' tienen':' tiene')+' partes semitransparentes. En DTF salen con un halo blanco. En sublimación no hay problema.';
     $('arm_warn').hidden=!w.length;$('arm_warn').textContent=w.join(' ');
-    $('arm_info').textContent=busy?(c.forma?'Buscando cómo encajar las piezas…':'Acomodando…'):!has?'':(S.man?'Acomodo a mano: lo que agregues entra en los espacios libres. Acomodar vuelve a ordenar todo.':'Toca una pieza para elegirla; luego arrástrala para moverla.')+(c.forma&&!S.man&&ahorro>.5?' Encajar por la forma te ahorra '+len(ahorro)+'.':'')+(c.fila&&!S.man&&ahorro<-.5?' Las filas gastan '+len(-ahorro)+' más que el acomodo libre.':'')+(!busy&&has&&c.cont&&viewH(cur)>c.h?' Desliza dentro de la mesa para ver el resto del pliego.':'');
+    $('arm_info').textContent=busy?(c.forma?'Buscando cómo encajar las piezas…':'Acomodando…'):!has?'':(S.man?'Acomodo a mano: lo que agregues entra en los espacios libres. Acomodar vuelve a ordenar todo.':'Toca una pieza para elegirla; luego arrástrala para moverla.')+(vieja&&c.forma&&!S.man&&S.pieces.length>1?' Toca Acomodar para que las piezas entren en los espacios vacíos.':'')+(c.forma&&!S.man&&ahorro>.5?' Encajar por la forma te ahorra '+len(ahorro)+'.':'')+(c.fila&&!S.man&&ahorro<-.5?' Las filas gastan '+len(-ahorro)+' más que el acomodo libre.':'')+(!busy&&has&&c.cont&&viewH(cur)>c.h?' Desliza dentro de la mesa para ver el resto del pliego.':'');
   }
   /* ── costo: el precio es por metro (o pie) de rollo y se guarda en centímetros. Cada pieza paga según el espacio que ocupa ── */
   const TR=()=>imp()?30.48:100,precio=()=>+LS.get('armador_precio','0')||0,miles=t=>{const [a,b]=t.split(DECIMAL_SEP);return a.replace(/\B(?=(\d{3})+$)/g,DECIMAL_SEP===','?'.':',')+(b?DECIMAL_SEP+b:'');},
@@ -1513,7 +1558,7 @@ function confirmReset(msg){return confirm(msg);}
     }
   }
   /* Mesas guardadas con la V40.47: no traían la opción. DTF pasa a pliego continuo; A4, A3 y carta siguen por hojas. */
-  const cfgDe=o=>{const c=Object.assign(defCfg(),o||{});if(o&&o.cont==null)c.cont=/^dtf/.test(c.fmt)||(c.fmt==='x'&&c.crop)?1:0;return c;};
+  const cfgDe=o=>{const c=Object.assign(defCfg(),o||{});if(o&&o.cont==null)c.cont=/^dtf/.test(c.fmt)||(c.fmt==='x'&&c.crop)?1:0;if(o&&!o.fv){c.fv=1;c.forma=c.fila?0:1;}return c;}; // fv: desde la V1.8.0 encajar por la forma viene activado; quien lo apaga después lo conserva apagado
   function clean(o){
     const s={cfg:cfgDe(o.cfg),designs:(o.designs||[]).filter(d=>H.has(d.id)),man:o.man?1:0};
     s.pieces=(o.pieces||[]).filter(p=>s.designs.some(d=>d.id===p.d));return s;
@@ -1531,7 +1576,7 @@ function confirmReset(msg){return confirm(msg);}
       const s=await tx('mesa','readonly',o=>o.get('actual'));if(!s)return gc(new Set());
       const o=JSON.parse(s),ids=(o.designs||[]).map(d=>d.id);
       await ensure(ids);
-      if(!S.designs.length&&!loading){S=clean(o);const j=S.cfg.cont&&sheets()>1;if(j)unir();hist=[snap()];refresh();if(j&&!S.man)repack();}
+      if(!S.designs.length&&!loading){S=clean(o);vieja=!!(o.cfg&&!o.cfg.fv);const j=S.cfg.cont&&sheets()>1;if(j)unir();hist=[snap()];refresh();if(j&&!S.man)repack();}
       await gc(new Set(ids.concat(S.designs.map(d=>d.id))));
     }catch(e){}
   })();
@@ -1560,7 +1605,7 @@ function confirmReset(msg){return confirm(msg);}
   window.__armRestore=o=>{
     if(!o)return;token++;busy=false;ahorro=0;
     const falta=(o.designs||[]).filter(d=>!H.has(d.id)).map(d=>d.id);
-    S={cfg:cfgDe(o.cfg),designs:o.designs||[],pieces:o.pieces||[],man:o.man?1:0};noFit=[];sel=null;cur=0;
+    S={cfg:cfgDe(o.cfg),designs:o.designs||[],pieces:o.pieces||[],man:o.man?1:0};vieja=!!(o.cfg&&!o.cfg.fv);noFit=[];sel=null;cur=0;
     if(!falta.length){if(S.cfg.cont&&sheets()>1)unir();settled();return;}
     ready=ensure(falta).then(()=>{const n=S.designs.length;S=clean(S);if(S.designs.length<n)suiteToast('Faltan imágenes de este guardado: ya no están en el dispositivo.');rowsSig=null;if(S.cfg.cont&&sheets()>1)unir();settled();});
   };
@@ -1786,7 +1831,7 @@ function confirmReset(msg){return confirm(msg);}
   function duplicar(){
     const p=selP();if(!p)return;const d=design(p.d);if(total()+1>MAX_PZ)return aviso();
     d.q++;if(!S.man){repack().then(()=>{const q=S.pieces.filter(x=>x.d===d.id).pop();if(q&&!sel){sel=q.id;cur=q.s;refresh();}});return;}
-    const f=findFree(d.w,heightOf(d));if(!f){d.q--;suiteToast('No queda espacio para otra copia.');return;}
+    const f=findFree(d);if(!f){d.q--;suiteToast('No queda espacio para otra copia.');return;}
     const n={id:uid('p'),d:d.id,x:f.x,y:f.y,r:f.r,s:f.s};S.pieces.push(n);sel=n.id;cur=n.s;settled();
   }
   function eliminar(){
@@ -1883,7 +1928,7 @@ function confirmReset(msg){return confirm(msg);}
   sec.addEventListener('drop',e=>{if(!conArch(e))return;e.preventDefault();over=0;sec.classList.remove('arm-over');addFiles(e.dataTransfer.files);});
   const alModulo=(d,m)=>{const h=H.get(d.id);if(h)Modulos.enviar(m,{de:d.id,blob:h.blob,name:h.name,w:d.w*h.pw/srcRect(d.id)[2]});};
   $('arm_su_ir').addEventListener('click',()=>{const d=S.designs.find(suave);if(d)alModulo(d,'semitonos');});
-  $('arm_acomodar').addEventListener('click',()=>repack());
+  $('arm_acomodar').addEventListener('click',()=>repack(true));
   $('arm_undo').addEventListener('click',undo);$('arm_redo').addEventListener('click',rehacer);$('arm_rot').addEventListener('click',girar);$('arm_dup').addEventListener('click',duplicar);$('arm_del').addEventListener('click',eliminar);
   $('arm_prev').addEventListener('click',()=>{if(cur>0){cur--;sel=null;refresh();}});
   $('arm_next').addEventListener('click',()=>{if(cur<sheets()-1){cur++;sel=null;refresh();}});
@@ -1910,7 +1955,7 @@ function confirmReset(msg){return confirm(msg);}
       setTimeout(fillCfg,0);
     });
   });
-  [['arm_c_rot','rot',1],['arm_c_forma','forma',1],['arm_c_fila','fila',1],['arm_c_trim','trim',1],['arm_c_crop','crop',0],['arm_c_mir','mir',0],['arm_c_sol','sol',0]].forEach(([i,k,re])=>$(i).addEventListener('change',()=>{S.cfg[k]=$(i).checked?1:0;if(S.cfg[k]&&k==='fila')S.cfg.forma=0;if(S.cfg[k]&&k==='forma')S.cfg.fila=0;if(k==='trim')S.designs.forEach(d=>{if(d.semi)d.w=semiW(d);});if(re)changed();else settled();}));
+  [['arm_c_rot','rot',1],['arm_c_forma','forma',1],['arm_c_fila','fila',1],['arm_c_trim','trim',1],['arm_c_crop','crop',0],['arm_c_mir','mir',0],['arm_c_sol','sol',0]].forEach(([i,k,re])=>$(i).addEventListener('change',()=>{S.cfg[k]=$(i).checked?1:0;if(k==='fila')S.cfg.forma=S.cfg.fila?0:1;if(S.cfg[k]&&k==='forma')S.cfg.fila=0;if(k==='trim')S.designs.forEach(d=>{if(d.semi)d.w=semiW(d);});if(k==='forma'&&S.cfg.forma&&!S.man)repack(true);else if(re)changed();else settled();}));
   $('arm_c_cont').addEventListener('change',()=>{const on=$('arm_c_cont').checked;S.cfg.cont=on?1:0;if(on)unir();else S.man=0;changed();});
   $('arm_chk').addEventListener('change',()=>{S.cfg.chk=+$('arm_chk').value||0;settled();});
   $('arm_list').addEventListener('input',e=>{
