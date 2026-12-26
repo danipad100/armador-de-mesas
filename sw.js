@@ -1,5 +1,5 @@
 /* Armador de Mesa — funciona sin internet */
-const VERSION = 'v1_9_0';
+const VERSION = 'v1_10_0';
 const CACHE_NAME = 'armador-mesa-' + VERSION;
 const URLS_TO_CACHE = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
 const IA_CACHE = 'armador-ia-1'; // la IA pesa mucho: se conserva al cambiar de versión

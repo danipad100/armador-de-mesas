@@ -319,9 +319,16 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 .fo-col{display:flex;align-items:center;gap:12px;margin-bottom:6px}.fo-col>div{flex:1;min-width:0}
 .fo-col input[type=color]{appearance:none;-webkit-appearance:none;width:48px;height:44px;border:1px solid var(--fld-bd);border-radius:12px;padding:3px;background:var(--fld-bg);cursor:pointer;flex:none}
 .fo-col input::-webkit-color-swatch-wrapper{padding:0}.fo-col input::-webkit-color-swatch{border:none;border-radius:9px}
-.fo-manos{margin-bottom:8px}.fo-manos button{min-height:38px}.se-vista+.arm-t+.se-l[hidden],#view-fondo [hidden]{display:none!important}
+.fo-fila{display:flex;align-items:flex-start;gap:8px}.fo-fila .se-vista{flex:1;min-width:0}
+.fo-lado,.fo-manos{display:grid;gap:6px}.fo-lado{flex:none;width:62px}
+.fo-lado button{appearance:none;border:none;width:100%;min-height:52px;padding:6px 0 5px;border-radius:14px;background:var(--fld-ro);color:var(--ink);font:600 11px/1.1 var(--font-body);display:grid;justify-items:center;align-content:center;gap:4px;cursor:pointer}
+.fo-lado svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fo-lado #fo_lapiz{min-height:48px;padding:0}.fo-lado #fo_lapiz svg{width:23px;height:23px}.fo-lado #fo_lapiz:disabled{opacity:.42;cursor:not-allowed}
+.fo-lado #fo_lapiz[aria-expanded=true]{background:#B8457A;color:#fff}.fo-manos [aria-pressed=true]{background:var(--dir-bg);color:var(--dir-ink);box-shadow:inset 0 0 0 2px var(--dir-ink)}
+.fo-pincel{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;border:1.5px solid #fff;box-shadow:0 0 0 1.5px #1c1b1f,inset 0 0 0 1px rgba(28,27,31,.55);background:rgba(232,126,176,.22)}.fo-pincel.rec{background:rgba(60,190,130,.24)}
+.se-vista+.arm-t+.se-l[hidden],#view-fondo [hidden]{display:none!important}
 .fo-barra{height:8px;border-radius:9px;background:var(--fld-ro);overflow:hidden;margin-top:10px}.fo-barra i{display:block;height:100%;width:0;background:#B8457A;border-radius:9px;transition:width .4s linear}
-#fo_canvas{display:block;width:100%;height:520px;cursor:crosshair}#me_canvas{display:block;width:100%;height:560px}#view-mejorar [hidden]{display:none!important}#me_ir:disabled{opacity:.55}
+#fo_canvas{display:block;width:100%;height:520px}#fo_vista.cerca #fo_canvas{cursor:grab}#fo_vista[data-usa=toque] #fo_canvas,#fo_vista[data-usa=borra] #fo_canvas,#fo_vista[data-usa=recupera] #fo_canvas{cursor:crosshair}#me_canvas{display:block;width:100%;height:560px}#view-mejorar [hidden]{display:none!important}#me_ir:disabled{opacity:.55}
 .arm-bar{display:none}.arm-dtf .btn{display:block;margin-top:8px;min-height:40px}
 @media(max-width:840px){
   .arm-bar:not([hidden]){position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid rgba(120,100,110,.25);box-shadow:0 -4px 18px rgba(0,0,0,.12)}
@@ -356,7 +363,7 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 @media(max-width:480px){.arm-env{padding:6px 10px;font-size:12px}.m-l{display:none}.mods .m-s{display:inline}.mods button{font-size:11.5px;flex-direction:column;gap:3px;padding:6px 0;min-height:52px}.mods svg{width:18px;height:18px}}
 @media(max-width:319px){.mods{padding:4px 2px;gap:2px}.mods button{font-size:10.5px}}
 @media(max-width:840px){
-  #me_canvas{height:38vh}#fo_canvas{height:30vh}.se-o2 #fo_info{display:none}
+  #me_canvas{height:38vh}#fo_canvas{height:30vh;min-height:222px}.fo-lado,.fo-manos{gap:5px}.fo-lado button{min-height:50px}.se-o2 #fo_info{display:none}
   .se-o1{order:1}.se-o2{order:2;position:sticky;top:0;z-index:5}.se-o3{order:3}.se-o4{order:4}.se-o5{order:5}
   #se_canvas{height:30vh}.se-o2 #se_info{display:none}
   .se-o2 .acc-h{display:none}.se-o2 .acc-body{padding:6px}.se-o2 .acc-item{padding:8px}
@@ -365,7 +372,7 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 }
 </style>
 </head>
-<body data-app-version="V1.9.0">
+<body data-app-version="V1.10.0">
 <script>(function(){var t='';try{t=localStorage.getItem('armador_theme')||'';}catch(e){}if(!t)try{t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}catch(e){t='light';}document.documentElement.dataset.theme=t;if(t==='dark')document.body.classList.add('dark');})();</script>
 <div class="app">
 <header class="app-header">
@@ -429,8 +436,9 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 <h4 class="acc-h"><span class="acc-t">Vista previa</span><span class="acc-pill" id="fo_modo"></span></h4>
 <div class="acc-body"><div class="acc-item">
 <div class="seg" role="group" aria-label="Qué mostrar" style="margin-bottom:8px"><button type="button" data-fver="res" aria-pressed="true">Resultado</button><button type="button" data-fver="guia" aria-pressed="false">Guía</button><button type="button" data-fver="ori" aria-pressed="false">Original</button></div>
-<div class="seg fo-manos" role="group" aria-label="Herramienta"><button type="button" data-mano="toque" aria-pressed="true">Tocar</button><button type="button" data-mano="borra" aria-pressed="false">Borrar</button><button type="button" data-mano="recupera" aria-pressed="false">Recuperar</button></div>
-<div class="se-vista" id="fo_vista"><canvas id="fo_canvas" role="img" aria-label="Vista previa sin fondo. Toca una zona para quitarla"></canvas><div class="se-vacio muted" id="fo_vacio">Carga una imagen para quitarle el fondo.</div></div>
+<div class="fo-fila"><div class="se-vista" id="fo_vista"><canvas id="fo_canvas" role="img" aria-label="Vista previa sin fondo"></canvas><i class="fo-pincel" id="fo_pincel" aria-hidden="true" hidden></i><div class="se-vacio muted" id="fo_vacio">Carga una imagen para quitarle el fondo.</div></div>
+<div class="fo-lado"><button type="button" id="fo_lapiz" aria-label="Retocar a mano" title="Retocar a mano" aria-expanded="false" aria-controls="fo_manos" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.83 2.83 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5z"></path><path d="M15 5l4 4"></path></svg></button>
+<div class="fo-manos" id="fo_manos" role="group" aria-label="Herramienta" hidden><button type="button" data-mano="toque" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9l5 12 1.8-5.2L21 14z"></path><path d="M7.2 2.2L8 5.1"></path><path d="M5.1 8l-2.9-.8"></path><path d="M14 4.1L12 6"></path><path d="M6 12l-1.9 2"></path></svg>Tocar</button><button type="button" data-mano="borra" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21l-4.3-4.3a2.4 2.4 0 0 1 0-3.4l9.6-9.6a2.4 2.4 0 0 1 3.4 0l5.6 5.6a2.4 2.4 0 0 1 0 3.4L13 21"></path><path d="M22 21H7"></path><path d="M5 11l9 9"></path></svg>Borrar</button><button type="button" data-mano="recupera" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.4 2.6L14 7l-1.6-1.6a2 2 0 0 0-2.8 0L8 7l9 9 1.6-1.6a2 2 0 0 0 0-2.8L17 10l4.4-4.4a2.1 2.1 0 1 0-3-3z"></path><path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"></path><path d="M14.5 17.5L4.5 15"></path></svg>Recuperar</button></div></div></div>
 <div class="arm-t" style="margin:8px 0 0"><span class="arm-z" role="group" aria-label="Acercamiento"><button type="button" class="btn neutral arm-ib" id="fo_zout" aria-label="Alejar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path><path d="M8 11h6"></path></svg></button><span class="z-v"><span id="fo_zoom" aria-hidden="true">Completo</span><select id="fo_zlista" aria-label="Elegir el zoom" title="Elegir el zoom"></select></span><button type="button" class="btn neutral arm-ib" id="fo_zin" aria-label="Acercar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path><path d="M8 11h6"></path><path d="M11 8v6"></path></svg></button></span>
 <span class="arm-sw" role="group" aria-label="Color para revisar (no sale en el archivo)"><button type="button" data-fbg="t" data-bg="t" aria-label="Ver transparente"><i></i></button><button type="button" data-fbg="n" data-bg="n" aria-label="Ver sobre prenda negra"><i></i></button><button type="button" data-fbg="b" data-bg="b" aria-label="Ver sobre prenda blanca"><i></i></button><button type="button" data-fbg="g" data-bg="g" aria-label="Ver sobre prenda gris"><i></i></button></span></div>
 <div class="se-l" style="grid-template-columns:92px 1fr" hidden><label for="fo_grosor">Pincel</label><input type="range" id="fo_grosor" min="4" max="60" value="18"></div>
@@ -456,7 +464,7 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 <div class="se-l"><label for="fo_t">Tolerancia</label><input type="range" id="fo_t_r" min="1" max="100" step="1" aria-label="Tolerancia, control deslizante"><input type="text" inputmode="numeric" id="fo_t"></div>
 <div class="muted se-n">Súbela si queda fondo. Bájala si se come parte del diseño.</div>
 <label class="chk-label" style="min-height:40px;margin-top:6px"><input type="checkbox" id="fo_hue"> Quitar ese color también dentro del diseño</label>
-<div class="muted" style="font-size:12px">Para un solo hueco, por ejemplo el de una letra, déjalo apagado y toca el hueco en la vista previa.</div></div>
+<div class="muted" style="font-size:12px">Para un solo hueco, por ejemplo el de una letra, déjalo apagado, presiona el lápiz junto a la imagen y toca el hueco.</div></div>
 </div></div></div>
 <div class="card acc acc-ext se-o4">
 <h4 class="acc-h"><span class="acc-t">Borde</span></h4>
@@ -675,7 +683,7 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 </div></div></section>
 </main>
 <div class="arm-bar" id="arm_bar" hidden><div><strong id="arm_bar_l"></strong><span id="arm_bar_t"></span></div><button type="button" class="btn neutral" id="arm_bar_v">Ver mesa</button><button type="button" class="btn ok" id="arm_bar_x">Exportar</button></div>
-<footer class="footer">Armador de Mesa · @subli_mada — V1.9.0</footer>
+<footer class="footer">Armador de Mesa · @subli_mada — V1.10.0</footer>
 </div>
 
 <div class="veil" id="veil" hidden></div>
@@ -737,8 +745,8 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 <li><b>Un solo color</b>: para fondos blancos, negros o de otro color parejo. El fondo se detecta solo.</li>
 <li><b>Con IA</b>: para fotos y fondos con varios colores. La primera vez se descarga; después funciona sin internet. Puede tardar cerca de un minuto en un celular.</li>
 <li>Si queda fondo, sube la <b>Tolerancia</b>. Si se come el diseño, bájala.</li>
-<li>Para quitar un hueco, como el de una letra, <b>tócalo</b> en la vista previa. <b>Deshacer</b> lo devuelve.</li>
-<li>Con <b>Borrar</b> y <b>Recuperar</b> corriges a mano, como con un pincel. Acércate para más precisión.</li>
+<li>Para quitar un hueco, como el de una letra, presiona el <b>lápiz</b> junto a la imagen, deja elegido <b>Tocar</b> y toca el hueco. <b>Deshacer</b> lo devuelve.</li>
+<li>Con <b>Borrar</b> y <b>Recuperar</b> corriges a mano. También salen con el lápiz, y un círculo muestra el tamaño del pincel. Acércate para más precisión.</li>
 <li>La vista <b>Guía</b> marca en rosado lo que se quita. Revisa también sobre negro y sobre blanco.</li>
 <li>Al terminar, envíalo a Semitonos o al Armador, o descarga el PNG.</li>
 <li>Si el diseño tiene brillos o humo que se funden con el fondo, usa Semitonos directamente.</li></ul></div></details>
@@ -770,7 +778,7 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 <script>
 /* ═══ Base: números, unidades y avisos (lo que el motor del Armador espera encontrar) ═══ */
 const $=id=>document.getElementById(id);
-const PWA_VER='v1_9_0';
+const PWA_VER='v1_10_0';
 const ALL_RECALCS=[];
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:v;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
 
@@ -2410,7 +2418,7 @@ const IA=(function(){
 (function(){
   const sec=$('view-fondo'),BAND=512,MAX=36e6,KEY='armador_fondo',PASO=2.2;
   const base={t:12,s:2,c:0,hue:0,mot:0,f:50},LIM={t:[1,100],s:[0,5],c:[0,5],f:[5,95]};
-  let V=Object.assign({},base),bg='t',ver='res',D=null,toques=[],creando=false,reloj=0,modo='liso',mano='toque',grosor=18,pensando=false;
+  let V=Object.assign({},base),bg='t',ver='res',D=null,toques=[],creando=false,reloj=0,modo='liso',mano='mira',ultima='toque',grosor=18,pensando=false;
   try{const o=JSON.parse(LS.get(KEY,'{}'));Object.keys(LIM).forEach(k=>{if(o[k]>=LIM[k][0]&&o[k]<=LIM[k][1])V[k]=Math.round(o[k]);});V.mot=o.mot?1:0;if(/^[tnbg]$/.test(o.bg))bg=o.bg;}catch(e){}
   const recordar=()=>LS.set(KEY,JSON.stringify(Object.assign({bg},V)));
   const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
@@ -2533,6 +2541,7 @@ const IA=(function(){
 
   /* ── vista previa ── */
   const cv=$('fo_canvas'),caja=$('fo_vista'),FONDO={n:'#17161a',b:'#ffffff',g:'#9b9aa1'};
+  const conPincel=()=>mano==='borra'||mano==='recupera'; // mano: 'mira' con el lápiz cerrado, o la herramienta elegida
   let raf=0,vis=null;const pintar=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;dibujar();});};
   function muestra(x0,y0,w,h,k){ // trozo de la imagen a escala k (k≤1 promedia; k=1 copia)
     const im=new ImageData(w,h),o=im.data,S=ver==='res'?D.R.out:D.d,W=D.W,z=D.R.zona,g=ver==='guia',st=1/k,q=k===1?1:Math.min(4,Math.ceil(st));
@@ -2553,14 +2562,24 @@ const IA=(function(){
     const ix=k<1?dx:Math.round(dx-(g.x0-a)*k),iy=k<1?dy:Math.round(dy-(g.y0-b)*k);vis={k,x0:a,y0:b,dx:ix,dy:iy};
     if(FONDO[bg]){x.fillStyle=FONDO[bg];x.fillRect(dx,dy,dw,dh);}
     else{const s=8*Math.max(1,dpr);x.save();x.beginPath();x.rect(dx,dy,dw,dh);x.clip();x.fillStyle='#fff';x.fillRect(dx,dy,dw,dh);x.fillStyle='#ddd4da';for(let r=0;r*s<dh;r++)for(let c=r&1;c*s<dw;c+=2)x.fillRect(dx+c*s,dy+r*s,s,s);x.restore();}
-    const c=mk(im.width,im.height);c.getContext('2d').putImageData(im,0,0);x.imageSmoothingEnabled=z<3&&z%1>0;x.drawImage(c,ix,iy,im.width*z,im.height*z);
+    const c=mk(im.width,im.height);c.getContext('2d').putImageData(im,0,0);x.imageSmoothingEnabled=z<3&&z%1>0;x.drawImage(c,ix,iy,im.width*z,im.height*z);circulo();
   }
+  /* Círculo del pincel, del mismo tamaño que pinta: sigue al cursor o al dedo, y sale en el centro un momento al elegir el pincel o cambiar su tamaño */
+  const aro=$('fo_pincel');let donde=null,ejemplo=0;
+  const radio=()=>Math.max(1,grosor*cv.width/cv.clientWidth/vis.k);
+  function circulo(){
+    const si=conPincel()&&D&&D.R&&vis&&!creando&&!pensando&&(donde||ejemplo);aro.hidden=!si;if(!si)return;
+    const c=cv.getBoundingClientRect(),d=2*radio()*vis.k*c.width/cv.width,[x,y]=donde?[donde.x-c.left,donde.y-c.top]:[c.width/2,c.height/2];
+    aro.classList.toggle('rec',mano==='recupera');aro.style.width=aro.style.height=d+'px';aro.style.transform='translate('+(x-d/2)+'px,'+(y-d/2)+'px)';
+  }
+  function ejemplar(){clearTimeout(ejemplo);donde=null;ejemplo=setTimeout(()=>{ejemplo=0;circulo();},1400);circulo();}
 
   function textos(){
     $('fo_modo').textContent=!D?'':L.zoom?'Zoom '+Math.round(L.zoom*100)+' %':'Imagen completa';
-    $('fo_info').textContent=!D?'':mano==='toque'?'Toca una zona que quieras quitar, como el hueco de una letra.'+(L.zoom?' Arrastra para moverte.':''):(mano==='borra'?'Pinta lo que quieras borrar.':'Pinta lo que quieras recuperar.')+' Acércate para más precisión; para moverte, vuelve a Tocar.';
+    const mover=L.zoom?' Arrastra para moverte.':'';
+    $('fo_info').textContent=!D?'':mano==='mira'?'Para retocar a mano, presiona el lápiz.'+mover:mano==='toque'?'Toca una zona que quieras quitar, como el hueco de una letra.'+mover:(mano==='borra'?'Pinta lo que quieras borrar.':'Pinta lo que quieras recuperar.')+' Acércate para más precisión; para moverte, cierra el lápiz.';
   }
-  const L=Lupa('fo',{tam:()=>D&&[D.W,D.H],pintar:()=>pintar(),textos,cerca:()=>mano!=='toque',suelta:()=>{mov=null;if(!traza)return;const t=traza;traza=null;if(!t.e){toques.pop();calcular();}}});
+  const L=Lupa('fo',{tam:()=>D&&[D.W,D.H],pintar:()=>pintar(),textos,cerca:conPincel,suelta:()=>{mov=null;donde=null;circulo();if(!traza)return;const t=traza;traza=null;if(!t.e){toques.pop();calcular();}}});
 
   /* ── panel ── */
   const hex=c=>'#'+c.map(v=>('0'+v.toString(16)).slice(-2)).join(''),pon=(el,v)=>{if(document.activeElement!==el&&el.value!==v)el.value=v;};
@@ -2575,7 +2594,7 @@ const IA=(function(){
     $('fo_pct').textContent=D&&D.R&&(modo==='liso'||D.q)?Math.round(D.R.quit*100)+' % quitado':'';
     ia();
     if(D){$('fo_color').value=hex(D.c||[255,255,255]);$('fo_colt').textContent=!D.c?'La imagen ya venía sin fondo.':D.mano?'Elegido por ti.':'Detectado en los bordes.';$('fo_auto').hidden=!D.mano;$('fo_px').textContent='Conserva el tamaño original: '+D.W+' × '+D.H+' px.';}
-    const w=!D||modo==='ia'?(D&&!D.q&&!D.det.tr&&D.det.lisa>=.7?'Este fondo parece de un solo color: la opción «Un solo color» suele quedar más limpia.':''):D.det.tr?'Esta imagen ya trae fondo transparente. Puedes tocar las zonas que quieras quitar.':D.det.lisa<.7&&!D.mano?'El fondo no parece de un solo color. Puede quedar incompleto: prueba con la opción «Con IA».':D.R&&D.R.quit>.995?'Con esta tolerancia se borra casi todo. Bájala.':'';
+    const w=!D||modo==='ia'?(D&&!D.q&&!D.det.tr&&D.det.lisa>=.7?'Este fondo parece de un solo color: la opción «Un solo color» suele quedar más limpia.':''):D.det.tr?'Esta imagen ya trae fondo transparente. Con el lápiz puedes tocar las zonas que quieras quitar.':D.det.lisa<.7&&!D.mano?'El fondo no parece de un solo color. Puede quedar incompleto: prueba con la opción «Con IA».':D.R&&D.R.quit>.995?'Con esta tolerancia se borra casi todo. Bájala.':'';
     $('fo_warn').hidden=!w;$('fo_warn').textContent=w;pintar();
   }
   function calcular(){clearTimeout(reloj);reloj=0;if(!D)return;
@@ -2598,10 +2617,11 @@ const IA=(function(){
   function ia(){
     sec.querySelectorAll('[data-fmodo]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.fmodo===modo));b.disabled=pensando;});
     sec.querySelectorAll('[data-mano]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.mano===mano));});
-    $('fo_liso').hidden=modo!=='liso';$('fo_ia').hidden=modo!=='ia';$('fo_suave').hidden=modo==='ia';$('fo_grosor').parentNode.hidden=mano==='toque';
+    const lz=$('fo_lapiz'),ab=mano!=='mira';lz.disabled=!D;lz.setAttribute('aria-expanded',String(ab));$('fo_manos').hidden=!ab;caja.dataset.usa=mano;
+    $('fo_liso').hidden=modo!=='liso';$('fo_ia').hidden=modo!=='ia';$('fo_suave').hidden=modo==='ia';$('fo_grosor').parentNode.hidden=!conPincel();
     const b=$('fo_ir');b.disabled=!D;b.textContent=pensando?'Cancelar':D&&D.q?'Repetir':'Quitar fondo con IA';$('fo_fuerza').hidden=!(D&&D.q);
     const t=+LS.get('armador_ia_seg','0');
-    $('fo_iat').textContent=pensando?fase:D&&D.q?'Listo. Compáralo con «Original»: la IA puede borrar partes del diseño. Se corrige con los pinceles.':LS.get('armador_ia','')?'Ya está descargada en este dispositivo.'+(t?' Tarda unos '+t+' segundos.':''):'La primera vez descarga unos 57 MB: mejor con wifi. Después funciona sin internet. Tus imágenes no se suben.';
+    $('fo_iat').textContent=pensando?fase:D&&D.q?'Listo. Compáralo con «Original»: la IA puede borrar partes del diseño. Se corrige con el lápiz.':LS.get('armador_ia','')?'Ya está descargada en este dispositivo.'+(t?' Tarda unos '+t+' segundos.':''):'La primera vez descarga unos 57 MB: mejor con wifi. Después funciona sin internet. Tus imágenes no se suben.';
     $('fo_barra').hidden=!pensando;
   }
   async function pensar(){
@@ -2619,7 +2639,7 @@ const IA=(function(){
       LS.set('armador_ia_seg',String(Math.max(1,Math.round((Date.now()-seg)/1000))));
       if(D!==q)return;
       let mx=0;for(const v of m)if(v>mx)mx=v;
-      if(mx<.3){suiteToast('La IA no encontró un diseño claro en esta imagen. Prueba con «Un solo color» o con los pinceles.');return;}
+      if(mx<.3){suiteToast('La IA no encontró un diseño claro en esta imagen. Prueba con «Un solo color» o con el lápiz.');return;}
       for(let i=0;i<m.length;i++)m[i]=Math.min(1,m[i]/mx);
       q.q=preparar(m,ch);q.qf=null;toques=[];
     }catch(e){
@@ -2628,8 +2648,10 @@ const IA=(function(){
   }
   $('fo_ir').addEventListener('click',pensar);
   sec.addEventListener('click',e=>{const b=e.target.closest('[data-fmodo],[data-mano]');if(!b||b.disabled)return;
-    if(b.dataset.mano){mano=b.dataset.mano;mostrar();return;}if(b.dataset.fmodo===modo)return;modo=b.dataset.fmodo;toques=[];if(D)calcular();else mostrar();});
-  $('fo_grosor').addEventListener('input',()=>{grosor=+$('fo_grosor').value;});
+    if(b.dataset.mano){usar(b.dataset.mano);return;}if(b.dataset.fmodo===modo)return;modo=b.dataset.fmodo;toques=[];if(D)calcular();else mostrar();});
+  function usar(m){mano=m;if(m!=='mira')ultima=m;mostrar();if(conPincel())ejemplar();else circulo();}
+  $('fo_lapiz').addEventListener('click',()=>usar(mano==='mira'?ultima:'mira'));
+  $('fo_grosor').addEventListener('input',()=>{grosor=+$('fo_grosor').value;ejemplar();});
   function tocar(x,y){
     if(modo==='ia'&&!D.q){suiteToast('Primero toca «Quitar fondo con IA».');return;}
     if(D.R.zona[y*D.W+x]||!D.R.out[(y*D.W+x)*4+3]){suiteToast('Esa zona ya está quitada.');return;}
@@ -2639,11 +2661,11 @@ const IA=(function(){
     toques.push({x,y,c:e>V.t*PASO?[D.d[i],D.d[i+1],D.d[i+2]]:m});calcular();
   }
   let mov=null,traza=null;
-  const punto=e=>{const r=cv.getBoundingClientRect(),s=cv.width/r.width;return[Math.round(vis.x0+((e.clientX-r.left)*s-vis.dx)/vis.k),Math.round(vis.y0+((e.clientY-r.top)*s-vis.dy)/vis.k)];};
+  const punto=e=>{const r=cv.getBoundingClientRect(),s=cv.width/r.width;return[vis.x0+((e.clientX-r.left)*s-vis.dx)/vis.k-.5,vis.y0+((e.clientY-r.top)*s-vis.dy)/vis.k-.5];}; // medido desde el centro de cada píxel, para pintar justo dentro del círculo
   function empezar(){const e=traza.e;traza.e=null;toques.push(traza);trazar(e);} // con el dedo espera a que se mueva o se levante: pueden ser dos dedos para acercar
   function trazar(e){const p=punto(e),n=traza.pts.length;if(n&&Math.hypot(p[0]-traza.pts[n-2],p[1]-traza.pts[n-1])<traza.r/4)return;traza.pts.push(p[0],p[1]);pincel(D.R.out,D.R.zona,D.W,D.H,traza,n);pintar();}
-  cv.addEventListener('pointerdown',e=>{if(!D||traza||mov)return;if(mano!=='toque'){if(!D.R||!vis||creando||pensando)return;if(reloj)calcular();try{cv.setPointerCapture(e.pointerId);}catch(_){}
-      traza={p:mano==='borra'?1:2,r:Math.max(1,grosor*cv.width/cv.clientWidth/vis.k),pts:[],id:e.pointerId,e};if(e.pointerType!=='touch')empezar();return;}
+  cv.addEventListener('pointerdown',e=>{if(!D||traza||mov)return;if(conPincel()){if(!D.R||!vis||creando||pensando)return;if(reloj)calcular();try{cv.setPointerCapture(e.pointerId);}catch(_){}
+      traza={p:mano==='borra'?1:2,r:radio(),pts:[],id:e.pointerId,e};if(e.pointerType!=='touch')empezar();return;}
     mov={x:e.clientX,y:e.clientY,cx:L.cx,cy:L.cy,id:e.pointerId,m:false};if(L.zoom)try{cv.setPointerCapture(e.pointerId);}catch(_){}});
   cv.addEventListener('pointermove',e=>{
     if(traza){if(e.pointerId!==traza.id||traza.e&&Math.hypot(e.clientX-traza.e.clientX,e.clientY-traza.e.clientY)<4)return;if(traza.e)empezar();trazar(e);return;}
@@ -2655,8 +2677,12 @@ const IA=(function(){
     if(traza){if(e.pointerId===traza.id){if(traza.e)empezar();soltar();}return;}
     const m=mov;mov=null;if(!m||m.m||!vis||!D.R||creando||pensando)return;const r=cv.getBoundingClientRect(),s=cv.width/r.width;
     const x=vis.x0+Math.floor(((e.clientX-r.left)*s-vis.dx)/vis.k),y=vis.y0+Math.floor(((e.clientY-r.top)*s-vis.dy)/vis.k);
-    if(x>=0&&y>=0&&x<D.W&&y<D.H)tocar(x,y);
+    if(x>=0&&y>=0&&x<D.W&&y<D.H){if(mano==='mira')suiteToast('Para retocar la imagen, presiona el lápiz.');else tocar(x,y);}
   });
+  /* el círculo va detrás de los eventos de arriba: con el dedo solo sale mientras ese dedo pinta */
+  const seguir=e=>{if(!conPincel()||e.pointerType==='touch'&&(!traza||traza.id!==e.pointerId))return;clearTimeout(ejemplo);ejemplo=0;donde={x:e.clientX,y:e.clientY};circulo();},quitar=()=>{donde=null;circulo();};
+  cv.addEventListener('pointerdown',seguir);cv.addEventListener('pointermove',seguir);
+  cv.addEventListener('pointerup',e=>{if(e.pointerType==='touch')quitar();});cv.addEventListener('pointercancel',quitar);cv.addEventListener('pointerleave',quitar);
 
   /* ── cargar, enviar y descargar ── */
   let carga=0;
