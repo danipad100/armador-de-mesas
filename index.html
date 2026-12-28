@@ -403,7 +403,7 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 }
 </style>
 </head>
-<body data-app-version="V1.11.0">
+<body data-app-version="V1.11.1">
 <script>(function(){var t='';try{t=localStorage.getItem('armador_theme')||'';}catch(e){}if(!t)try{t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}catch(e){t='light';}document.documentElement.dataset.theme=t;if(t==='dark')document.body.classList.add('dark');})();</script>
 <div class="app">
 <header class="app-header">
@@ -717,15 +717,15 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 <div class="acc-body"><div class="acc-item">
 <div class="sv-new"><input id="sv_name" type="text" maxlength="60" placeholder="Nombre, por ejemplo: Pedido Ana" aria-label="Nombre de la mesa" autocomplete="off"><button type="button" class="btn ok" id="sv_save">Guardar</button></div>
 <div class="sv-list" id="sv_list"></div>
-<div class="arm-ex"><button type="button" class="btn neutral" id="sv_respaldo">Guardar respaldo</button><button type="button" class="btn neutral" id="sv_traer">Abrir respaldo</button><input type="file" id="sv_file" hidden></div>
-<div class="muted sv-note">Las mesas viven solo en este dispositivo. El respaldo es un archivo con la mesa actual, tus mesas guardadas y sus imágenes: guárdalo en la nube o ábrelo en otro equipo.</div>
+<div class="arm-ex"><button type="button" class="btn neutral" id="sv_respaldo">Guardar respaldo</button><button type="button" class="btn neutral" id="sv_traer">Abrir respaldo</button><input type="file" id="sv_file" hidden><button type="button" class="btn neutral w2" id="sv_solo">Guardar solo esta mesa, sin precio</button></div>
+<div class="muted sv-note">Las mesas viven solo en este dispositivo. El respaldo es un archivo <b>solo para ti</b>: lleva la mesa actual, todas tus mesas guardadas, sus imágenes originales y tu precio. Para enviarle una mesa a otra persona, usa <b>Guardar solo esta mesa</b>.</div>
 </div></div></div>
 </div>
 </div></div></section>
 </main>
 <div class="arm-bar" id="arm_bar" hidden><div><strong id="arm_bar_l"></strong><span id="arm_bar_t"></span> <em id="arm_bar_r" hidden>Revisa</em></div><button type="button" class="btn neutral" id="arm_bar_v">Ver mesa</button><button type="button" class="btn ok" id="arm_bar_x">Exportar</button></div>
 <div class="arm-bar mod-bar" id="mod_bar" hidden><div><strong id="mod_bar_l"></strong><span id="mod_bar_t"></span></div><button type="button" class="btn neutral" id="mod_bar_m" aria-label="Más: ver las demás opciones para enviar o descargar">Más</button><button type="button" class="btn ok" id="mod_bar_x"></button></div>
-<footer class="footer">Armador de Mesa · @subli_mada — V1.11.0</footer>
+<footer class="footer">Armador de Mesa · @subli_mada — V1.11.1</footer>
 </div>
 
 <div class="veil" id="veil" hidden></div>
@@ -793,19 +793,23 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 <li><b>Encajar por la forma del dibujo</b>: mete unas piezas en los espacios vacíos de otras y gasta menos rollo. Viene activado. Se corta con tijera; si prefieres cortes rectos, apágalo.</li>
 <li><b>Llenar el pliego</b>: agrega copias de un diseño hasta completar el largo.</li>
 <li><b>Precio del metro</b>: escribe lo que pagas y verás el costo del trabajo y de cada pieza. <b>Copiar resumen</b> lo deja listo para enviar.</li>
-<li><b>Guardar respaldo</b> (Mis mesas): un archivo con tus mesas e imágenes, para no perderlas o abrirlas en otro equipo.</li>
+<li><b>Guardar respaldo</b> (Mis mesas): un archivo con todas tus mesas, sus imágenes y tu precio, para no perderlas o abrirlas en otro equipo. No se lo envíes a clientes: para eso está <b>Guardar solo esta mesa</b>.</li>
 <li><b>Muestra</b>: enseña el diseño en camisetas, tazas, termos y más, en 3D y con su tamaño real. Gíralo, cambia colores y fondo, y descarga la imagen o el video.</li>
 <li>También puedes <b>pegar</b> una imagen copiada con Ctrl + V.</li></ul></div></details>
 <details class="faq"><summary>11) Mis mesas</summary><div class="faq-b"><ul>
 <li>La mesa en la que trabajas se guarda sola: si cierras la app, la encuentras igual al volver.</li>
 <li>Para tener varias, escribe un nombre en <b>Mis mesas</b> y toca <b>Guardar</b>. Luego puedes abrirlas o borrarlas.</li>
-<li>Todo se guarda solo en este dispositivo. Si borras los datos del navegador, se pierden. Exporta tus archivos antes.</li></ul></div></details>
+<li>Todo se guarda solo en este dispositivo. Si borras los datos del navegador, se pierden. Exporta tus archivos antes.</li>
+<li>En una computadora compartida, al terminar toca <b>Borrar mis datos</b> en Ajustes: quita tus mesas, imágenes y precio de ese navegador.</li></ul></div></details>
 <details class="faq"><summary>12) Instalar y usar sin internet</summary><div class="faq-b"><ul>
 <li><b>Android (Chrome):</b> toca el menú ⋮ y luego <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</li>
 <li><b>iPhone (Safari):</b> toca <b>Compartir</b> y luego <b>Agregar a inicio</b>.</li>
 <li><b>Computadora (Chrome o Edge):</b> toca el ícono de instalar en la barra de direcciones.</li>
 <li>Después de abrirla una vez con internet, funciona sin conexión. Cuando haya una versión nueva, verás un aviso para actualizar.</li></ul></div></details>
 <details class="faq"><summary>Nuevo en esta versión</summary><div class="faq-b"><ul>
+<li><b>Borrar mis datos</b>, en Ajustes: deja la app como nueva en computadoras compartidas.</li>
+<li><b>Guardar solo esta mesa</b>: un archivo para enviar, sin tus otras mesas ni tu precio.</li>
+<li>Un respaldo dañado ya no puede trabar la app.</li>
 <li>Antes de exportar, la app avisa si un diseño <b>tiene fondo</b> o <b>baja calidad</b>, con el botón para arreglarlo.</li>
 <li>Lo que dejas abierto en <b>Mejorar</b>, <b>Quitar fondo</b> y <b>Semitonos</b> se guarda solo y sigue ahí si se recarga la página. Cambiar entre «Un solo color» y «Con IA» ya no borra tus retoques.</li>
 <li>En el celular, esos tres módulos tienen abajo el botón de <b>enviar</b>.</li>
@@ -821,6 +825,7 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 <div class="sh-sec"><h3>Separador decimal</h3><div class="seg" role="group" aria-label="Separador decimal"><button type="button" data-dec=",">Coma (12,5)</button><button type="button" data-dec=".">Punto (12.5)</button></div></div>
 <div class="sh-sec"><h3>Apariencia</h3><div class="seg" role="group" aria-label="Apariencia"><button type="button" data-tema="light">Claro</button><button type="button" data-tema="dark">Oscuro</button></div></div>
 <div class="sh-sec"><h3>Valores de fábrica</h3><p class="muted" style="margin:0 0 10px;font-size:12.5px">Vuelve a poner las medidas y casillas como vienen. No borra tus imágenes ni tus mesas guardadas.</p><button type="button" class="btn reset" id="btn_factory_reset">Restablecer medidas</button></div>
+<div class="sh-sec"><h3>Borrar mis datos</h3><p class="muted" style="margin:0 0 10px;font-size:12.5px">Para computadoras compartidas. Quita de este navegador la mesa actual, todas tus mesas guardadas, las imágenes, tu precio y tus ajustes. No borra los archivos que ya descargaste.</p><button type="button" class="btn reset" id="btn_borrar">Borrar mis datos</button></div>
 <div class="sh-sec"><h3>Versión</h3><div class="sh-row"><span>Tienes la <b id="app_ver"></b></span><button type="button" class="btn neutral" id="btn_buscar">Buscar actualización</button></div><p class="muted" id="upd_estado" role="status" style="margin:8px 0 0;font-size:12.5px"></p></div>
 </section>
 
@@ -829,9 +834,11 @@ input[type=range]{width:100%;min-width:0;height:34px;margin:0;accent-color:#B845
 <script>
 /* ═══ Base: números, unidades y avisos (lo que el motor del Armador espera encontrar) ═══ */
 const $=id=>document.getElementById(id);
-const PWA_VER='v1_11_0';
+const PWA_VER='v1_11_1';
 const ALL_RECALCS=[];
-const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:v;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+let borrando=false; // «Borrar mis datos» en marcha: nadie vuelve a guardar nada
+const dbLibre=()=>borrando?Promise.reject(new Error('borrando')):null;
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:v;}catch(e){return d;}},set(k,v){if(!borrando)try{localStorage.setItem(k,v);}catch(e){}}};
 
 /* ═══ Zoom: los mismos pasos y la misma lista en todos los módulos ═══
    En cada módulo «x»: x_zout y x_zin son las lupas, x_zoom la etiqueta y x_zlista un <select> transparente encima de ella. */
@@ -966,12 +973,12 @@ const noAbre=(mod,n)=>errorCarga(mod,'No se pudo abrir «'+n+'». El archivo est
    Cada módulo usa sus claves («fondo», «fondo_img»…). La marca en localStorage dice si hay algo que abrir. ═══ */
 const Trabajo=(function(){
   const pend=new Map(),sueltos=[];let dbp=null,mal=false,ult=Promise.resolve(),escribe=0;
-  const db=()=>dbp||(dbp=new Promise((ok,no)=>{const q=indexedDB.open('armador-trabajo',1);q.onupgradeneeded=()=>q.result.createObjectStore('t');q.onsuccess=()=>{q.result.onversionchange=()=>{q.result.close();dbp=null;};ok(q.result);};q.onerror=()=>no(q.error);}).catch(e=>{dbp=null;throw e;}));
+  const db=()=>dbLibre()||dbp||(dbp=new Promise((ok,no)=>{const q=indexedDB.open('armador-trabajo',1);q.onupgradeneeded=()=>q.result.createObjectStore('t');q.onsuccess=()=>{q.result.onversionchange=()=>{q.result.close();dbp=null;};ok(q.result);};q.onerror=()=>no(q.error);}).catch(e=>{dbp=null;throw e;}));
   const tx=async(m,f)=>{const d=await db();return new Promise((ok,no)=>{const t=d.transaction('t',m),r=f(t.objectStore('t'));t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>no(t.error);});};
   function ya(k){const p=pend.get(k);if(!p)return;clearTimeout(p.t);pend.delete(k);escribe++;ult=ult.then(async()=>{const v=await p.fn();if(v)await tx('readwrite',o=>o.put(v,k));mal=false;if(v)LS.set('armador_trabajo_'+k,'1');}).catch(e=>{mal=true;console.warn('Trabajo: no se guardó',e);}).finally(()=>{escribe--;});}
   const todo=()=>[...pend.keys()].forEach(ya);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')todo();});window.addEventListener('pagehide',todo);
-  window.addEventListener('beforeunload',e=>{const falta=pend.size||escribe;todo();if((falta||mal)&&sueltos.some(f=>f())){e.preventDefault();e.returnValue='';}}); // solo pregunta si algo no alcanzó a guardarse
+  window.addEventListener('beforeunload',e=>{if(borrando)return;const falta=pend.size||escribe;todo();if((falta||mal)&&sueltos.some(f=>f())){e.preventDefault();e.returnValue='';}}); // solo pregunta si algo no alcanzó a guardarse
   return{
     guardar(k,fn,ms){const p=pend.get(k);if(p)clearTimeout(p.t);pend.set(k,{fn,t:setTimeout(()=>ya(k),ms==null?500:ms)});},
     hay:k=>LS.get('armador_trabajo_'+k,'')==='1',leer:k=>tx('readonly',o=>o.get(k)),sinEnviar:f=>{sueltos.push(f);},
@@ -1699,6 +1706,7 @@ function confirmReset(msg){return confirm(msg);}
   /* ── guardar en el dispositivo (IndexedDB) ── */
   let dbp=null,pt=null,saveWarn=false;
   function db(){
+    if(borrando)return dbLibre();
     if(!dbp)dbp=new Promise((res,rej)=>{
       const q=indexedDB.open('armador-mesa',1);
       q.onupgradeneeded=()=>{q.result.createObjectStore('img',{keyPath:'id'});q.result.createObjectStore('mesa');};
@@ -1710,7 +1718,7 @@ function confirmReset(msg){return confirm(msg);}
     const d=await db();
     return new Promise((res,rej)=>{const t=d.transaction(store,mode),r=fn(t.objectStore(store));t.oncomplete=()=>res(r&&r.result);t.onerror=t.onabort=()=>rej(t.error);});
   }
-  function warnSave(){if(saveWarn)return;saveWarn=true;suiteToast('Este dispositivo no deja guardar las imágenes (poco espacio o modo privado). Puedes seguir, pero exporta antes de cerrar la app.');}
+  function warnSave(){if(saveWarn||borrando)return;saveWarn=true;suiteToast('Este dispositivo no deja guardar las imágenes (poco espacio o modo privado). Puedes seguir, pero exporta antes de cerrar la app.');}
   async function saveImg(h){
     try{
       const tb=await new Promise(r=>h.th.toBlob(r,'image/png'));
@@ -1733,10 +1741,35 @@ function confirmReset(msg){return confirm(msg);}
     }
   }
   /* Mesas guardadas con la V40.47: no traían la opción. DTF pasa a pliego continuo; A4, A3 y carta siguen por hojas. */
-  const cfgDe=o=>{const c=Object.assign(defCfg(),o||{});if(o&&o.cont==null)c.cont=/^dtf/.test(c.fmt)||(c.fmt==='x'&&c.crop)?1:0;if(o&&!o.fv){c.fv=1;c.forma=c.fila?0:1;}return c;}; // fv: desde la V1.8.0 encajar por la forma viene activado; quien lo apaga después lo conserva apagado
+  /* Lo guardado o traído de un respaldo puede venir dañado o manipulado: solo pasan los datos conocidos, con su tipo y dentro de sus límites */
+  const TOPE=1000,MAX_L=1000,obj=v=>!!v&&typeof v==='object'&&!Array.isArray(v),entre=(v,a,b,d)=>typeof v==='number'&&isFinite(v)?Math.max(a,Math.min(b,v)):d;
+  function sanaMesa(o){ // forma y tipos; las medidas de cfg las revisa cfgDe
+    if(!obj(o))return null;const base=defCfg(),s={cfg:undefined,designs:[],pieces:[],man:o.man?1:0},ids=new Set(),L=v=>Array.isArray(v)?v:[];let q=0;
+    if(obj(o.cfg)){s.cfg={};Object.keys(o.cfg).forEach(k=>{if(Object.hasOwn(base,k)&&typeof o.cfg[k]===typeof base[k])s.cfg[k]=o.cfg[k];});}
+    for(const d of L(o.designs)){
+      if(q>=TOPE)break;if(!obj(d)||typeof d.id!=='string'||!d.id||ids.has(d.id)||typeof d.w!=='number'||!(d.w>0))continue;
+      const n=Math.min(Math.round(entre(d.q,1,TOPE,1)),TOPE-q),x={id:d.id,w:entre(d.w,.01,MAX_L,25),p:sizeOf(d.p)?d.p:'x',q:n};if(d.semi)x.semi=1;q+=n;ids.add(d.id);s.designs.push(x);
+    }
+    for(const p of L(o.pieces)){
+      if(s.pieces.length>=TOPE)break;if(!obj(p)||!ids.has(p.d))continue;
+      s.pieces.push({id:typeof p.id==='string'&&p.id?p.id:uid('p'),d:p.d,x:entre(p.x,-2*MAX_L,2*MAX_L,0),y:entre(p.y,-2*MAX_L,2*MAX_L,0),r:Math.round(entre(p.r,0,3,0)),s:Math.round(entre(p.s,0,TOPE-1,0))});
+    }
+    return s;
+  }
+  window.__armSana=i=>{ // una mesa de «Mis mesas»
+    if(!obj(i)||typeof i.name!=='string'||!i.name.trim())return null;const arm=sanaMesa(i.arm);
+    return arm&&{id:typeof i.id==='string'&&i.id?i.id:uid('m'),name:i.name.slice(0,80),ts:entre(i.ts,0,8e15,0),tot:typeof i.tot==='string'?i.tot.slice(0,200):'',arm};
+  };
+  function enRango(c){
+    const b=defCfg();c.w=entre(c.w,3,MAX_W,b.w);c.h=entre(c.h,3,MAX_H,b.h);c.sep=entre(c.sep,0,10,b.sep);c.mar=Math.min(entre(c.mar,0,10,b.mar),(Math.min(c.w,c.h)-1)/2);
+    c.chk=Math.round(entre(c.chk,0,3,0));if(!/^[tnbg]$/.test(c.bg))c.bg='t';if(!sizeOf(c.def))c.def='std';if(c.fmt!=='x'&&!FMT.some(f=>f[0]===c.fmt))c.fmt='x';
+    ['cont','rot','trim','crop','mir','sol','forma','fila'].forEach(k=>{c[k]=c[k]?1:0;});return c;
+  }
+  const cfgDe=o=>{const c=Object.assign(defCfg(),o||{});if(o&&o.cont==null)c.cont=/^dtf/.test(c.fmt)||(c.fmt==='x'&&c.crop)?1:0;if(o&&!o.fv){c.fv=1;c.forma=c.fila?0:1;}return enRango(c);}; // fv: desde la V1.8.0 encajar por la forma viene activado; quien lo apaga después lo conserva apagado
   function clean(o){
-    const s={cfg:cfgDe(o.cfg),designs:(o.designs||[]).filter(d=>H.has(d.id)),man:o.man?1:0};
-    s.pieces=(o.pieces||[]).filter(p=>s.designs.some(d=>d.id===p.d));return s;
+    const s={cfg:cfgDe(o.cfg),designs:(o.designs||[]).filter(d=>H.has(d.id)),pieces:[],man:o.man?1:0};
+    s.pieces=(o.pieces||[]).filter(p=>s.designs.some(d=>d.id===p.d));
+    s.designs.forEach(d=>{const h=H.get(d.id),r=s.cfg.trim?h.bb:[0,0,h.pw,h.ph],al=d.w*r[3]/r[2];if(al>MAX_L)d.w*=MAX_L/al;});return s;
   }
   async function gc(keep){ // borra imágenes que ya no usa ni la mesa actual ni ningún guardado
     try{
@@ -1749,7 +1782,7 @@ function confirmReset(msg){return confirm(msg);}
   let ready=(async()=>{
     try{
       const s=await tx('mesa','readonly',o=>o.get('actual'));if(!s)return gc(new Set());
-      const o=JSON.parse(s),ids=(o.designs||[]).map(d=>d.id);
+      const o=sanaMesa(JSON.parse(s));if(!o)return gc(new Set());const ids=o.designs.map(d=>d.id);
       await ensure(ids);
       if(!S.designs.length&&!loading){S=clean(o);vieja=!!(o.cfg&&!o.cfg.fv);const j=S.cfg.cont&&sheets()>1;if(j)unir();hist=[snap()];refresh();if(j&&!S.man)repack();}
       await gc(new Set(ids.concat(S.designs.map(d=>d.id))));
@@ -1779,9 +1812,9 @@ function confirmReset(msg){return confirm(msg);}
   /* «Mis mesas»: guardados por nombre (los maneja app.js) */
   window.__armState=()=>JSON.parse(snap());
   window.__armRestore=o=>{
-    if(!o)return;token++;busy=false;ahorro=0;
+    o=sanaMesa(o);if(!o)return;token++;busy=false;ahorro=0;
     const falta=(o.designs||[]).filter(d=>!H.has(d.id)).map(d=>d.id);
-    S={cfg:cfgDe(o.cfg),designs:o.designs||[],pieces:o.pieces||[],man:o.man?1:0};vieja=!!(o.cfg&&!o.cfg.fv);noFit=[];sel=null;cur=0;
+    S=falta.length?{cfg:cfgDe(o.cfg),designs:o.designs,pieces:o.pieces,man:o.man}:clean(o);vieja=!!(o.cfg&&!o.cfg.fv);noFit=[];sel=null;cur=0;
     if(!falta.length){if(S.cfg.cont&&sheets()>1)unir();settled();return;}
     ready=ensure(falta).then(()=>{const n=S.designs.length;S=clean(S);if(S.designs.length<n)suiteToast('Faltan imágenes de este guardado: ya no están en el dispositivo.');rowsSig=null;if(S.cfg.cont&&sheets()>1)unir();settled();});
   };
@@ -1791,28 +1824,29 @@ function confirmReset(msg){return confirm(msg);}
 
   /* ── respaldo: un solo archivo con la mesa actual, las guardadas y las imágenes originales ──
      «ARMADOR1» + largo del índice (4 bytes) + índice JSON {actual,items,img:[{id,name,type,n}]} + imágenes una tras otra */
-  window.__armRespaldo=async items=>{
+  window.__armRespaldo=async(items,solo)=>{ // solo: nada más la mesa actual, sin precio, para poder enviarla
     if(pt)await saveNow();
     const ids=[...new Set([S,...items.map(i=>i.arm||{})].flatMap(o=>(o.designs||[]).map(d=>d.id)))],img=[],partes=[];let falta=0;
     for(const id of ids){const h=H.get(id)||await tx('img','readonly',s=>s.get(id)).catch(()=>null);if(!h){falta++;continue;}img.push({id,name:h.name,type:h.blob.type,n:h.blob.size});partes.push(h.blob);}
-    const j=new TextEncoder().encode(JSON.stringify({v:1,actual:JSON.parse(snap()),items,precio:precio(),img}));
+    const j=new TextEncoder().encode(JSON.stringify({v:1,actual:JSON.parse(snap()),items,precio:solo?undefined:precio(),img}));
     return{falta,blob:new Blob([asc('ARMADOR1'),u32(j.length),j,...partes],{type:'application/octet-stream'})};
   };
   window.__armTraer=async f=>{
     const c=new Uint8Array(await f.slice(0,12).arrayBuffer());if(String.fromCharCode(...c.slice(0,8))!=='ARMADOR1')throw new Error('formato');
     const n=((c[8]<<24|c[9]<<16|c[10]<<8|c[11])>>>0),o=JSON.parse(await f.slice(12,12+n).text());let p=12+n,mal=0;
-    if(!Array.isArray(o.img)||!Array.isArray(o.items))throw new Error('formato');
+    if(!obj(o)||!Array.isArray(o.img)||!Array.isArray(o.items)||!o.img.every(i=>obj(i)&&typeof i.id==='string'&&i.id&&Number.isInteger(i.n)&&i.n>0))throw new Error('formato');
     if(p+o.img.reduce((a,i)=>a+i.n,0)>f.size)throw new Error('incompleto');
     const hay=new Set(await tx('img','readonly',s=>s.getAllKeys()));
     for(const i of o.img){
+      if(typeof i.type!=='string'||!/^image\/(png|jpeg|webp)$/.test(i.type))i.type='';
       const b=f.slice(p,p+i.n,i.type);p+=i.n;if(hay.has(i.id)||H.has(i.id))continue;
       try{const blob=new Blob([await b.arrayBuffer()],{type:i.type}),im=await decode(blob),[W,h]=dimI(im);let a,t;try{a=analyze(im,W,h);t=thumbOf(im,W,h);}finally{drop(im);}
         const g={id:i.id,name:String(i.name),blob,pw:W,ph:h,bb:a.bb,op:a.op,su:a.su,th:t.th,ts:t.ts},tb=await new Promise(r=>g.th.toBlob(r,'image/png'));
         await tx('img','readwrite',s=>s.put({id:g.id,name:g.name,blob:g.blob,pw:g.pw,ph:g.ph,bb:g.bb,op:g.op,su:g.su,ts:g.ts,tb}));
       }catch(e){if(e&&e.name==='QuotaExceededError')throw e;mal++;}
     }
-    if(!precio()&&o.precio>0){LS.set('armador_precio',String(+o.precio));costos();}
-    return{actual:o.actual,items:o.items.filter(i=>i&&i.arm&&i.name),mal};
+    if(!precio()&&typeof o.precio==='number'&&o.precio>0&&o.precio<1e9){LS.set('armador_precio',String(o.precio));costos();}
+    return{actual:sanaMesa(o.actual),items:o.items.slice(0,2000).map(window.__armSana).filter(i=>i),mal};
   };
 
   /* ── exportar: motor por franjas ── */
@@ -3434,7 +3468,7 @@ const IA=(function(){
 
   /* ── Mis mesas (localStorage armador.saves; las imágenes quedan en IndexedDB) ── */
   const KEY='armador.saves';
-  function leer(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');return o&&Array.isArray(o.items)?o:{v:1,items:[]};}catch(e){return{v:1,items:[]};}}
+  function leer(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');return o&&Array.isArray(o.items)?{v:1,items:o.items.map(window.__armSana).filter(i=>i)}:{v:1,items:[]};}catch(e){return{v:1,items:[]};}}
   function escribir(o){try{localStorage.setItem(KEY,JSON.stringify(o));return true;}catch(e){suiteToast('No se pudo guardar: este dispositivo no tiene espacio o está en modo privado.');return false;}}
   const fecha=ts=>{try{return new Date(ts).toLocaleDateString('es',{day:'numeric',month:'short',year:'numeric'});}catch(e){return'';}};
   function pintar(){
@@ -3469,19 +3503,25 @@ const IA=(function(){
       o.items=o.items.filter(i=>i!==it);escribir(o);pintar();suiteToast('Mesa borrada');
     }
   });
-  $('sv_respaldo').addEventListener('click',async()=>{
-    const b=$('sv_respaldo'),o=leer(),st=window.__armState();if(!o.items.length&&!st.designs.length){suiteToast('Todavía no hay nada que respaldar.');return;}
+  async function respaldar(b,solo){
+    const o=leer(),st=window.__armState(),t=b.textContent;
+    if(!st.designs.length&&(solo||!o.items.length)){suiteToast(solo?'Carga al menos una imagen para guardar esta mesa.':'Todavía no hay nada que respaldar.');return;}
     b.disabled=true;b.textContent='Creando…';
-    try{const v=await window.__armRespaldo(o.items),d=new Date(),p=n=>String(n).padStart(2,'0');window.__armDownload(v.blob,'respaldo_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'.armador');suiteToast(v.falta?'Respaldo creado, pero faltaban '+v.falta+' imágenes en este dispositivo.':'Respaldo creado');}
-    catch(e){console.warn('Respaldo',e);suiteToast('No se pudo crear el respaldo en este dispositivo.');}
-    b.disabled=false;b.textContent='Guardar respaldo';
-  });
+    try{
+      const v=await window.__armRespaldo(solo?[]:o.items,solo),d=new Date(),p=n=>String(n).padStart(2,'0');
+      window.__armDownload(v.blob,(solo?'mesa_':'respaldo_')+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'.armador');
+      suiteToast(v.falta?'Archivo creado, pero faltaban '+v.falta+' imágenes en este dispositivo.':solo?'Listo: el archivo lleva solo esta mesa, sin tu precio.':'Respaldo creado. Es solo para ti: lleva todas tus mesas y tu precio.');
+    }catch(e){console.warn('Respaldo',e);suiteToast('No se pudo crear el archivo en este dispositivo.');}
+    b.disabled=false;b.textContent=t;
+  }
+  $('sv_respaldo').addEventListener('click',()=>respaldar($('sv_respaldo')));
+  $('sv_solo').addEventListener('click',()=>respaldar($('sv_solo'),true));
   $('sv_traer').addEventListener('click',()=>$('sv_file').click());
   $('sv_file').addEventListener('change',async()=>{
     const f=$('sv_file').files[0];if(!f)return;const b=$('sv_traer');b.disabled=true;b.textContent='Abriendo…';
     try{
-      const r=await window.__armTraer(f),o=leer();let n=0;
-      r.items.forEach(i=>{if(o.items.some(q=>q.id===i.id&&q.ts===i.ts))return;let k=i.name,j=2;while(o.items.some(q=>q.name.toLowerCase()===k.toLowerCase()))k=i.name+' ('+j+++')';o.items.push(Object.assign({},i,{name:k,id:'m'+Date.now().toString(36)+(n++)}));});
+      const r=await window.__armTraer(f),o=leer(),nom=new Set(o.items.map(q=>q.name.toLowerCase())),ya=new Set(o.items.map(q=>q.id+'|'+q.ts));let n=0;
+      r.items.forEach(i=>{if(ya.has(i.id+'|'+i.ts))return;let k=i.name,j=2;while(nom.has(k.toLowerCase()))k=i.name+' ('+j+++')';nom.add(k.toLowerCase());o.items.push(Object.assign({},i,{name:k,id:'m'+Date.now().toString(36)+(n++)}));});
       if(n&&!escribir(o))throw new Error('espacio');
       const st=window.__armState(),a=r.actual&&r.actual.designs&&r.actual.designs.length&&JSON.stringify(r.actual)!==JSON.stringify(st);
       if(a&&(!st.designs.length||confirm('El respaldo trae la mesa en la que estabas trabajando. ¿Abrirla? Reemplaza la mesa actual.')))window.__armRestore(r.actual);
@@ -3490,7 +3530,7 @@ const IA=(function(){
     b.disabled=false;b.textContent='Abrir respaldo';$('sv_file').value='';
   });
   window.__svRefresh=()=>{};
-  pintar();
+  try{pintar();}catch(e){console.warn('Mis mesas',e);}
 
   /* ── hojas: guía y ajustes ── */
   const veil=$('veil');let abierta=null,origen=null;
@@ -3523,6 +3563,25 @@ const IA=(function(){
     if(!confirm('¿Volver a las medidas y opciones de fábrica? Tus imágenes y tus mesas guardadas no se tocan.'))return;
     if(window.__armDefaults)window.__armDefaults();suiteToast('Medidas y opciones de fábrica');
   });
+
+  /* ── borrar mis datos: mesas, imágenes, trabajo sin terminar, precio y ajustes. La IA y los modelos 3D se quedan: no son datos de la persona ── */
+  const CLAVE='armador_borrado',quitarDB=n=>new Promise((ok,no)=>{const t=setTimeout(()=>no(new Error('ocupada')),6000),q=indexedDB.deleteDatabase(n);q.onsuccess=()=>{clearTimeout(t);ok();};q.onerror=()=>{clearTimeout(t);no(q.error);};});
+  window.addEventListener('storage',e=>{if(e.key===CLAVE&&e.newValue){borrando=true;location.reload();}}); // otra pestaña borró: esta no debe volver a guardar
+  $('btn_borrar').addEventListener('click',async()=>{
+    if(!confirm('¿Borrar todos tus datos de este navegador? Se quitan la mesa actual, tus mesas guardadas, las imágenes, tu precio y tus ajustes. No se puede deshacer. Si quieres conservarlos, guarda antes un respaldo.'))return;
+    const b=$('btn_borrar');b.disabled=true;b.textContent='Borrando…';
+    try{
+      borrando=true;try{localStorage.setItem(CLAVE,'1');}catch(e){}
+      await quitarDB('armador-mesa');await quitarDB('armador-trabajo');
+      Object.keys(localStorage).filter(k=>k.startsWith('armador')).forEach(k=>localStorage.removeItem(k));
+      try{sessionStorage.setItem(CLAVE,'1');}catch(e){}
+      location.reload();
+    }catch(e){
+      console.warn('Borrar',e);borrando=false;try{localStorage.removeItem(CLAVE);}catch(_){}b.disabled=false;b.textContent='Borrar mis datos';
+      suiteToast('No se pudo borrar todo. Cierra las otras pestañas del Armador y prueba otra vez.');
+    }
+  });
+  try{if(sessionStorage.getItem(CLAVE)){sessionStorage.removeItem(CLAVE);suiteToast('Tus datos se borraron de este navegador');}}catch(e){}
 
   /* ── tema ── */
   function tema(t){
